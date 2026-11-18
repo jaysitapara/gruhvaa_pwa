@@ -1,0 +1,387 @@
+{
+  "project": "GRUHVAA",
+  "library": "Furniture Library",
+  "slug": "furniture-library",
+  "description": "All Furniture Designs",
+  "total_albums": 18,
+  "total_subcategories": 251,
+  "albums": [
+    {
+      "id": 1,
+      "slug": "sofa-and-seating",
+      "name": "Sofa & Seating",
+      "subcategories": [
+        "2-Seater Sofa",
+        "3-Seater Sofa",
+        "4-Seater Sofa",
+        "L-shaped Sofa",
+        "U-shaped Sofa",
+        "Sectional Sofa",
+        "Modular Sofa",
+        "Curved Sofa",
+        "Chesterfield Sofa",
+        "Recliner Sofa",
+        "Sofa Cum Bed",
+        "Loveseat",
+        "Accent Chairs",
+        "Lounge Chairs",
+        "Armchairs",
+        "Rocking Chairs",
+        "Ottomans",
+        "Poufs",
+        "Benches",
+        "Chaise Lounge",
+        "Dining Chairs",
+        "Bar Stools"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "bed-and-headboard-designs",
+      "name": "Bed & Headboard Designs",
+      "subcategories": [
+        "King Size Bed",
+        "Queen Size Bed",
+        "Single Bed",
+        "Double Bed",
+        "Platform Bed",
+        "Storage Bed",
+        "Hydraulic Bed",
+        "Box Bed",
+        "Upholstered Bed",
+        "Wooden Bed",
+        "Metal Bed",
+        "Floating Bed",
+        "Poster Bed",
+        "Bunk Bed",
+        "Murphy Bed",
+        "Daybed",
+        "Round Bed",
+        "Adjustable Bed",
+        "Modern Headboards",
+        "Upholstered Headboards",
+        "Wooden Headboards",
+        "Fluted Headboards",
+        "Panel Headboards",
+        "Backlit Headboards"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "wardrobe-designs",
+      "name": "Wardrobe Designs",
+      "subcategories": [
+        "Sliding Wardrobe",
+        "Hinged Wardrobe",
+        "Walk-in Wardrobe",
+        "Built-in Wardrobe",
+        "Freestanding Wardrobe",
+        "Loft Wardrobe",
+        "Floor-to-Ceiling Wardrobe",
+        "Glass Wardrobe",
+        "Mirror Wardrobe",
+        "Fluted Wardrobe",
+        "Wooden Wardrobe",
+        "Modular Wardrobe",
+        "Corner Wardrobe",
+        "Open Wardrobe",
+        "Luxury Wardrobe",
+        "Compact Wardrobe"
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "tv-units-and-media-units",
+      "name": "TV Units & Media Units",
+      "subcategories": [
+        "Floating TV Unit",
+        "Wall-mounted TV Unit",
+        "Floor-standing TV Unit",
+        "Modern TV Unit",
+        "Luxury TV Unit",
+        "Minimalist TV Unit",
+        "Wooden TV Unit",
+        "Marble TV Unit",
+        "Fluted TV Unit",
+        "Backlit TV Unit",
+        "TV Unit with Storage",
+        "TV Unit with Display Shelves",
+        "Full-wall TV Unit",
+        "Corner TV Unit",
+        "Media Console"
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "dining-furniture",
+      "name": "Dining Furniture",
+      "subcategories": [
+        "2-Seater Dining Table",
+        "4-Seater Dining Table",
+        "6-Seater Dining Table",
+        "8-Seater Dining Table",
+        "10-Seater Dining Table",
+        "Round Dining Table",
+        "Oval Dining Table",
+        "Rectangular Dining Table",
+        "Square Dining Table",
+        "Extendable Dining Table",
+        "Folding Dining Table",
+        "Marble Dining Table",
+        "Wooden Dining Table",
+        "Glass Dining Table",
+        "Dining Benches",
+        "Dining Chairs",
+        "Dining Sets"
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "coffee-tables-and-side-tables",
+      "name": "Coffee Tables & Side Tables",
+      "subcategories": [
+        "Round Coffee Tables",
+        "Square Coffee Tables",
+        "Rectangular Coffee Tables",
+        "Oval Coffee Tables",
+        "Nesting Tables",
+        "Lift-top Coffee Tables",
+        "Storage Coffee Tables",
+        "Marble Coffee Tables",
+        "Wooden Coffee Tables",
+        "Glass Coffee Tables",
+        "Metal Coffee Tables",
+        "Side Tables",
+        "Bedside Tables",
+        "C-shaped Tables",
+        "Accent Tables",
+        "Sofa Side Tables"
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "dressing-tables",
+      "name": "Dressing Tables",
+      "subcategories": [
+        "Wall-mounted Dressing Tables",
+        "Floor-standing Dressing Tables",
+        "Modern Dressing Tables",
+        "Luxury Dressing Tables",
+        "Minimalist Dressing Tables",
+        "Floating Dressing Tables",
+        "Mirror Dressing Tables",
+        "LED Dressing Tables",
+        "Compact Dressing Tables",
+        "Dressing Tables with Storage",
+        "Dressing Tables with Seating",
+        "Vanity Units"
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "study-and-office-furniture",
+      "name": "Study & Office Furniture",
+      "subcategories": [
+        "Study Tables",
+        "Computer Tables",
+        "Executive Desks",
+        "Office Desks",
+        "Workstations",
+        "Standing Desks",
+        "Wall-mounted Study Tables",
+        "Folding Study Tables",
+        "Study Chairs",
+        "Ergonomic Chairs",
+        "Office Chairs",
+        "Conference Tables",
+        "Office Storage Cabinets",
+        "Bookshelves",
+        "Filing Cabinets"
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "kids-furniture",
+      "name": "Kids' Furniture",
+      "subcategories": [
+        "Kids Beds",
+        "Bunk Beds",
+        "Loft Beds",
+        "Kids Study Tables",
+        "Kids Study Chairs",
+        "Kids Wardrobes",
+        "Kids Bookshelves",
+        "Toy Storage",
+        "Kids Seating",
+        "Play Tables",
+        "Kids Dressing Tables",
+        "Themed Furniture"
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "storage-and-display-furniture",
+      "name": "Storage & Display Furniture",
+      "subcategories": [
+        "Shoe Racks",
+        "Shoe Cabinets",
+        "Bookshelves",
+        "Display Cabinets",
+        "Crockery Units",
+        "Sideboards",
+        "Buffet Units",
+        "Console Tables",
+        "Storage Benches",
+        "Modular Storage",
+        "Multipurpose Storage",
+        "Wall-mounted Storage",
+        "Open Shelving",
+        "Glass Display Units",
+        "Bar Cabinets"
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "bar-units",
+      "name": "Bar Units",
+      "subcategories": [
+        "Home Bar Units",
+        "Wall-mounted Bar Units",
+        "Floor-standing Bar Units",
+        "Compact Bar Units",
+        "Luxury Bar Units",
+        "Backlit Bar Units",
+        "Bar Cabinets",
+        "Mini Bar Units",
+        "Wine Storage Units",
+        "Bar Counters",
+        "Bar Stools",
+        "Display Wine Racks"
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "bathroom-vanity-units",
+      "name": "Bathroom Vanity Units",
+      "subcategories": [
+        "Wall-mounted Vanity",
+        "Floor-standing Vanity",
+        "Floating Vanity",
+        "Single Basin Vanity",
+        "Double Basin Vanity",
+        "Modern Vanity",
+        "Luxury Vanity",
+        "Wooden Vanity",
+        "Marble Vanity",
+        "Compact Vanity",
+        "Mirror Cabinet Vanity",
+        "Storage Vanity"
+      ]
+    },
+    {
+      "id": 13,
+      "slug": "balcony-and-outdoor-furniture",
+      "name": "Balcony & Outdoor Furniture",
+      "subcategories": [
+        "Balcony Chairs",
+        "Balcony Tables",
+        "Balcony Swing",
+        "Outdoor Sofas",
+        "Outdoor Lounge Chairs",
+        "Garden Benches",
+        "Patio Furniture",
+        "Outdoor Dining Sets",
+        "Sun Loungers",
+        "Hammocks",
+        "Outdoor Coffee Tables",
+        "Weather-resistant Furniture"
+      ]
+    },
+    {
+      "id": 14,
+      "slug": "custom-and-multifunctional-furniture",
+      "name": "Custom & Multifunctional Furniture",
+      "subcategories": [
+        "Sofa Cum Bed",
+        "Wall Beds",
+        "Murphy Beds",
+        "Folding Tables",
+        "Extendable Tables",
+        "Convertible Furniture",
+        "Hidden Storage Furniture",
+        "Space-saving Furniture",
+        "Modular Furniture",
+        "Multi-purpose Cabinets",
+        "Pull-out Furniture",
+        "Built-in Furniture"
+      ]
+    },
+    {
+      "id": 15,
+      "slug": "kitchen-storage-and-countertops",
+      "name": "Kitchen Storage & Countertops",
+      "subcategories": [
+        "Kitchen Tall Units",
+        "Pantry Units",
+        "Base Cabinets",
+        "Wall Cabinets",
+        "Corner Cabinets",
+        "Open Shelving",
+        "Breakfast Counters",
+        "Kitchen Islands",
+        "Quartz Countertops",
+        "Granite Countertops",
+        "Marble Countertops",
+        "Solid Surface Countertops",
+        "Kitchen Backsplash",
+        "Kitchen Sink Designs",
+        "Kitchen Faucet Designs"
+      ]
+    },
+    {
+      "id": 16,
+      "slug": "puja-units-and-mandirs",
+      "name": "Puja Units & Mandirs",
+      "subcategories": [
+        "Wall-mounted Mandir",
+        "Floor-standing Mandir",
+        "Wooden Mandir",
+        "Marble Mandir",
+        "Corian Mandir",
+        "Jaali Mandir",
+        "Puja Cabinet with Storage",
+        "Compact Puja Unit",
+        "Puja Unit with Bell & Diya Shelf"
+      ]
+    },
+    {
+      "id": 17,
+      "slug": "shoe-racks-and-entryway-furniture",
+      "name": "Shoe Racks & Entryway Furniture",
+      "subcategories": [
+        "Shoe Cabinet",
+        "Shoe Rack with Seating",
+        "Tall Shoe Cabinet",
+        "Ventilated Shoe Rack",
+        "Console Table",
+        "Entryway Bench",
+        "Key Holder Unit",
+        "Coat Rack"
+      ]
+    },
+    {
+      "id": 18,
+      "slug": "crockery-and-display-units",
+      "name": "Crockery & Display Units",
+      "subcategories": [
+        "Crockery Unit",
+        "Glass Display Cabinet",
+        "Sideboard",
+        "Buffet Unit",
+        "Bar Cabinet",
+        "Showcase Unit",
+        "Open Display Shelves"
+      ]
+    }
+  ]
+}

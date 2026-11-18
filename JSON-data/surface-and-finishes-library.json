@@ -1,0 +1,257 @@
+{
+  "project": "GRUHVAA",
+  "library": "Surface & Finishes Library",
+  "slug": "surface-and-finishes-library",
+  "description": "Tiles, Marble, Wallpaper, Paint, Textures",
+  "total_albums": 12,
+  "total_subcategories": 163,
+  "albums": [
+    {
+      "id": 1,
+      "slug": "ceramic-and-vitrified-tiles",
+      "name": "Ceramic & Vitrified Tiles",
+      "subcategories": [
+        "Ceramic Tiles",
+        "Porcelain Tiles",
+        "Vitrified Tiles",
+        "Double Charge Tiles",
+        "Full Body Vitrified Tiles",
+        "Glazed Vitrified Tiles",
+        "Polished Vitrified Tiles",
+        "Matt Vitrified Tiles",
+        "Digital Tiles",
+        "Large Format Tiles",
+        "Subway Tiles",
+        "Mosaic Tiles",
+        "Handmade Tiles",
+        "Decorative Tiles",
+        "Anti-skid Tiles",
+        "Outdoor Tiles",
+        "Parking Tiles",
+        "Wall Tiles",
+        "Floor Tiles",
+        "Full Body Tiles",
+        "Terrazzo Tiles",
+        "Moroccan Tiles",
+        "Stone Tiles"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "mosaic-and-decorative-tiles",
+      "name": "Mosaic & Decorative Tiles",
+      "subcategories": [
+        "Glass Mosaic",
+        "Ceramic Mosaic",
+        "Stone Mosaic",
+        "Marble Mosaic",
+        "Metal Mosaic",
+        "Penny Tiles",
+        "Hexagon Tiles",
+        "Moroccan Tiles",
+        "Terrazzo Tiles",
+        "3D Tiles",
+        "Patterned Tiles",
+        "Handmade Decorative Tiles"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "marble-and-natural-stone",
+      "name": "Marble & Natural Stone",
+      "subcategories": [
+        "Indian Marble",
+        "Italian Marble",
+        "Imported Marble",
+        "Onyx",
+        "Travertine",
+        "Limestone",
+        "Sandstone",
+        "Slate Stone",
+        "Kota Stone",
+        "Granite",
+        "Quartzite",
+        "Natural Stone Cladding",
+        "Stone Veneer",
+        "Bookmatched Marble",
+        "Marble Slabs",
+        "Granite Slabs"
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "quartz-and-solid-surfaces",
+      "name": "Quartz & Solid Surfaces",
+      "subcategories": [
+        "Engineered Quartz",
+        "Natural Quartz",
+        "Calacatta Quartz",
+        "Carrara Quartz",
+        "Concrete-look Quartz",
+        "Solid Colour Quartz",
+        "Marble-look Quartz",
+        "Sintered Stone",
+        "Porcelain Slabs",
+        "Compact Surfaces",
+        "Acrylic Solid Surface",
+        "Corian-type Surfaces",
+        "Countertop Finishes",
+        "Matte Solid Surfaces",
+        "Glossy Solid Surfaces"
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "wallpaper-and-wallcoverings",
+      "name": "Wallpaper & Wallcoverings",
+      "subcategories": [
+        "Plain Wallpaper",
+        "Textured Wallpaper",
+        "Floral Wallpaper",
+        "Geometric Wallpaper",
+        "Abstract Wallpaper",
+        "3D Wallpaper",
+        "Metallic Wallpaper",
+        "Fabric Wallpaper",
+        "Grasscloth Wallpaper",
+        "Vinyl Wallpaper",
+        "Non-woven Wallpaper",
+        "Kids Wallpaper",
+        "Luxury Wallpaper",
+        "Custom Printed Wallpaper",
+        "Wall Murals",
+        "Wallcovering Panels"
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "wall-panels-and-cladding",
+      "name": "Wall Panels & Cladding",
+      "subcategories": [
+        "MDF Wall Panels",
+        "WPC Wall Panels",
+        "PVC Wall Panels",
+        "Wooden Wall Panels",
+        "Veneer Wall Panels",
+        "Fluted Wall Panels",
+        "3D Wall Panels",
+        "Fabric Wall Panels",
+        "Leather Wall Panels",
+        "Acoustic Wall Panels",
+        "Metal Wall Panels",
+        "Stone Wall Panels",
+        "Marble Wall Panels",
+        "Charcoal Panels",
+        "Bamboo Panels",
+        "Decorative Wall Cladding"
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "paints-and-texture-finishes",
+      "name": "Paints & Texture Finishes",
+      "subcategories": [
+        "Interior Emulsion Paint",
+        "Exterior Paint",
+        "Matte Paint",
+        "Satin Paint",
+        "Gloss Paint",
+        "Texture Paint",
+        "Metallic Paint",
+        "Sand Finish",
+        "Stucco Finish",
+        "Concrete Finish",
+        "Limewash Finish",
+        "Venetian Plaster",
+        "Microcement",
+        "Decorative Paint",
+        "Special Effect Paint",
+        "Waterproof Coatings"
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "laminate-and-surface-finishes",
+      "name": "Laminate & Surface Finishes",
+      "subcategories": [
+        "Matte Laminates",
+        "Glossy Laminates",
+        "High Gloss Laminates",
+        "Suede Laminates",
+        "Textured Laminates",
+        "Wooden Laminates",
+        "Stone Laminates",
+        "Fabric Laminates",
+        "Metallic Laminates",
+        "Abstract Laminates",
+        "Digital Laminates",
+        "Anti-fingerprint Laminates",
+        "Acrylic Finishes",
+        "PET Finishes",
+        "Membrane Finishes"
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "wooden-and-laminate-flooring",
+      "name": "Wooden & Laminate Flooring",
+      "subcategories": [
+        "Solid Wood Flooring",
+        "Engineered Wood Flooring",
+        "Laminate Flooring",
+        "Parquet Flooring",
+        "Herringbone Flooring",
+        "Chevron Flooring",
+        "Bamboo Flooring",
+        "Cork Flooring",
+        "Wood-look Flooring"
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "vinyl-and-synthetic-flooring",
+      "name": "Vinyl & Synthetic Flooring",
+      "subcategories": [
+        "Vinyl Flooring",
+        "SPC Flooring",
+        "LVT Flooring",
+        "PVC Flooring",
+        "Sheet Vinyl",
+        "Rubber Flooring",
+        "Linoleum Flooring",
+        "Anti-static Flooring"
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "carpet-and-soft-flooring",
+      "name": "Carpet & Soft Flooring",
+      "subcategories": [
+        "Wall-to-wall Carpet",
+        "Carpet Tiles",
+        "Broadloom Carpet",
+        "Wool Carpet",
+        "Nylon Carpet",
+        "Polyester Carpet",
+        "Natural Fibre Carpet",
+        "Artificial Grass"
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "special-flooring",
+      "name": "Special Flooring",
+      "subcategories": [
+        "Epoxy Flooring",
+        "Microcement Flooring",
+        "Terrazzo Flooring",
+        "Concrete Flooring",
+        "PU Flooring",
+        "Raised Flooring",
+        "Sports Flooring",
+        "Industrial Flooring",
+        "Outdoor Deck Flooring"
+      ]
+    }
+  ]
+}

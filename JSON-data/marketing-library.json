@@ -1,0 +1,154 @@
+{
+  "project": "GRUHVAA",
+  "library": "Marketing Library",
+  "slug": "marketing-library",
+  "description": "Instagram, Reels, Posts, Brand Assets",
+  "total_albums": 9,
+  "total_subcategories": 81,
+  "albums": [
+    {
+      "id": 1,
+      "slug": "instagram-posts",
+      "name": "Instagram Posts",
+      "subcategories": [
+        "Single Image Posts",
+        "Carousel Posts",
+        "Before & After Posts",
+        "Design Tips Posts",
+        "Material Explainer Posts",
+        "Project Showcase Posts",
+        "Quote Posts",
+        "Festive Posts",
+        "Offer / Promotion Posts",
+        "Client Testimonial Posts",
+        "Behind the Scenes Posts"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "reels",
+      "name": "Reels",
+      "subcategories": [
+        "Project Walkthrough Reels",
+        "Before & After Reels",
+        "Transformation Reels",
+        "Site Progress Reels",
+        "Design Tips Reels",
+        "Material Reels",
+        "Modular Kitchen Reels",
+        "Wardrobe Reels",
+        "Trending Audio Reels",
+        "Client Review Reels",
+        "Day in the Life Reels",
+        "Time-lapse Reels"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "instagram-stories-and-highlights",
+      "name": "Instagram Stories & Highlights",
+      "subcategories": [
+        "Daily Stories",
+        "Poll & Quiz Stories",
+        "Site Update Stories",
+        "Highlight Covers",
+        "Projects Highlight",
+        "Reviews Highlight",
+        "Process Highlight",
+        "Services Highlight",
+        "Contact Highlight"
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "brand-assets",
+      "name": "Brand Assets",
+      "subcategories": [
+        "Primary Logo",
+        "Logo Variations",
+        "Logo Icon / Favicon",
+        "Brand Colour Palette",
+        "Brand Typography",
+        "Brand Guidelines",
+        "Watermark",
+        "Brand Patterns",
+        "Mockups",
+        "Photography Style Guide"
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "templates",
+      "name": "Templates",
+      "subcategories": [
+        "Post Templates",
+        "Carousel Templates",
+        "Reel Cover Templates",
+        "Story Templates",
+        "Quotation Template",
+        "Presentation Template",
+        "Proposal Template",
+        "Letterhead",
+        "Email Signature"
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "print-and-offline-marketing",
+      "name": "Print & Offline Marketing",
+      "subcategories": [
+        "Business Cards",
+        "Brochures",
+        "Flyers",
+        "Catalogues",
+        "Banners & Flex",
+        "Standees",
+        "Site Boards",
+        "Hoardings",
+        "Vehicle Branding",
+        "Stationery"
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "ads-and-campaigns",
+      "name": "Ads & Campaigns",
+      "subcategories": [
+        "Meta Ads Creatives",
+        "Google Ads Creatives",
+        "Lead Generation Ads",
+        "Festive Campaigns",
+        "Offer Campaigns",
+        "Retargeting Creatives",
+        "Landing Page Creatives"
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "content-planning",
+      "name": "Content Planning",
+      "subcategories": [
+        "Content Calendar",
+        "Caption Bank",
+        "Hashtag Sets",
+        "Hooks & Scripts",
+        "Content Ideas",
+        "Posting Schedule",
+        "Performance Reports"
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "social-proof",
+      "name": "Social Proof",
+      "subcategories": [
+        "Google Reviews",
+        "Client Testimonials",
+        "Video Testimonials",
+        "Awards & Recognition",
+        "Press & Features",
+        "Case Studies"
+      ]
+    }
+  ]
+}

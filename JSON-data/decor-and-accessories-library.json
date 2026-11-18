@@ -1,0 +1,207 @@
+{
+  "project": "GRUHVAA",
+  "library": "Decor & Accessories Library",
+  "slug": "decor-and-accessories-library",
+  "description": "Mirrors, Artwork, Rugs, Curtains, Decorative Items",
+  "total_albums": 10,
+  "total_subcategories": 127,
+  "albums": [
+    {
+      "id": 1,
+      "slug": "mirrors",
+      "name": "Mirrors",
+      "subcategories": [
+        "Round Mirrors",
+        "Arch Mirrors",
+        "Oval Mirrors",
+        "Full-length Mirrors",
+        "Floor Mirrors",
+        "Backlit LED Mirrors",
+        "Framed Mirrors",
+        "Sunburst Mirrors",
+        "Irregular / Organic Mirrors",
+        "Mirror Walls",
+        "Antique Mirrors",
+        "Bathroom Vanity Mirrors"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "wall-art-and-artwork",
+      "name": "Wall Art & Artwork",
+      "subcategories": [
+        "Abstract Paintings",
+        "Modern Paintings",
+        "Traditional Art",
+        "Canvas Art",
+        "Metal Wall Art",
+        "Wooden Wall Art",
+        "Sculptural Wall Art",
+        "Gallery Walls",
+        "Photography Prints",
+        "Custom Artwork",
+        "Decorative Panels"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "rugs-and-carpets",
+      "name": "Rugs & Carpets",
+      "subcategories": [
+        "Area Rugs",
+        "Living Room Rugs",
+        "Bedroom Rugs",
+        "Dining Room Rugs",
+        "Runner Rugs",
+        "Round Rugs",
+        "Persian Rugs",
+        "Modern Rugs",
+        "Geometric Rugs",
+        "Wool Carpets",
+        "Synthetic Carpets",
+        "Wall-to-wall Carpets",
+        "Handmade Rugs",
+        "Wool Rugs",
+        "Cotton Rugs",
+        "Silk Rugs",
+        "Jute Rugs",
+        "Sisal Rugs",
+        "Polyester Rugs",
+        "Nylon Rugs",
+        "Viscose Rugs",
+        "Machine-made Rugs",
+        "Tufted Rugs",
+        "Woven Rugs"
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "curtains-and-drapes",
+      "name": "Curtains & Drapes",
+      "subcategories": [
+        "Sheer Curtains",
+        "Blackout Curtains",
+        "Linen Curtains",
+        "Cotton Curtains",
+        "Velvet Curtains",
+        "Eyelet Curtains",
+        "Pleated Curtains",
+        "Wave Curtains",
+        "Layered Curtains",
+        "Motorised Curtains",
+        "Decorative Curtains",
+        "Bedroom Curtains",
+        "Living Room Curtains"
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "blinds-and-shutters",
+      "name": "Blinds & Shutters",
+      "subcategories": [
+        "Roller Blinds",
+        "Roman Blinds",
+        "Venetian Blinds",
+        "Vertical Blinds",
+        "Wooden Blinds",
+        "Bamboo Blinds",
+        "Zebra Blinds",
+        "Honeycomb Blinds",
+        "Motorised Blinds",
+        "Outdoor Blinds",
+        "Plantation Shutters"
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "curtain-and-blind-materials",
+      "name": "Curtain & Blind Materials",
+      "subcategories": [
+        "Sheer Fabric",
+        "Blackout Fabric",
+        "Linen Curtains",
+        "Cotton Curtains",
+        "Velvet Curtains",
+        "Polyester Curtains",
+        "Roman Blind Fabric",
+        "Roller Blind Fabric",
+        "Zebra Blind Fabric",
+        "Vertical Blind Material",
+        "Wooden Blind Material",
+        "Bamboo Blind Material"
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "upholstery-and-soft-furnishings",
+      "name": "Upholstery & Soft Furnishings",
+      "subcategories": [
+        "Sofa Upholstery",
+        "Chair Upholstery",
+        "Headboard Upholstery",
+        "Cushion Covers",
+        "Decorative Cushions",
+        "Throws",
+        "Bed Covers",
+        "Bed Runners",
+        "Duvets",
+        "Quilts",
+        "Table Runners",
+        "Decorative Fabrics"
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "home-decor-and-accessories",
+      "name": "Home Decor & Accessories",
+      "subcategories": [
+        "Decorative Vases",
+        "Decorative Bowls",
+        "Sculptures",
+        "Decorative Objects",
+        "Table Decor",
+        "Candle Holders",
+        "Decorative Trays",
+        "Clocks",
+        "Wall Art",
+        "Paintings",
+        "Photo Frames",
+        "Mirrors",
+        "Planters",
+        "Indoor Plants",
+        "Artificial Plants",
+        "Decorative Screens"
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "plants-and-planters",
+      "name": "Plants & Planters",
+      "subcategories": [
+        "Indoor Plants",
+        "Artificial Plants",
+        "Floor Planters",
+        "Table Planters",
+        "Hanging Planters",
+        "Vertical Garden Panels",
+        "Terrariums",
+        "Dried Flowers",
+        "Moss Walls"
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "festive-and-seasonal-decor",
+      "name": "Festive & Seasonal Decor",
+      "subcategories": [
+        "Diwali Decor",
+        "Rangoli & Toran",
+        "Diyas & Lanterns",
+        "Christmas Decor",
+        "Wedding Decor",
+        "Fairy Lights",
+        "Seasonal Table Settings"
+      ]
+    }
+  ]
+}

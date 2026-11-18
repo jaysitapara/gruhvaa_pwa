@@ -1,0 +1,123 @@
+{
+  "project": "GRUHVAA",
+  "library": "Project Library",
+  "slug": "project-library",
+  "description": "Client Projects, Site Photos, Completed Projects",
+  "total_albums": 6,
+  "total_subcategories": 71,
+  "albums": [
+    {
+      "id": 1,
+      "slug": "client-projects",
+      "name": "Client Projects",
+      "subcategories": [
+        "Ongoing Projects",
+        "Upcoming Projects",
+        "On-hold Projects",
+        "Residential Projects",
+        "Commercial Projects",
+        "Turnkey Projects",
+        "Renovation Projects",
+        "Modular Kitchen Projects",
+        "Wardrobe Projects",
+        "Full Home Interiors"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "site-photos",
+      "name": "Site Photos",
+      "subcategories": [
+        "Site Measurement",
+        "Before Work Photos",
+        "Demolition",
+        "Civil Work",
+        "Electrical Work",
+        "Plumbing Work",
+        "False Ceiling Work",
+        "Carpentry Work",
+        "Laminate & Polish Work",
+        "Painting Work",
+        "Tile & Flooring Work",
+        "Installation",
+        "Snag & Finishing",
+        "Site Progress Updates"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "completed-projects",
+      "name": "Completed Projects",
+      "subcategories": [
+        "Final Photoshoot",
+        "Room-wise Photos",
+        "Before & After",
+        "Walkthrough Videos",
+        "Detail Shots",
+        "Night / Lighting Shots",
+        "Handover Photos",
+        "Client Testimonial Photos"
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "project-documents",
+      "name": "Project Documents",
+      "subcategories": [
+        "Floor Plans",
+        "Furniture Layouts",
+        "2D Drawings",
+        "3D Renders",
+        "Electrical Layouts",
+        "Ceiling Layouts",
+        "Material Selection Sheets",
+        "Quotations",
+        "BOQ",
+        "Work Orders",
+        "Project Timelines",
+        "Handover Checklists"
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "projects-by-space",
+      "name": "Projects by Space",
+      "subcategories": [
+        "Living Room",
+        "Bedroom",
+        "Master Bedroom",
+        "Kids Room",
+        "Kitchen",
+        "Dining",
+        "Bathroom",
+        "Puja Room",
+        "Study / Home Office",
+        "Balcony",
+        "Entrance & Foyer",
+        "Office",
+        "Retail / Showroom",
+        "Cafe / Restaurant"
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "projects-by-type",
+      "name": "Projects by Type",
+      "subcategories": [
+        "1 BHK",
+        "2 BHK",
+        "3 BHK",
+        "4 BHK",
+        "Villa",
+        "Bungalow",
+        "Penthouse",
+        "Duplex",
+        "Row House",
+        "Office",
+        "Shop / Showroom",
+        "Clinic",
+        "Cafe / Restaurant"
+      ]
+    }
+  ]
+}

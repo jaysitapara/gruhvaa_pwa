@@ -1,0 +1,516 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+ * GRUHVAA design tokens
+ * Source: gruhvaainterior.vercel.app :root variables.
+ * Runtime values are injected from Admin → Branding as --brand-*.
+ * ───────────────────────────────────────────────────────────── */
+:root {
+  --brand-primary: #1f3b33;
+  --brand-primary-deep: #15302a;
+  --brand-accent: #b08a4e;
+  --brand-accent-ink: #7e5f2b;
+  --brand-bg: #eceae4;
+  --brand-surface: #f5f4f0;
+  --brand-muted: #dcd8cf;
+  --brand-text-muted: #55665e;
+  --brand-on-primary-muted: #bac6c0;
+  --brand-rule: #1f3b3324;
+  --font-scale: 1;
+  --gv-font-display: var(--font-marcellus);
+  --gv-font-body: var(--font-jost);
+  --radius: 6px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --bottom-nav-h: 74px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --ease-arch: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-primary: var(--brand-primary);
+  --color-primary-deep: var(--brand-primary-deep);
+  --color-accent: var(--brand-accent);
+  --color-accent-ink: var(--brand-accent-ink);
+  --color-bg: var(--brand-bg);
+  --color-surface: var(--brand-surface);
+  --color-muted: var(--brand-muted);
+  --color-ink: var(--brand-primary);
+  --color-ink-muted: var(--brand-text-muted);
+  --color-on-primary: var(--brand-bg);
+  --color-on-primary-muted: var(--brand-on-primary-muted);
+  --color-rule: var(--brand-rule);
+  --color-danger: #9b3b2f;
+  --color-success: #2f6b4f;
+
+  --font-heading: var(--gv-font-display), Georgia, serif;
+  --font-sans: var(--gv-font-body), system-ui, sans-serif;
+  --font-gujarati: var(--font-hind-vadodara), sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: var(--radius);
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  --ease-arch: var(--ease-arch);
+  --ease-soft: var(--ease-out-soft);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--brand-rule);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    font-size: calc(100% * var(--font-scale));
+  }
+  body {
+    background: var(--brand-bg);
+    color: var(--brand-primary);
+    font-family: var(--gv-font-body), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    line-height: 1.6;
+    overscroll-behavior-y: none;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--gv-font-display), Georgia, serif;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--brand-accent);
+    color: var(--brand-surface);
+  }
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .container-app {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand-text-muted);
+    font-weight: 500;
+  }
+  .lede {
+    color: var(--brand-text-muted);
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    line-height: 1.6;
+    max-width: 58ch;
+  }
+  .hairline {
+    border-color: var(--brand-rule);
+  }
+  .pb-safe-nav {
+    padding-bottom: calc(var(--bottom-nav-h) + var(--safe-bottom) + 24px);
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--brand-muted) 70%, transparent);
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand-surface) 60%, transparent), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+  .arch-mask {
+    border-top-left-radius: 50% 28%;
+    border-top-right-radius: 50% 28%;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+ * Doorway transition — ported from the Gruhvaa website.
+ * A green arch rises to cover the screen, the mark appears and its
+ * lamp lights, the next screen loads behind it, then the arch lifts.
+ * ───────────────────────────────────────────────────────────── */
+.page-transition {
+  --arch-h: min(50vw, 42vh);
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+}
+.page-transition:not([data-phase="idle"]) {
+  visibility: visible;
+  pointer-events: auto;
+}
+.page-transition__panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-1 * var(--arch-h));
+  height: calc(100% + var(--arch-h));
+  background: var(--brand-primary);
+  border-top-left-radius: 50% var(--arch-h);
+  border-top-right-radius: 50% var(--arch-h);
+  transform: translateY(100%);
+}
+.page-transition__mark {
+  position: absolute;
+  inset: var(--arch-h) 0 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+}
+.page-transition__mark circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.4);
+  opacity: 0;
+}
+.page-transition[data-phase="cover"] .page-transition__panel,
+.page-transition[data-phase="hold"] .page-transition__panel {
+  transform: translateY(0);
+  transition: transform 350ms cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+.page-transition[data-phase="cover"] .page-transition__mark,
+.page-transition[data-phase="hold"] .page-transition__mark {
+  opacity: 1;
+  transition: opacity 200ms ease 180ms;
+}
+.page-transition[data-phase="cover"] .page-transition__mark circle,
+.page-transition[data-phase="hold"] .page-transition__mark circle {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 200ms ease 280ms, transform 300ms cubic-bezier(0.22, 1, 0.36, 1) 280ms;
+}
+.page-transition[data-phase="hold"] .page-transition__mark circle {
+  animation: lamp-pulse 1.1s ease-in-out 0.6s infinite;
+}
+.page-transition[data-phase="reveal"] .page-transition__panel {
+  transform: translateY(-100%);
+  transition: transform 350ms cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+.page-transition[data-phase="reveal"] .page-transition__mark,
+.page-transition[data-phase="reveal"] .page-transition__mark circle {
+  opacity: 1;
+  transform: none;
+}
+@keyframes lamp-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* ── Launch splash (pure CSS: animates from the first paint, before JS) ──
+ * Timeline: logo settles in (0–1.2s) · ground line (0.25–1.35s) · doorway draws (0.45–2.25s)
+ * · lamp glows on (2.05s) · name focuses in (2.1s) · gentle hold · zoom-through fade out.
+ * Only opacity/transform/stroke animate → smooth on mid-range phones. */
+.gv-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-primary);
+  color: var(--brand-bg);
+  transition: opacity 700ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity;
+}
+html[data-splash="done"] .gv-splash {
+  display: none;
+}
+html[data-splash="show"] {
+  overflow: hidden;
+}
+.gv-splash[data-phase="leave"] {
+  opacity: 0;
+}
+.gv-splash__mark {
+  display: block;
+  width: min(34vh, 260px);
+  height: min(34vh, 260px);
+  flex-shrink: 0;
+  overflow: visible;
+  opacity: 0;
+  transform: scale(0.94);
+  animation: splash-settle 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+  transition: transform 800ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
+}
+/* exit: step through the doorway */
+.gv-splash[data-phase="leave"] .gv-splash__mark {
+  transform: scale(1.12);
+}
+.gv-splash[data-phase="leave"] .gv-splash__text {
+  transform: translateY(-6px);
+}
+.gv-splash__ground,
+.gv-splash__door {
+  stroke-dasharray: 1 3;
+  stroke-dashoffset: 1;
+  stroke-linecap: butt;
+  opacity: 0;
+}
+.gv-splash__ground {
+  stroke: var(--brand-accent);
+  stroke-width: 2;
+  animation: splash-draw 1.1s cubic-bezier(0.45, 0, 0.2, 1) 0.25s forwards;
+}
+.gv-splash__door {
+  stroke: var(--brand-bg);
+  stroke-width: 11;
+  stroke-linejoin: miter;
+  animation: splash-draw 1.8s cubic-bezier(0.45, 0, 0.2, 1) 0.45s forwards;
+}
+.gv-splash__lamp,
+.gv-splash__ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+.gv-splash__lamp {
+  fill: var(--brand-accent);
+  transform: scale(0.3);
+  animation: splash-lamp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 2.05s forwards;
+}
+.gv-splash__ring {
+  fill: none;
+  stroke: var(--brand-accent);
+  stroke-width: 1.2;
+  animation: splash-ring 1.6s cubic-bezier(0.22, 1, 0.36, 1) 2.2s forwards;
+}
+.gv-splash__text {
+  margin-top: 1.75rem;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  filter: blur(6px);
+  animation: splash-text 0.9s cubic-bezier(0.22, 1, 0.36, 1) 2.1s forwards;
+  transition: transform 800ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity, filter;
+}
+.gv-splash__name {
+  min-height: 2.3rem;
+  font-family: var(--gv-font-display), Georgia, serif;
+  font-size: 2.3rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+}
+.gv-splash__gu {
+  margin-top: 0.5rem;
+  font-family: var(--font-hind-vadodara), sans-serif;
+  font-size: 1.1rem;
+  color: var(--brand-on-primary-muted);
+}
+@keyframes splash-settle {
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes splash-draw {
+  0% { opacity: 1; stroke-dashoffset: 1; }
+  100% { opacity: 1; stroke-dashoffset: 0; }
+}
+@keyframes splash-lamp {
+  0% { opacity: 0; transform: scale(0.3); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes splash-ring {
+  0% { opacity: 0.55; transform: scale(1); }
+  100% { opacity: 0; transform: scale(7); }
+}
+@keyframes splash-text {
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gv-splash__mark, .gv-splash__ground, .gv-splash__door, .gv-splash__lamp, .gv-splash__text { animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; filter: none; }
+  .gv-splash__ring { display: none; }
+  .gv-splash { transition: opacity 0.25s; }
+}
+
+/* Loader mark: the doorway draws itself, the lamp breathes. */
+.arch-loader path {
+  stroke-dasharray: 1 3;
+  stroke-dashoffset: 1;
+  animation: arch-draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.arch-loader circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: arch-lamp 1.6s ease-in-out infinite;
+}
+@keyframes arch-draw {
+  0% { stroke-dashoffset: 1; }
+  55%, 80% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -1; }
+}
+@keyframes arch-lamp {
+  0%, 35% { transform: scale(0); opacity: 0; }
+  55%, 85% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+/* iOS-style touch feedback */
+.pressable {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-touch-callout: none;
+}
+.pressable:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition { display: none; }
+  .arch-loader path { animation: none; stroke-dashoffset: 0; }
+  .arch-loader circle { animation: none; }
+}
+
+/* Designed dropdown open/close */
+.gv-select-content[data-state="open"] { animation: gv-select-in 180ms cubic-bezier(0.22, 1, 0.36, 1); transform-origin: var(--radix-select-content-transform-origin); }
+.gv-select-content[data-state="closed"] { animation: gv-select-out 120ms ease-in; }
+@keyframes gv-select-in { from { opacity: 0; transform: translateY(-4px) scale(0.97); } }
+@keyframes gv-select-out { to { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+
+
+
+/* ─────────────────────────────────────────────────────────────
+ * Liquid Glass (iOS 26–style material)
+ * Frosted + saturated backdrop, bright rim light on the top edge,
+ * soft inner shadow on the bottom edge, and a specular highlight
+ * that follows the pointer/finger (--gx / --gy set by GlassPointer).
+ * ───────────────────────────────────────────────────────────── */
+@layer components {
+.glass {
+  --glass-tint: color-mix(in srgb, var(--brand-surface) 58%, transparent);
+  position: relative;
+  isolation: isolate;
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 0 rgba(31, 59, 51, 0.06),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.35),
+    0 8px 32px -10px rgba(21, 48, 42, 0.28),
+    0 2px 6px -2px rgba(21, 48, 42, 0.1);
+}
+/* specular highlight (moves with the finger) */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(120% 90% at var(--gx, 30%) var(--gy, 0%), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 42%);
+  opacity: 0.85;
+  transition: opacity 300ms ease;
+}
+/* thin refractive rim */
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.08) 38%, rgba(176, 138, 78, 0.18) 70%, rgba(255, 255, 255, 0.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.glass-strong {
+  --glass-tint: color-mix(in srgb, var(--brand-surface) 74%, transparent);
+}
+.glass-clear {
+  --glass-tint: color-mix(in srgb, var(--brand-surface) 32%, transparent);
+}
+.glass-dark {
+  --glass-tint: color-mix(in srgb, var(--brand-primary-deep) 55%, transparent);
+  color: var(--brand-bg);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.12),
+    0 10px 32px -10px rgba(0, 0, 0, 0.45);
+}
+.glass-dark::before {
+  opacity: 0.35;
+}
+/* liquid press: glass squishes and springs back */
+.glass-press {
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.glass-press:active {
+  transform: scale(0.94, 0.92);
+  transition-duration: 120ms;
+}
+}
+
+/* browsers without backdrop-filter: solid, still readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { --glass-tint: color-mix(in srgb, var(--brand-surface) 96%, transparent); }
+  .glass-dark { --glass-tint: var(--brand-primary-deep); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { --glass-tint: var(--brand-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .glass-dark { --glass-tint: var(--brand-primary-deep); }
+}

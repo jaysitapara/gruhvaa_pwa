@@ -1,0 +1,836 @@
+{
+  "project": "GRUHVAA",
+  "library": "Design Library",
+  "slug": "design-library",
+  "description": "Interior Design References",
+  "total_albums": 41,
+  "total_subcategories": 539,
+  "albums": [
+    {
+      "id": 1,
+      "slug": "living-room-designs",
+      "name": "Living Room Designs",
+      "subcategories": [
+        "Modern Living Room",
+        "Contemporary Living Room",
+        "Luxury Living Room",
+        "Minimalist Living Room",
+        "Scandinavian Living Room",
+        "Traditional Living Room",
+        "Small Living Room",
+        "Open-plan Living Room",
+        "Formal Living Room",
+        "Family Living Room",
+        "Double-height Living Room",
+        "Apartment Living Room"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "bedroom-designs",
+      "name": "Bedroom Designs",
+      "subcategories": [
+        "Modern Bedroom",
+        "Contemporary Bedroom",
+        "Luxury Bedroom",
+        "Minimalist Bedroom",
+        "Scandinavian Bedroom",
+        "Traditional Bedroom",
+        "Small Bedroom",
+        "Compact Bedroom",
+        "Apartment Bedroom",
+        "Guest Bedroom",
+        "Couple Bedroom",
+        "Teenager Bedroom"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "master-bedroom-designs",
+      "name": "Master Bedroom Designs",
+      "subcategories": [
+        "Luxury Master Bedroom",
+        "Modern Master Bedroom",
+        "Minimalist Master Bedroom",
+        "Contemporary Master Bedroom",
+        "Master Bedroom with Walk-in Closet",
+        "Master Bedroom with Study",
+        "Master Bedroom with Sitting Area",
+        "Master Bedroom with TV Unit",
+        "Master Bedroom with Attached Bathroom"
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "kids-room-designs",
+      "name": "Kids Room Designs",
+      "subcategories": [
+        "Boys Bedroom",
+        "Girls Bedroom",
+        "Toddler Room",
+        "Shared Kids Bedroom",
+        "Bunk Bed Room",
+        "Kids Study Room",
+        "Playroom",
+        "Themed Kids Room",
+        "Space-saving Kids Room",
+        "Teenager Room"
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "guest-room-designs",
+      "name": "Guest Room Designs",
+      "subcategories": [
+        "Modern Guest Room",
+        "Luxury Guest Room",
+        "Minimalist Guest Room",
+        "Compact Guest Room",
+        "Guest Bedroom with Storage",
+        "Guest Bedroom with Study",
+        "Multi-purpose Guest Room"
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "kitchen-designs",
+      "name": "Kitchen Designs",
+      "subcategories": [
+        "L-shaped Kitchen",
+        "U-shaped Kitchen",
+        "Parallel Kitchen",
+        "Straight Kitchen",
+        "Island Kitchen",
+        "Peninsula Kitchen",
+        "Open Kitchen",
+        "Closed Kitchen",
+        "G-shaped Kitchen",
+        "Small Kitchen",
+        "Luxury Kitchen",
+        "Modern Kitchen",
+        "Contemporary Kitchen",
+        "Minimalist Kitchen"
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "modular-kitchen",
+      "name": "Modular Kitchen",
+      "subcategories": [
+        "L-shaped Kitchen",
+        "U-shaped Kitchen",
+        "Parallel Kitchen",
+        "Straight Kitchen",
+        "Island Kitchen",
+        "Peninsula Kitchen",
+        "G-shaped Kitchen",
+        "Open Kitchen",
+        "Closed Kitchen",
+        "Handleless Kitchen",
+        "Modern Kitchen",
+        "Luxury Kitchen",
+        "Minimalist Kitchen",
+        "Two-tone Kitchen",
+        "Small Modular Kitchen"
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "dining-room-designs",
+      "name": "Dining Room Designs",
+      "subcategories": [
+        "Modern Dining Room",
+        "Luxury Dining Room",
+        "Minimalist Dining Room",
+        "Formal Dining Room",
+        "Casual Dining Room",
+        "Open Dining Area",
+        "Compact Dining Area",
+        "Dining with Crockery Unit",
+        "Dining with Partition",
+        "Dining with Kitchen Island"
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "bathroom-designs",
+      "name": "Bathroom Designs",
+      "subcategories": [
+        "Modern Bathroom",
+        "Luxury Bathroom",
+        "Minimalist Bathroom",
+        "Contemporary Bathroom",
+        "Small Bathroom",
+        "Master Bathroom",
+        "Guest Bathroom",
+        "Attached Bathroom",
+        "Wet Room",
+        "Dry & Wet Bathroom",
+        "Powder Bathroom",
+        "Spa-style Bathroom"
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "home-office-and-study-room-designs",
+      "name": "Home Office & Study Room Designs",
+      "subcategories": [
+        "Modern Home Office",
+        "Luxury Home Office",
+        "Minimalist Home Office",
+        "Compact Home Office",
+        "Work-from-home Setup",
+        "Executive Office",
+        "Study Room",
+        "Shared Study Room",
+        "Study with Bookshelf",
+        "Study with Storage",
+        "Wall-mounted Study Setup"
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "puja-room-designs",
+      "name": "Puja Room Designs",
+      "subcategories": [
+        "Modern Pooja Room",
+        "Traditional Pooja Room",
+        "Marble Pooja Room",
+        "Wooden Pooja Room",
+        "Compact Pooja Unit",
+        "Wall-mounted Pooja Unit",
+        "Pooja Room with Partition",
+        "Pooja Room with Backlit Panel",
+        "Luxury Pooja Room"
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "walk-in-wardrobe-and-dressing-room-designs",
+      "name": "Walk-In Wardrobe & Dressing Room Designs",
+      "subcategories": [
+        "Luxury Walk-in Closet",
+        "Compact Walk-in Closet",
+        "U-shaped Walk-in Closet",
+        "L-shaped Walk-in Closet",
+        "Island Walk-in Closet",
+        "Open Wardrobe Room",
+        "Dressing Room with Mirror",
+        "Dressing Room with Seating",
+        "Dressing Room with Vanity",
+        "His & Her Wardrobe"
+      ]
+    },
+    {
+      "id": 13,
+      "slug": "home-theatre-and-entertainment-room-designs",
+      "name": "Home Theatre & Entertainment Room Designs",
+      "subcategories": [
+        "Luxury Home Theatre",
+        "Modern Home Theatre",
+        "Compact Home Theatre",
+        "Dedicated Cinema Room",
+        "Media Room",
+        "Gaming & Entertainment Room",
+        "Acoustic Home Theatre",
+        "Home Theatre Seating",
+        "Media Wall Designs"
+      ]
+    },
+    {
+      "id": 14,
+      "slug": "entrance-and-foyer-designs",
+      "name": "Entrance & Foyer Designs",
+      "subcategories": [
+        "Main Entrance Designs",
+        "Modern Foyer",
+        "Luxury Foyer",
+        "Minimalist Foyer",
+        "Compact Foyer",
+        "Entrance Console Designs",
+        "Entrance Storage Designs",
+        "Shoe Storage Entrance",
+        "Entrance Partition",
+        "Decorative Entrance Wall"
+      ]
+    },
+    {
+      "id": 15,
+      "slug": "balcony-and-terrace-designs",
+      "name": "Balcony & Terrace Designs",
+      "subcategories": [
+        "Small Balcony",
+        "Large Balcony",
+        "Modern Balcony",
+        "Luxury Balcony",
+        "Open Balcony",
+        "Covered Balcony",
+        "Green Balcony",
+        "Vertical Garden Balcony",
+        "Balcony Seating",
+        "Balcony Storage",
+        "Terrace Garden",
+        "Rooftop Terrace",
+        "Terrace Lounge",
+        "Outdoor Dining Area"
+      ]
+    },
+    {
+      "id": 16,
+      "slug": "utility-laundry-and-storage-room-designs",
+      "name": "Utility, Laundry & Storage Room Designs",
+      "subcategories": [
+        "Laundry Room",
+        "Utility Room",
+        "Washing Machine Area",
+        "Utility Storage",
+        "Pantry Room",
+        "Storage Room",
+        "Multipurpose Utility Room",
+        "Compact Utility Area",
+        "Cleaning Storage",
+        "Linen Storage"
+      ]
+    },
+    {
+      "id": 17,
+      "slug": "other-special-interior-spaces",
+      "name": "Other Special Interior Spaces",
+      "subcategories": [
+        "Library & Reading Room",
+        "Home Gaming Room",
+        "Music Room",
+        "Hobby Room",
+        "Meditation Room",
+        "Prayer & Meditation Space",
+        "Passage & Corridor",
+        "Servant Room",
+        "Multipurpose Room",
+        "Indoor Recreation Room"
+      ]
+    },
+    {
+      "id": 18,
+      "slug": "ceiling-designs",
+      "name": "Ceiling Designs",
+      "subcategories": [
+        "POP Ceiling",
+        "Gypsum Ceiling",
+        "False Ceiling",
+        "Wooden Ceiling",
+        "PVC Ceiling",
+        "Metal Ceiling",
+        "Stretch Ceiling",
+        "Tray Ceiling",
+        "Coffered Ceiling",
+        "Floating Ceiling",
+        "Cove Ceiling",
+        "Layered Ceiling",
+        "Geometric Ceiling",
+        "Linear Ceiling",
+        "Minimalist Ceiling",
+        "Luxury Ceiling",
+        "Bedroom Ceiling",
+        "Living Room Ceiling",
+        "Kitchen Ceiling",
+        "Bathroom Ceiling",
+        "Commercial Ceiling"
+      ]
+    },
+    {
+      "id": 19,
+      "slug": "wall-designs-and-treatments",
+      "name": "Wall Designs & Treatments",
+      "subcategories": [
+        "TV Feature Wall",
+        "Bedroom Feature Wall",
+        "Living Room Feature Wall",
+        "Dining Feature Wall",
+        "Marble Wall",
+        "Wooden Wall",
+        "Fluted Wall",
+        "3D Wall Panels",
+        "WPC Wall Panels",
+        "PVC Wall Panels",
+        "MDF Wall Panels",
+        "Fabric Wall Panels",
+        "Stone Cladding Wall",
+        "Brick Wall",
+        "Concrete Finish Wall",
+        "Textured Wall",
+        "Decorative Wall",
+        "Geometric Wall",
+        "Backlit Wall",
+        "Mirror Wall",
+        "Metal Wall",
+        "Upholstered Wall",
+        "Wallpaper Wall",
+        "Slat Wall",
+        "Moulding Wall"
+      ]
+    },
+    {
+      "id": 20,
+      "slug": "flooring-designs",
+      "name": "Flooring Designs",
+      "subcategories": [
+        "Wooden Flooring",
+        "Laminate Flooring",
+        "Vinyl Flooring",
+        "SPC Flooring",
+        "LVT Flooring",
+        "Engineered Wood Flooring",
+        "Parquet Flooring",
+        "Herringbone Flooring",
+        "Chevron Flooring",
+        "Marble Flooring",
+        "Granite Flooring",
+        "Terrazzo Flooring",
+        "Concrete Flooring",
+        "Epoxy Flooring",
+        "Carpet Flooring",
+        "Ceramic Flooring",
+        "Porcelain Flooring",
+        "Mosaic Flooring",
+        "Microcement Flooring",
+        "Outdoor Deck Flooring"
+      ]
+    },
+    {
+      "id": 21,
+      "slug": "partitions-and-dividers",
+      "name": "Partitions & Dividers",
+      "subcategories": [
+        "Wooden Partitions",
+        "Glass Partitions",
+        "Metal Partitions",
+        "MDF Partitions",
+        "CNC Partitions",
+        "Jali Partitions",
+        "Fluted Partitions",
+        "Sliding Partitions",
+        "Folding Partitions",
+        "Movable Partitions",
+        "Decorative Partitions",
+        "Open Shelving Partitions",
+        "Living-Dining Partitions",
+        "Kitchen Partitions",
+        "Bedroom Partitions",
+        "Office Partitions"
+      ]
+    },
+    {
+      "id": 22,
+      "slug": "staircase-and-railing-designs",
+      "name": "Staircase & Railing Designs",
+      "subcategories": [
+        "Straight Staircase",
+        "L-shaped Staircase",
+        "U-shaped Staircase",
+        "Spiral Staircase",
+        "Floating Staircase",
+        "Cantilever Staircase",
+        "Curved Staircase",
+        "Wooden Staircase",
+        "Marble Staircase",
+        "Glass Staircase",
+        "Metal Staircase",
+        "Concrete Staircase",
+        "Modern Staircase",
+        "Luxury Staircase",
+        "Glass Railing",
+        "SS Railing",
+        "Wooden Railing",
+        "Metal Railing",
+        "Cable Railing",
+        "Frameless Railing"
+      ]
+    },
+    {
+      "id": 23,
+      "slug": "architectural-details",
+      "name": "Architectural Details",
+      "subcategories": [
+        "Arch Designs",
+        "Door Opening Designs",
+        "Decorative Columns",
+        "Pillar Designs",
+        "Wall Niches",
+        "Recessed Wall Niches",
+        "Moulding Designs",
+        "Cornice Designs",
+        "Skirting Designs",
+        "Decorative Trims",
+        "Cove Details",
+        "Ceiling-to-Wall Details",
+        "Wall-to-Floor Details",
+        "Acoustic Treatments"
+      ]
+    },
+    {
+      "id": 24,
+      "slug": "door-designs",
+      "name": "Door Designs",
+      "subcategories": [
+        "Main Entrance Doors",
+        "Bedroom Doors",
+        "Bathroom Doors",
+        "Sliding Doors",
+        "Folding Doors",
+        "Pocket Doors",
+        "Flush Doors",
+        "Panel Doors",
+        "Wooden Doors",
+        "Glass Doors",
+        "Metal Doors",
+        "Veneer Doors",
+        "Laminated Doors",
+        "CNC Doors",
+        "WPC Doors",
+        "Decorative Doors",
+        "Pivot Doors",
+        "Double Doors"
+      ]
+    },
+    {
+      "id": 25,
+      "slug": "window-designs-and-systems",
+      "name": "Window Designs & Systems",
+      "subcategories": [
+        "Sliding Windows",
+        "Casement Windows",
+        "Tilt & Turn Windows",
+        "Fixed Windows",
+        "Awning Windows",
+        "Bay Windows",
+        "Corner Windows",
+        "French Windows",
+        "Aluminium Windows",
+        "UPVC Windows",
+        "Wooden Windows",
+        "Glass Windows",
+        "Acoustic Windows",
+        "Large Picture Windows"
+      ]
+    },
+    {
+      "id": 26,
+      "slug": "exterior-facade-designs",
+      "name": "Exterior Facade Designs",
+      "subcategories": [
+        "Modern House Facade",
+        "Contemporary Facade",
+        "Luxury House Facade",
+        "Minimalist Facade",
+        "Stone Facade",
+        "Wooden Facade",
+        "Glass Facade",
+        "Brick Facade",
+        "Concrete Facade",
+        "Metal Facade",
+        "Front Elevation",
+        "Side Elevation",
+        "Villa Facade",
+        "Apartment Facade"
+      ]
+    },
+    {
+      "id": 27,
+      "slug": "garden-and-landscape-designs",
+      "name": "Garden & Landscape Designs",
+      "subcategories": [
+        "Front Yard Landscape",
+        "Backyard Landscape",
+        "Small Garden",
+        "Modern Garden",
+        "Luxury Garden",
+        "Vertical Garden",
+        "Japanese Garden",
+        "Tropical Garden",
+        "Rock Garden",
+        "Zen Garden",
+        "Courtyard Garden",
+        "Terrace Garden",
+        "Balcony Garden",
+        "Indoor Garden",
+        "Water Features"
+      ]
+    },
+    {
+      "id": 28,
+      "slug": "outdoor-structures-and-features",
+      "name": "Outdoor Structures & Features",
+      "subcategories": [
+        "Pergola Designs",
+        "Gazebo Designs",
+        "Patio Designs",
+        "Verandah Designs",
+        "Deck Designs",
+        "Outdoor Kitchen",
+        "Swimming Pool Designs",
+        "Poolside Seating",
+        "Outdoor Dining",
+        "Outdoor Lounge",
+        "Boundary Wall Designs",
+        "Gate Designs",
+        "Outdoor Flooring",
+        "Garden Pathways",
+        "Outdoor Fireplaces"
+      ]
+    },
+    {
+      "id": 29,
+      "slug": "office-interior-designs",
+      "name": "Office Interior Designs",
+      "subcategories": [
+        "Corporate Office",
+        "Modern Office",
+        "Luxury Office",
+        "Small Office",
+        "Open Office",
+        "Private Cabin",
+        "Executive Cabin",
+        "Reception Area",
+        "Waiting Area",
+        "Conference Room",
+        "Meeting Room",
+        "Workstation Area",
+        "Breakout Area",
+        "Pantry Area",
+        "Co-working Space"
+      ]
+    },
+    {
+      "id": 30,
+      "slug": "retail-and-showroom-designs",
+      "name": "Retail & Showroom Designs",
+      "subcategories": [
+        "Clothing Showroom",
+        "Jewellery Showroom",
+        "Furniture Showroom",
+        "Electronics Showroom",
+        "Footwear Store",
+        "Cosmetic Store",
+        "Grocery Store",
+        "Luxury Retail Store",
+        "Display Shelving",
+        "Product Display Units",
+        "Retail Counters",
+        "Cash Counters",
+        "Window Displays"
+      ]
+    },
+    {
+      "id": 31,
+      "slug": "restaurant-and-cafe-designs",
+      "name": "Restaurant & Cafe Designs",
+      "subcategories": [
+        "Fine Dining Restaurant",
+        "Casual Restaurant",
+        "Cafe Interior",
+        "Coffee Shop",
+        "Fast Food Restaurant",
+        "Bakery Interior",
+        "Bar Interior",
+        "Lounge Interior",
+        "Restaurant Seating",
+        "Restaurant Counters",
+        "Buffet Area",
+        "Open Kitchen",
+        "Outdoor Cafe"
+      ]
+    },
+    {
+      "id": 32,
+      "slug": "hotel-and-hospitality-designs",
+      "name": "Hotel & Hospitality Designs",
+      "subcategories": [
+        "Hotel Lobby",
+        "Hotel Reception",
+        "Hotel Rooms",
+        "Luxury Hotel Suites",
+        "Hotel Corridors",
+        "Hotel Restaurants",
+        "Resort Interiors",
+        "Spa Interiors",
+        "Lounge Areas",
+        "Banquet Halls",
+        "Guest Waiting Areas"
+      ]
+    },
+    {
+      "id": 33,
+      "slug": "other-commercial-spaces",
+      "name": "Other Commercial Spaces",
+      "subcategories": [
+        "Salon Interior",
+        "Spa Interior",
+        "Clinic Interior",
+        "Dental Clinic",
+        "Hospital Interior",
+        "Educational Institution",
+        "Coaching Centre",
+        "Preschool Interior",
+        "Library Interior",
+        "Gym Interior",
+        "Yoga Studio",
+        "Wellness Centre"
+      ]
+    },
+    {
+      "id": 34,
+      "slug": "interior-design-styles",
+      "name": "Interior Design Styles",
+      "subcategories": [
+        "Modern",
+        "Contemporary",
+        "Minimalist",
+        "Scandinavian",
+        "Industrial",
+        "Traditional",
+        "Transitional",
+        "Mid-century Modern",
+        "Japandi",
+        "Bohemian",
+        "Mediterranean",
+        "Rustic",
+        "Art Deco",
+        "Eclectic",
+        "Coastal",
+        "Luxury",
+        "Classic",
+        "Neoclassical"
+      ]
+    },
+    {
+      "id": 35,
+      "slug": "colour-palette-collections",
+      "name": "Colour Palette Collections",
+      "subcategories": [
+        "Neutral Colour Palettes",
+        "Warm Colour Palettes",
+        "Cool Colour Palettes",
+        "Earthy Colour Palettes",
+        "Monochromatic Palettes",
+        "Pastel Palettes",
+        "Bold Colour Palettes",
+        "Luxury Colour Combinations",
+        "Bedroom Colour Combinations",
+        "Living Room Colour Combinations",
+        "Kitchen Colour Combinations",
+        "Bathroom Colour Combinations",
+        "Wood & Laminate Combinations"
+      ]
+    },
+    {
+      "id": 36,
+      "slug": "material-combination-collections",
+      "name": "Material Combination Collections",
+      "subcategories": [
+        "Wood & Marble Combinations",
+        "Laminate & Veneer Combinations",
+        "Metal & Wood Combinations",
+        "Glass & Metal Combinations",
+        "Stone & Wood Combinations",
+        "Fabric & Wood Combinations",
+        "Kitchen Material Combinations",
+        "Wardrobe Material Combinations",
+        "Bedroom Material Combinations",
+        "Living Room Material Combinations"
+      ]
+    },
+    {
+      "id": 37,
+      "slug": "space-saving-design-solutions",
+      "name": "Space-Saving Design Solutions",
+      "subcategories": [
+        "Small Apartment Solutions",
+        "Compact Kitchen Solutions",
+        "Small Bedroom Solutions",
+        "Hidden Storage Solutions",
+        "Foldable Furniture",
+        "Multi-purpose Furniture",
+        "Wall-mounted Furniture",
+        "Vertical Storage",
+        "Under-bed Storage",
+        "Corner Storage",
+        "Small Bathroom Solutions",
+        "Compact Wardrobe Solutions"
+      ]
+    },
+    {
+      "id": 38,
+      "slug": "2d-plans-and-layout-references",
+      "name": "2D Plans & Layout References",
+      "subcategories": [
+        "Living Room Layouts",
+        "Bedroom Layouts",
+        "Kitchen Layouts",
+        "Bathroom Layouts",
+        "Dining Layouts",
+        "Office Layouts",
+        "Furniture Layouts",
+        "Electrical Layouts",
+        "Lighting Layouts",
+        "Ceiling Layouts",
+        "Flooring Layouts",
+        "Partition Layouts"
+      ]
+    },
+    {
+      "id": 39,
+      "slug": "3d-interior-design-references",
+      "name": "3D Interior Design References",
+      "subcategories": [
+        "3D Living Room Designs",
+        "3D Bedroom Designs",
+        "3D Kitchen Designs",
+        "3D Bathroom Designs",
+        "3D Office Designs",
+        "3D Furniture Models",
+        "3D Ceiling Designs",
+        "3D Wall Designs",
+        "3D Lighting Designs",
+        "3D Material Visualisations"
+      ]
+    },
+    {
+      "id": 40,
+      "slug": "furniture-drawings-and-technical-details",
+      "name": "Furniture Drawings & Technical Details",
+      "subcategories": [
+        "Bed Detail Drawings",
+        "Wardrobe Detail Drawings",
+        "Kitchen Cabinet Drawings",
+        "TV Unit Drawings",
+        "Sofa Drawings",
+        "Dining Table Drawings",
+        "Study Table Drawings",
+        "Dressing Table Drawings",
+        "Storage Unit Drawings",
+        "Hardware Installation Details",
+        "Joinery Details",
+        "Furniture Dimensions"
+      ]
+    },
+    {
+      "id": 41,
+      "slug": "interior-construction-details",
+      "name": "Interior Construction Details",
+      "subcategories": [
+        "False Ceiling Details",
+        "Wall Panel Installation Details",
+        "Flooring Installation Details",
+        "Door Frame Details",
+        "Window Frame Details",
+        "Partition Details",
+        "Kitchen Installation Details",
+        "Bathroom Waterproofing Details",
+        "Electrical Installation Details",
+        "Lighting Installation Details",
+        "Hardware Installation Details",
+        "Skirting & Cornice Details"
+      ]
+    }
+  ]
+}

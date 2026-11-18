@@ -1,0 +1,141 @@
+{
+  "project": "GRUHVAA",
+  "library": "Electrical & Automation Library",
+  "slug": "electrical-and-automation-library",
+  "description": "Switches, Smart Home, Electrical Accessories",
+  "total_albums": 7,
+  "total_subcategories": 82,
+  "albums": [
+    {
+      "id": 1,
+      "slug": "electrical-switches-and-sockets",
+      "name": "Electrical Switches & Sockets",
+      "subcategories": [
+        "Modular Switches",
+        "Smart Switches",
+        "Touch Switches",
+        "Glass Switches",
+        "Metal Switches",
+        "Wooden Finish Switches",
+        "USB Sockets",
+        "Universal Sockets",
+        "Data Sockets",
+        "TV Sockets",
+        "Floor Boxes",
+        "Pop-up Sockets",
+        "Dimmer Switches"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "smart-home-and-automation",
+      "name": "Smart Home & Automation",
+      "subcategories": [
+        "Smart Lighting Controls",
+        "Smart Curtains",
+        "Smart Blinds",
+        "Smart Door Locks",
+        "Smart Thermostats",
+        "Smart AC Controls",
+        "Motion Sensors",
+        "Smart Doorbells",
+        "Home Automation Panels",
+        "Voice-controlled Systems",
+        "Smart Home Hubs",
+        "Smart Lighting",
+        "Smart Switches",
+        "Smart Security"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "hvac-security-and-audio-visual-systems",
+      "name": "HVAC, Security & Audio-Visual Systems",
+      "subcategories": [
+        "Split Air Conditioners",
+        "Cassette Air Conditioners",
+        "Ducted AC Systems",
+        "VRV / VRF Systems",
+        "Ventilation Systems",
+        "Exhaust Systems",
+        "CCTV Systems",
+        "Video Door Phones",
+        "Intruder Alarm Systems",
+        "Home Theatre Speakers",
+        "In-wall Speakers",
+        "Ceiling Speakers",
+        "Multi-room Audio",
+        "Home Networking",
+        "Inverter & Backup Systems"
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "wiring-cables-and-conduits",
+      "name": "Wiring, Cables & Conduits",
+      "subcategories": [
+        "House Wires",
+        "FR / FRLS Wires",
+        "Armoured Cables",
+        "LAN / CAT6 Cables",
+        "HDMI Cables",
+        "Speaker Cables",
+        "Coaxial Cables",
+        "PVC Conduits",
+        "Flexible Conduits",
+        "GI Conduits",
+        "Cable Trays",
+        "Junction Boxes",
+        "Concealed Boxes"
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "distribution-and-protection",
+      "name": "Distribution & Protection",
+      "subcategories": [
+        "Distribution Boards",
+        "MCBs",
+        "RCCBs / ELCBs",
+        "Isolators",
+        "Changeover Switches",
+        "Surge Protection Devices",
+        "Energy Meters",
+        "Earthing Systems",
+        "Voltage Stabilisers"
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "fans-and-appliances-points",
+      "name": "Fans & Appliances Points",
+      "subcategories": [
+        "Ceiling Fans",
+        "BLDC Fans",
+        "Designer Fans",
+        "Fans with Lights",
+        "Exhaust Fans",
+        "Wall Fans",
+        "Geyser Points",
+        "Chimney Points",
+        "Appliance Garage Sockets"
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "electrical-accessories",
+      "name": "Electrical Accessories",
+      "subcategories": [
+        "Extension Boards",
+        "Plug Adapters",
+        "Floor Pop-up Sockets",
+        "Desk Grommet Sockets",
+        "USB Charging Modules",
+        "Wireless Charging Modules",
+        "Bell Push & Door Bells",
+        "Cable Organisers",
+        "Cable Clips & Ties"
+      ]
+    }
+  ]
+}

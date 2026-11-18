@@ -1,0 +1,86 @@
+{
+  "project": "GRUHVAA",
+  "total_libraries": 10,
+  "libraries": [
+    {
+      "library": "Design Library",
+      "slug": "design-library",
+      "file": "design-library.json",
+      "description": "Interior Design References",
+      "total_albums": 41,
+      "total_subcategories": 539
+    },
+    {
+      "library": "Furniture Library",
+      "slug": "furniture-library",
+      "file": "furniture-library.json",
+      "description": "All Furniture Designs",
+      "total_albums": 18,
+      "total_subcategories": 251
+    },
+    {
+      "library": "Material Library",
+      "slug": "material-library",
+      "file": "material-library.json",
+      "description": "All Building & Interior Materials",
+      "total_albums": 19,
+      "total_subcategories": 282
+    },
+    {
+      "library": "Hardware Library",
+      "slug": "hardware-library",
+      "file": "hardware-library.json",
+      "description": "All Hardware Products",
+      "total_albums": 9,
+      "total_subcategories": 133
+    },
+    {
+      "library": "Lighting Library",
+      "slug": "lighting-library",
+      "file": "lighting-library.json",
+      "description": "All Lighting Products",
+      "total_albums": 10,
+      "total_subcategories": 91
+    },
+    {
+      "library": "Surface & Finishes Library",
+      "slug": "surface-and-finishes-library",
+      "file": "surface-and-finishes-library.json",
+      "description": "Tiles, Marble, Wallpaper, Paint, Textures",
+      "total_albums": 12,
+      "total_subcategories": 163
+    },
+    {
+      "library": "Electrical & Automation Library",
+      "slug": "electrical-and-automation-library",
+      "file": "electrical-and-automation-library.json",
+      "description": "Switches, Smart Home, Electrical Accessories",
+      "total_albums": 7,
+      "total_subcategories": 82
+    },
+    {
+      "library": "Decor & Accessories Library",
+      "slug": "decor-and-accessories-library",
+      "file": "decor-and-accessories-library.json",
+      "description": "Mirrors, Artwork, Rugs, Curtains, Decorative Items",
+      "total_albums": 10,
+      "total_subcategories": 127
+    },
+    {
+      "library": "Project Library",
+      "slug": "project-library",
+      "file": "project-library.json",
+      "description": "Client Projects, Site Photos, Completed Projects",
+      "total_albums": 6,
+      "total_subcategories": 71
+    },
+    {
+      "library": "Marketing Library",
+      "slug": "marketing-library",
+      "file": "marketing-library.json",
+      "description": "Instagram, Reels, Posts, Brand Assets",
+      "total_albums": 9,
+      "total_subcategories": 81
+    }
+  ]
+}

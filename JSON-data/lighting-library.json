@@ -1,0 +1,171 @@
+{
+  "project": "GRUHVAA",
+  "library": "Lighting Library",
+  "slug": "lighting-library",
+  "description": "All Lighting Products",
+  "total_albums": 10,
+  "total_subcategories": 91,
+  "albums": [
+    {
+      "id": 1,
+      "slug": "decorative-lighting",
+      "name": "Decorative Lighting",
+      "subcategories": [
+        "Chandeliers",
+        "Pendant Lights",
+        "Cluster Pendants",
+        "Linear Pendants",
+        "Wall Sconces",
+        "Decorative Wall Lights",
+        "Ceiling Lights",
+        "Semi-flush Lights",
+        "Decorative LED Lights",
+        "Industrial Lighting",
+        "Fan Lights"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "architectural-and-recessed-lighting",
+      "name": "Architectural & Recessed Lighting",
+      "subcategories": [
+        "Recessed Lights",
+        "Downlights",
+        "Spotlights",
+        "COB Lights",
+        "Surface Mounted Lights",
+        "Panel Lights",
+        "Trimless Lights",
+        "Deep Anti-glare Downlights",
+        "Adjustable Spotlights",
+        "Wall Washers"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "track-and-magnetic-lighting",
+      "name": "Track & Magnetic Lighting",
+      "subcategories": [
+        "Track Lights",
+        "Magnetic Track Lights",
+        "Track Spotlights",
+        "Magnetic Linear Lights",
+        "Magnetic Grille Lights",
+        "Track Pendants"
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "linear-profile-and-strip-lighting",
+      "name": "Linear, Profile & Strip Lighting",
+      "subcategories": [
+        "Profile Lights",
+        "Linear Lights",
+        "LED Strip Lights",
+        "Cove Lights",
+        "Neon Flex Lights",
+        "COB Strip Lights",
+        "RGB Strip Lights",
+        "Tunable White Strips"
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "furniture-and-task-lighting",
+      "name": "Furniture & Task Lighting",
+      "subcategories": [
+        "Cabinet Lights",
+        "Under Cabinet Lights",
+        "Wardrobe Lights",
+        "Drawer Lights",
+        "Shelf Lights",
+        "Mirror Lights",
+        "Vanity Lights",
+        "Picture Lights",
+        "Reading Lights",
+        "Sensor Cabinet Lights"
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "lamps",
+      "name": "Lamps",
+      "subcategories": [
+        "Table Lamps",
+        "Floor Lamps",
+        "Bedside Lamps",
+        "Desk Lamps",
+        "Arc Floor Lamps",
+        "Tripod Lamps",
+        "Portable Rechargeable Lamps"
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "staircase-and-step-lighting",
+      "name": "Staircase & Step Lighting",
+      "subcategories": [
+        "Step Lights",
+        "Staircase Lights",
+        "Handrail Lights",
+        "Foot Lights",
+        "Skirting Lights"
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "outdoor-lighting",
+      "name": "Outdoor Lighting",
+      "subcategories": [
+        "Garden Lights",
+        "Landscape Lights",
+        "Bollard Lights",
+        "Pathway Lights",
+        "Spike Lights",
+        "Tree Uplights",
+        "Facade Lights",
+        "Outdoor Wall Lights",
+        "Step Lights",
+        "Deck Lights",
+        "Pool Lights",
+        "Underwater Lights",
+        "Gate Lights",
+        "Security Lights"
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "smart-and-emergency-lighting",
+      "name": "Smart & Emergency Lighting",
+      "subcategories": [
+        "Smart Lighting",
+        "Smart Bulbs",
+        "Tunable White Lights",
+        "RGB Lights",
+        "Sensor Lights",
+        "Emergency Lights",
+        "Solar Lights",
+        "Night Lights"
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "lighting-components-and-accessories",
+      "name": "Lighting Components & Accessories",
+      "subcategories": [
+        "LED Drivers",
+        "LED Power Supplies",
+        "COB Modules",
+        "LED Strip Profiles",
+        "Aluminium Profiles",
+        "Diffusers",
+        "Connectors",
+        "Track Rails",
+        "Magnetic Track Components",
+        "Dimmers",
+        "Motion Sensors",
+        "Smart Lighting Controllers"
+      ]
+    }
+  ]
+}

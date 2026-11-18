@@ -1,0 +1,206 @@
+{
+  "project": "GRUHVAA",
+  "library": "Hardware Library",
+  "slug": "hardware-library",
+  "description": "All Hardware Products",
+  "total_albums": 9,
+  "total_subcategories": 133,
+  "albums": [
+    {
+      "id": 1,
+      "slug": "cabinet-and-furniture-hardware",
+      "name": "Cabinet & Furniture Hardware",
+      "subcategories": [
+        "Cabinet Hinges",
+        "Soft-close Hinges",
+        "Concealed Hinges",
+        "Drawer Channels",
+        "Tandem Boxes",
+        "Push-to-open Systems",
+        "Lift-up Systems",
+        "Gas Springs",
+        "Hydraulic Systems",
+        "Furniture Connectors",
+        "Shelf Supports",
+        "Cabinet Legs",
+        "Furniture Handles",
+        "Cabinet Knobs",
+        "Edge Profiles",
+        "Sliding Wardrobe Systems",
+        "Folding Systems",
+        "Adjustable Legs",
+        "Wardrobe Lift Systems"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "kitchen-hardware-and-accessories",
+      "name": "Kitchen Hardware & Accessories",
+      "subcategories": [
+        "Cutlery Trays",
+        "Thali Baskets",
+        "Plate Baskets",
+        "Bottle Pull-outs",
+        "Spice Pull-outs",
+        "Magic Corners",
+        "Blind Corner Units",
+        "Carousel Units",
+        "Pantry Pull-outs",
+        "Tall Unit Systems",
+        "Waste Bins",
+        "Under-sink Organisers",
+        "Drawer Organisers",
+        "Appliance Garages",
+        "Lift-up Systems",
+        "Cup & Saucer Baskets",
+        "Tall Unit Accessories"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "wardrobe-hardware-and-accessories",
+      "name": "Wardrobe Hardware & Accessories",
+      "subcategories": [
+        "Sliding Systems",
+        "Wardrobe Hinges",
+        "Trouser Pull-outs",
+        "Tie & Belt Organisers",
+        "Jewellery Organisers",
+        "Shoe Pull-outs",
+        "Laundry Baskets",
+        "Wardrobe Lift Systems",
+        "Hanger Systems",
+        "Pull-out Mirrors",
+        "Wardrobe Lighting",
+        "Drawer Organisers",
+        "Walk-in Closet Accessories",
+        "Modular Storage Systems"
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "door-and-window-hardware",
+      "name": "Door & Window Hardware",
+      "subcategories": [
+        "Door Handles",
+        "Door Knobs",
+        "Mortise Locks",
+        "Digital Locks",
+        "Smart Locks",
+        "Door Hinges",
+        "Door Closers",
+        "Door Stoppers",
+        "Tower Bolts",
+        "Sliding Door Hardware",
+        "Window Handles",
+        "Window Hinges",
+        "Window Locking Systems",
+        "Friction Stays",
+        "Smart Door Locks",
+        "Main Door Locks",
+        "Concealed Hinges",
+        "Door Viewers",
+        "Magnetic Door Locks"
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "glass-shower-and-railing-hardware",
+      "name": "Glass, Shower & Railing Hardware",
+      "subcategories": [
+        "Glass Clamps",
+        "Glass Hinges",
+        "Patch Fittings",
+        "Spider Fittings",
+        "Sliding Glass Systems",
+        "Shower Glass Fittings",
+        "Glass Door Handles",
+        "Railing Spigots",
+        "Railing Brackets",
+        "Handrail Fittings",
+        "SS Railing Accessories"
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "kitchen-sinks-and-faucets",
+      "name": "Kitchen Sinks & Faucets",
+      "subcategories": [
+        "Stainless Steel Sinks",
+        "Quartz Sinks",
+        "Granite Sinks",
+        "Ceramic Sinks",
+        "Single Bowl Sinks",
+        "Double Bowl Sinks",
+        "Undermount Sinks",
+        "Top-mount Sinks",
+        "Pull-out Faucets",
+        "Wall-mounted Faucets",
+        "Sensor Faucets",
+        "Filter Faucets"
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "sanitaryware",
+      "name": "Sanitaryware",
+      "subcategories": [
+        "One-piece WC",
+        "Two-piece WC",
+        "Wall-hung WC",
+        "Floor-mounted WC",
+        "Rimless WC",
+        "Smart WC",
+        "Urinals",
+        "Countertop Basins",
+        "Under-counter Basins",
+        "Wall-mounted Basins",
+        "Pedestal Basins",
+        "Vessel Basins",
+        "Wash Basins",
+        "Semi-recessed Basins"
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "bathroom-fittings-and-accessories",
+      "name": "Bathroom Fittings & Accessories",
+      "subcategories": [
+        "Basin Mixers",
+        "Wall Mixers",
+        "Shower Mixers",
+        "Concealed Diverters",
+        "Overhead Showers",
+        "Hand Showers",
+        "Health Faucets",
+        "Bathtub Fillers",
+        "Towel Rails",
+        "Towel Rings",
+        "Soap Dispensers",
+        "Robe Hooks",
+        "Toilet Paper Holders",
+        "Floor Drains",
+        "Bathroom Shelves"
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "bathtubs-and-shower-systems",
+      "name": "Bathtubs & Shower Systems",
+      "subcategories": [
+        "Freestanding Bathtubs",
+        "Built-in Bathtubs",
+        "Jacuzzi",
+        "Whirlpool Bathtubs",
+        "Shower Enclosures",
+        "Frameless Shower Partitions",
+        "Sliding Shower Doors",
+        "Walk-in Showers",
+        "Rain Showers",
+        "Steam Showers",
+        "Shower Trays",
+        "Multi-function Showers"
+      ]
+    }
+  ]
+}
