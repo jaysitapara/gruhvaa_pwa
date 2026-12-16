@@ -82,10 +82,40 @@ export const moduleSchema = z.object({
 });
 export type ModuleInput = z.input<typeof moduleSchema>;
 
+/* ── Material guidance (Submodule = item type; Category = variety) ── */
+const guideLine = z.string().trim().min(1).max(300);
+export const serviceLifeSchema = z.object({
+  display: z.string().trim().max(40).default(""),
+  note: z.string().trim().max(300).default(""),
+});
+export const materialGuideSchema = z.object({
+  recommendedMaterials: z.array(guideLine).max(20).default([]),
+  alternatives: z.array(guideLine).max(20).default([]),
+  bestFor: z.string().trim().max(300).default(""),
+  serviceLife: serviceLifeSchema.default({ display: "", note: "" }),
+  selectionNotes: z.array(guideLine).max(20).default([]),
+  shortTag: z.string().trim().max(60).default(""),
+});
+/** Variety-level override: only the keys that differ from the item type's guide. */
+export const materialGuideOverrideSchema = z.object({
+  recommendedMaterials: z.array(guideLine).max(20).optional(),
+  alternatives: z.array(guideLine).max(20).optional(),
+  bestFor: z.string().trim().max(300).optional(),
+  serviceLife: serviceLifeSchema.optional(),
+  selectionNotes: z.array(guideLine).max(20).optional(),
+  shortTag: z.string().trim().max(60).optional(),
+});
+export type MaterialGuide = z.output<typeof materialGuideSchema>;
+export type MaterialGuideOverride = z.output<typeof materialGuideOverrideSchema>;
+
+export const ITEM_TIERS = ["basic", "standard", "premium"] as const;
+export type ItemTier = (typeof ITEM_TIERS)[number];
+
 export const categoryInputSchema = z.object({
   _id: z.string().optional(),
   name: z.string().trim().min(1).max(160),
   isActive: z.boolean().default(true),
+  materialGuide: materialGuideOverrideSchema.nullish(),
 });
 
 export const submoduleSchema = z.object({
@@ -97,6 +127,10 @@ export const submoduleSchema = z.object({
   isActive: z.boolean().default(true),
   order: z.coerce.number().int().min(0).max(100000).default(0),
   categories: z.array(categoryInputSchema).max(500).default([]),
+  materialGuide: materialGuideSchema.nullish(),
+  // Optional (no default): forms that omit them must not reset stored values.
+  isCommon: z.boolean().optional(),
+  isGruhvaaPick: z.boolean().optional(),
 });
 export type SubmoduleInput = z.input<typeof submoduleSchema>;
 
@@ -131,6 +165,9 @@ export const itemSchema = z.object({
   relatedItems: z.array(objectId).max(24).default([]),
   isActive: z.boolean().default(true),
   isFeatured: z.boolean().default(false),
+  isGruhvaaPick: z.boolean().optional(),
+  // "" from a select clears the tier; omitted keeps the stored value.
+  tier: z.preprocess((v) => (v === "" ? null : v), z.enum(ITEM_TIERS).nullable()).optional(),
   order: z.coerce.number().int().min(0).max(1000000).default(0),
 });
 export type ItemInput = z.input<typeof itemSchema>;
@@ -168,10 +205,12 @@ export const brandingSchema = z.object({
     textMuted: hex,
     onPrimaryMuted: hex,
     theme: hex,
+    text: hex.default("#2b3f35"),
+    surfaceAlt: hex.default("#e8e5de"),
   }),
   typography: z.object({
     display: z.enum(["marcellus", "cormorant", "playfair"]),
-    body: z.enum(["jost", "inter", "manrope"]),
+    body: z.enum(["glacial", "jost", "inter", "manrope"]),
     scale: z.coerce.number().min(0.85).max(1.2),
   }),
   logo: optionalObjectId,
@@ -187,9 +226,38 @@ export const brandingSchema = z.object({
     whatsappMessage: z.string().trim().max(300).default(""),
     instagram: z.string().trim().max(200),
     website: z.string().trim().max(200),
+    cities: z.string().trim().max(120).default(""),
+    disclaimer: z.string().trim().max(500).default(""),
   }),
   welcomeHeadline: z.string().trim().max(160),
   welcomeText: z.string().trim().max(400),
 });
 export type BrandingInput = z.input<typeof brandingSchema>;
 export type Branding = z.output<typeof brandingSchema>;
+
+/* ── Shortlist (likes) ─────────────────────────────────────── */
+export const SHORTLIST_STATUSES = ["shortlisted", "discussed", "approved"] as const;
+export type ShortlistStatus = (typeof SHORTLIST_STATUSES)[number];
+export const likeNoteSchema = z.object({ itemId: objectId, note: z.string().trim().max(500) });
+export const likeStatusSchema = z.object({ likeId: objectId, status: z.enum(SHORTLIST_STATUSES) });
+
+/* ── Consultation enquiries ────────────────────────────────── */
+export const PROPERTY_TYPES = ["1 BHK", "2 BHK", "3 BHK", "4 BHK+", "Villa / Bungalow", "Office / Commercial", "Other"] as const;
+export const BUDGET_RANGES = ["Under ₹5 lakh", "₹5–10 lakh", "₹10–20 lakh", "₹20–35 lakh", "₹35 lakh+", "Not sure yet"] as const;
+export const PREFERRED_TIMES = ["Morning (10–1)", "Afternoon (1–5)", "Evening (5–8)", "Weekend"] as const;
+export const ENQUIRY_STATUSES = ["new", "contacted", "converted"] as const;
+export type EnquiryStatus = (typeof ENQUIRY_STATUSES)[number];
+
+export const enquirySchema = z.object({
+  name: z.string().trim().min(2, "Please enter your name").max(100),
+  city: z.string().trim().min(2, "Please enter your city").max(80),
+  propertyType: z.enum(PROPERTY_TYPES, "Choose a property type"),
+  budgetRange: z.enum(BUDGET_RANGES, "Choose a budget range"),
+  preferredTime: z.enum(PREFERRED_TIMES, "Choose a time"),
+  message: z.string().trim().max(1000).optional().default(""),
+});
+export type EnquiryInput = z.input<typeof enquirySchema>;
+export const enquiryStatusSchema = z.object({ id: objectId, status: z.enum(ENQUIRY_STATUSES), notes: z.string().trim().max(2000).optional() });
+
+/* ── OTP ───────────────────────────────────────────────────── */
+export const otpVerifySchema = z.object({ code: z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit code") });

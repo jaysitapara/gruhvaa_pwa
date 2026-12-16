@@ -28,7 +28,7 @@ export async function GET() {
     ],
     shortcuts: [
       { name: "Search", url: "/search", icons: [{ src: `/icons/192?v=${v}`, sizes: "192x192" }] },
-      { name: "My Likes", url: "/likes", icons: [{ src: `/icons/192?v=${v}`, sizes: "192x192" }] },
+      { name: "My Home", url: "/likes", icons: [{ src: `/icons/192?v=${v}`, sizes: "192x192" }] },
     ],
   };
   return new Response(JSON.stringify(manifest), {

@@ -21,10 +21,10 @@ export function InstallCard({ appName }: { appName: string }) {
       ) : (
         <ol className="mt-3 space-y-2 text-sm text-ink-muted">
           <li className="flex items-center gap-2">
-            1. Tap <Share className="size-4 text-primary" aria-label="Share" /> in Safari
+            1. Tap <Share className="size-4 text-ink" aria-label="Share" /> in Safari
           </li>
           <li className="flex items-center gap-2">
-            2. Choose <SquarePlus className="size-4 text-primary" aria-hidden /> “Add to Home Screen”
+            2. Choose <SquarePlus className="size-4 text-ink" aria-hidden /> “Add to Home Screen”
           </li>
         </ol>
       )}

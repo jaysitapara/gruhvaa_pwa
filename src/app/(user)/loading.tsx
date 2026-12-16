@@ -4,7 +4,7 @@ import { ArchLoader } from "@/components/motion/arch-loader";
 export default function Loading() {
   return (
     <div aria-busy="true">
-      <div className="flex h-14 items-center justify-center text-primary lg:h-16">
+      <div className="flex h-14 items-center justify-center text-ink lg:h-16">
         <ArchLoader size={30} />
       </div>
       <div className="container-app pb-8 pt-3 lg:pt-6">

@@ -10,7 +10,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "seed:admin": "tsx --conditions=react-server --env-file=.env.local scripts/create-admin.ts",
-    "import:json": "tsx --conditions=react-server --env-file=.env.local scripts/import-json.ts"
+    "import:json": "tsx --conditions=react-server --env-file=.env.local scripts/import-json.ts",
+    "migrate:rooms": "tsx --conditions=react-server --env-file=.env.local scripts/migrate-rooms.ts",
+    "convert:guide": "tsx scripts/convert-material-guide.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.7",

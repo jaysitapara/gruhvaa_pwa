@@ -27,7 +27,7 @@ export function ShareButton({ title }: { title: string }) {
     }
   };
   return (
-    <button type="button" onClick={share} className="flex size-10 items-center justify-center rounded-md text-primary hover:bg-primary/5" aria-label="Share">
+    <button type="button" onClick={share} className="flex size-10 items-center justify-center rounded-md text-ink hover:bg-primary/5" aria-label="Share">
       <Share2 className="size-[18px]" strokeWidth={1.7} />
     </button>
   );

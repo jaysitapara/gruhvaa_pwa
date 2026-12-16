@@ -1,11 +1,13 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-export function Badge({ className, tone = "neutral", ...props }: React.HTMLAttributes<HTMLSpanElement> & { tone?: "neutral" | "primary" | "accent" | "success" | "danger" | "outline" }) {
+export function Badge({ className, tone = "neutral", ...props }: React.HTMLAttributes<HTMLSpanElement> & { tone?: "neutral" | "primary" | "accent" | "brass" | "brass-soft" | "success" | "danger" | "outline" }) {
   const tones = {
-    neutral: "bg-muted/70 text-primary",
+    neutral: "bg-muted/70 text-ink",
     primary: "bg-primary text-on-primary",
     accent: "bg-accent/15 text-accent-ink",
+    brass: "rounded-full bg-bg px-[0.7rem] text-accent-ink uppercase tracking-[0.06em] text-[0.8rem] font-medium",
+    "brass-soft": "rounded-full bg-bg px-[0.7rem] text-accent-ink uppercase tracking-[0.06em] text-[0.8rem] font-medium",
     success: "bg-success/12 text-success",
     danger: "bg-danger/10 text-danger",
     outline: "border border-rule text-ink-muted",
@@ -14,7 +16,7 @@ export function Badge({ className, tone = "neutral", ...props }: React.HTMLAttri
 }
 
 export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("rounded-md border border-rule bg-surface", className)} {...props} />;
+  return <div className={cn("rounded-lg border border-rule bg-surface", className)} {...props} />;
 }
 
 export function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {

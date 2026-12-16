@@ -14,7 +14,7 @@ const UsageSchema = new Schema<SchemaDocAny>(
 
 const MediaSchema = new Schema<SchemaDocAny>(
   {
-    provider: { type: String, enum: ["local"], required: true },
+    provider: { type: String, enum: ["local", "s3"], required: true },
     publicId: { type: String, required: true },
     url: { type: String, required: true },
     width: { type: Number, default: 0 },

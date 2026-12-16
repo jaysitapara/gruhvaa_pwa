@@ -39,7 +39,7 @@ export function SearchBox({ initial }: { initial: string }) {
         {pending ? (
           <Loader2 className="size-5 animate-spin text-ink-muted" />
         ) : q ? (
-          <button type="button" onClick={() => setQ("")} className="rounded p-1 text-ink-muted hover:text-primary" aria-label="Clear search">
+          <button type="button" onClick={() => setQ("")} className="rounded p-1 text-ink-muted hover:text-ink" aria-label="Clear search">
             <X className="size-5" />
           </button>
         ) : null}

@@ -105,10 +105,10 @@ function RegisterStep({ mobile, onBack, onDone }: { mobile: string; onBack: () =
   const e = form.formState.errors;
   return (
     <form onSubmit={submit} noValidate className="space-y-4">
-      <button type="button" onClick={onBack} className="-ml-2 inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-ink-muted hover:text-primary">
+      <button type="button" onClick={onBack} className="-ml-2 inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-ink-muted hover:text-ink">
         <ArrowLeft className="size-4" /> Change number
       </button>
-      <StepHeader eyebrow="Create your account" title="Tell us about you" text={<>Registering <span className="font-medium text-primary">+{mobile}</span></>} />
+      <StepHeader eyebrow="Create your account" title="Tell us about you" text={<>Registering <span className="font-medium text-ink">+{mobile}</span></>} />
       <Field label="Full name" htmlFor="name" error={e.name?.message}>
         <Input id="name" autoComplete="name" autoFocus aria-invalid={!!e.name} {...form.register("name")} />
       </Field>

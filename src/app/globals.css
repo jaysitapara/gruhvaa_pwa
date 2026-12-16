@@ -1,3 +1,17 @@
+@font-face {
+  font-family: "Glacial Indifference";
+  src: url("/fonts/GlacialIndifference-Regular.woff2") format("woff2"), url("/fonts/GlacialIndifference-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Glacial Indifference";
+  src: url("/fonts/GlacialIndifference-Bold.woff2") format("woff2"), url("/fonts/GlacialIndifference-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────
@@ -6,20 +20,36 @@
  * Runtime values are injected from Admin → Branding as --brand-*.
  * ───────────────────────────────────────────────────────────── */
 :root {
-  --brand-primary: #1f3b33;
-  --brand-primary-deep: #15302a;
-  --brand-accent: #b08a4e;
-  --brand-accent-ink: #7e5f2b;
-  --brand-bg: #eceae4;
-  --brand-surface: #f5f4f0;
-  --brand-muted: #dcd8cf;
-  --brand-text-muted: #55665e;
-  --brand-on-primary-muted: #bac6c0;
-  --brand-rule: #1f3b3324;
-  --font-scale: 1;
-  --gv-font-display: var(--font-marcellus);
-  --gv-font-body: var(--font-jost);
+  /* Website tokens (gruhvaainterior.vercel.app) */
+  --green: #1f3b33;
+  --green-deep: #15302a;
+  --brass: #b08a4e;
+  --brass-ink: #7e5f2b;
+  --limestone: #eceae4;
+  --stone: #dcd8cf;
+  --paper: #f5f4f0;
+  --sage: #55665e;
+  --mint: #bac6c0;
+  --rule: rgba(31, 59, 51, 0.14);
   --radius: 6px;
+
+  /* Runtime aliases — Admin → Branding overrides these (--brand-*) */
+  --brand-primary: var(--green);
+  --brand-primary-deep: var(--green-deep);
+  --brand-accent: var(--brass);
+  --brand-accent-ink: var(--brass-ink);
+  --brand-bg: var(--limestone);
+  --brand-surface: var(--paper);
+  --brand-surface-alt: var(--stone);
+  --brand-muted: var(--stone);
+  --brand-text: var(--green);
+  --brand-text-muted: var(--sage);
+  --brand-on-primary-muted: var(--mint);
+  --brand-rule: var(--rule);
+  --font-scale: 1;
+  --font-glacial: "Glacial Indifference", var(--font-jost); /* body font; falls back to Jost if the files are absent */
+  --gv-font-display: var(--font-marcellus);
+  --gv-font-body: var(--font-glacial);
   --gutter: clamp(16px, 4vw, 40px);
   --bottom-nav-h: 74px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -35,13 +65,15 @@
   --color-accent-ink: var(--brand-accent-ink);
   --color-bg: var(--brand-bg);
   --color-surface: var(--brand-surface);
+  --color-surface-alt: var(--brand-surface-alt);
   --color-muted: var(--brand-muted);
-  --color-ink: var(--brand-primary);
+  --color-ink: var(--brand-text);
+  --color-brass: var(--brand-accent);
   --color-ink-muted: var(--brand-text-muted);
   --color-on-primary: var(--brand-bg);
   --color-on-primary-muted: var(--brand-on-primary-muted);
   --color-rule: var(--brand-rule);
-  --color-danger: #9b3b2f;
+  --color-danger: #a33b2a;
   --color-success: #2f6b4f;
 
   --font-heading: var(--gv-font-display), Georgia, serif;
@@ -49,9 +81,9 @@
   --font-gujarati: var(--font-hind-vadodara), sans-serif;
 
   --radius-sm: 4px;
-  --radius-md: var(--radius);
-  --radius-lg: 10px;
-  --radius-xl: 14px;
+  --radius-md: var(--radius); /* 6px: cards, images, buttons, inputs */
+  --radius-lg: var(--radius);
+  --radius-xl: 10px; /* form / contact cards */
 
   --ease-arch: var(--ease-arch);
   --ease-soft: var(--ease-out-soft);
@@ -70,11 +102,13 @@
   }
   body {
     background: var(--brand-bg);
-    color: var(--brand-primary);
+    color: var(--brand-text);
     font-family: var(--gv-font-body), system-ui, sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    line-height: 1.6;
+    line-height: 1.65;
     overscroll-behavior-y: none;
     overflow-x: clip;
   }
@@ -88,17 +122,20 @@
     line-height: 1.12;
     text-wrap: balance;
   }
+  h1 { font-size: clamp(2.6rem, 5.2vw, 4.4rem); }
+  h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+  h3 { font-size: clamp(1.4rem, 2vw, 1.65rem); }
+  :lang(gu) { font-family: var(--font-hind-vadodara), sans-serif; font-weight: 400; }
   p {
     text-wrap: pretty;
   }
   :focus-visible {
     outline: 2px solid var(--brand-accent);
-    outline-offset: 2px;
-    border-radius: 2px;
+    outline-offset: 3px;
   }
   ::selection {
-    background: var(--brand-accent);
-    color: var(--brand-surface);
+    background: var(--brass);
+    color: var(--paper);
   }
   button,
   [role="button"] {
@@ -148,13 +185,50 @@
     overflow: hidden;
     background: color-mix(in srgb, var(--brand-muted) 70%, transparent);
   }
-  .skeleton::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    transform: translateX(-100%);
-    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand-surface) 60%, transparent), transparent);
-    animation: shimmer 1.4s infinite;
+  .skeleton {
+    animation: skeleton-pulse 1.6s ease-in-out infinite;
+  }
+  /* Image cards: rounded, reserved aspect ratio (set by the caller), flat — no gradients. */
+  .card-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--stone);
+  }
+  /* Badge on images (website .badge) */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 999px;
+    background: var(--limestone);
+    color: var(--brass-ink);
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+  /* List/grid change (filtering) */
+  .gv-fade-in {
+    animation: gv-fade-in 0.35s ease both;
+  }
+  /* Small brass label: "Gruhvaa Pick", tiers, short tags. */
+  .badge-brass,
+  .badge-brass-soft {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 999px;
+    background: var(--limestone);
+    color: var(--brass-ink);
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.3;
   }
   .arch-mask {
     border-top-left-radius: 50% 28%;
@@ -162,9 +236,12 @@
   }
 }
 
-@keyframes shimmer {
-  to {
-    transform: translateX(100%);
+@keyframes gv-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.55;
   }
 }
 
@@ -203,7 +280,7 @@
   right: 0;
   top: calc(-1 * var(--arch-h));
   height: calc(100% + var(--arch-h));
-  background: var(--brand-primary);
+  background: var(--green);
   border-top-left-radius: 50% var(--arch-h);
   border-top-right-radius: 50% var(--arch-h);
   transform: translateY(100%);
@@ -238,9 +315,6 @@
   transform: scale(1);
   transition: opacity 200ms ease 280ms, transform 300ms cubic-bezier(0.22, 1, 0.36, 1) 280ms;
 }
-.page-transition[data-phase="hold"] .page-transition__mark circle {
-  animation: lamp-pulse 1.1s ease-in-out 0.6s infinite;
-}
 .page-transition[data-phase="reveal"] .page-transition__panel {
   transform: translateY(-100%);
   transition: transform 350ms cubic-bezier(0.65, 0, 0.35, 1);
@@ -251,16 +325,12 @@
   opacity: 1;
   transform: none;
 }
-@keyframes lamp-pulse {
-  50% {
-    opacity: 0.45;
-  }
-}
 
-/* ── Launch splash (pure CSS: animates from the first paint, before JS) ──
- * Timeline: logo settles in (0–1.2s) · ground line (0.25–1.35s) · doorway draws (0.45–2.25s)
- * · lamp glows on (2.05s) · name focuses in (2.1s) · gentle hold · zoom-through fade out.
- * Only opacity/transform/stroke animate → smooth on mid-range phones. */
+/* ── Launch splash ─────────────────────────────────────────────
+ * Website hero sequence, scaled to the logo mark ("the doorway draws itself and the lamp lights"):
+ * 1 ground line 0.8s @0.25s · 2 G stroke 1.6s @0.8s (both cubic-bezier(.65,0,.35,1))
+ * 3 wordmark fade 1s ease @1.7s · 4 lamp scale 0→1 0.6s @2.4s (overshoot) · 5 ring 1.4s ease-out @2.55s
+ * Pure CSS so it runs from the first paint. Green background, limestone stroke, brass dot. */
 .gv-splash {
   position: fixed;
   inset: 0;
@@ -269,10 +339,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: var(--brand-primary);
-  color: var(--brand-bg);
-  transition: opacity 700ms cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: opacity;
+  background: var(--green);
+  color: var(--limestone);
+  transition: opacity 280ms ease;
 }
 html[data-splash="done"] .gv-splash {
   display: none;
@@ -289,100 +358,73 @@ html[data-splash="show"] {
   height: min(34vh, 260px);
   flex-shrink: 0;
   overflow: visible;
-  opacity: 0;
-  transform: scale(0.94);
-  animation: splash-settle 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
-  transition: transform 800ms cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform, opacity;
-}
-/* exit: step through the doorway */
-.gv-splash[data-phase="leave"] .gv-splash__mark {
-  transform: scale(1.12);
-}
-.gv-splash[data-phase="leave"] .gv-splash__text {
-  transform: translateY(-6px);
 }
 .gv-splash__ground,
 .gv-splash__door {
-  stroke-dasharray: 1 3;
+  stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  stroke-linecap: butt;
-  opacity: 0;
+  animation: draw var(--d) cubic-bezier(0.65, 0, 0.35, 1) var(--delay) forwards;
 }
 .gv-splash__ground {
-  stroke: var(--brand-accent);
+  --d: 0.8s;
+  --delay: 0.25s;
+  stroke: var(--brass);
   stroke-width: 2;
-  animation: splash-draw 1.1s cubic-bezier(0.45, 0, 0.2, 1) 0.25s forwards;
 }
 .gv-splash__door {
-  stroke: var(--brand-bg);
-  stroke-width: 11;
+  --d: 1.6s;
+  --delay: 0.8s;
+  stroke: var(--limestone);
+  stroke-width: 10.5;
+  stroke-linecap: butt;
   stroke-linejoin: miter;
-  animation: splash-draw 1.8s cubic-bezier(0.45, 0, 0.2, 1) 0.45s forwards;
 }
 .gv-splash__lamp,
 .gv-splash__ring {
   transform-box: fill-box;
   transform-origin: center;
-  opacity: 0;
 }
 .gv-splash__lamp {
-  fill: var(--brand-accent);
-  transform: scale(0.3);
-  animation: splash-lamp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 2.05s forwards;
+  fill: var(--brass);
+  transform: scale(0);
+  animation: lamp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 2.4s forwards;
 }
 .gv-splash__ring {
   fill: none;
-  stroke: var(--brand-accent);
-  stroke-width: 1.2;
-  animation: splash-ring 1.6s cubic-bezier(0.22, 1, 0.36, 1) 2.2s forwards;
+  stroke: var(--brass);
+  stroke-width: 1.5;
+  opacity: 0;
+  animation: ring 1.4s ease-out 2.55s forwards;
 }
+/* Large lockup: wordmark 2.6rem, tagline 0.85rem / 0.08em / opacity 0.85 */
 .gv-splash__text {
-  margin-top: 1.75rem;
+  margin-top: 1rem;
   text-align: center;
   opacity: 0;
-  transform: translateY(8px);
-  filter: blur(6px);
-  animation: splash-text 0.9s cubic-bezier(0.22, 1, 0.36, 1) 2.1s forwards;
-  transition: transform 800ms cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform, opacity, filter;
+  animation: fade 1s ease 1.7s forwards;
 }
 .gv-splash__name {
-  min-height: 2.3rem;
   font-family: var(--gv-font-display), Georgia, serif;
-  font-size: 2.3rem;
+  font-size: 2.6rem;
   line-height: 1;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
 }
-.gv-splash__gu {
+.gv-splash__tag {
   margin-top: 0.5rem;
-  font-family: var(--font-hind-vadodara), sans-serif;
-  font-size: 1.1rem;
-  color: var(--brand-on-primary-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
 }
-@keyframes splash-settle {
-  to { opacity: 1; transform: scale(1); }
-}
-@keyframes splash-draw {
-  0% { opacity: 1; stroke-dashoffset: 1; }
-  100% { opacity: 1; stroke-dashoffset: 0; }
-}
-@keyframes splash-lamp {
-  0% { opacity: 0; transform: scale(0.3); }
-  60% { opacity: 1; }
-  100% { opacity: 1; transform: scale(1); }
-}
-@keyframes splash-ring {
-  0% { opacity: 0.55; transform: scale(1); }
-  100% { opacity: 0; transform: scale(7); }
-}
-@keyframes splash-text {
-  to { opacity: 1; transform: none; filter: blur(0); }
-}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fade { to { opacity: 1; } }
+@keyframes lamp { to { transform: scale(1); } }
+@keyframes ring { 0% { opacity: 0.8; transform: scale(1); } 100% { opacity: 0; transform: scale(9); } }
 @media (prefers-reduced-motion: reduce) {
-  .gv-splash__mark, .gv-splash__ground, .gv-splash__door, .gv-splash__lamp, .gv-splash__text { animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; filter: none; }
+  /* final state at once: strokes drawn, lamp at scale 1, no ring */
+  .gv-splash__ground, .gv-splash__door { animation: none; stroke-dashoffset: 0; }
+  .gv-splash__lamp { animation: none; transform: scale(1); }
+  .gv-splash__text { animation: none; opacity: 1; }
   .gv-splash__ring { display: none; }
-  .gv-splash { transition: opacity 0.25s; }
 }
 
 /* Loader mark: the doorway draws itself, the lamp breathes. */
@@ -409,15 +451,12 @@ html[data-splash="show"] {
 
 /* iOS-style touch feedback */
 .pressable {
-  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
   -webkit-touch-callout: none;
-}
-.pressable:active {
-  transform: scale(0.97);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .page-transition { display: none; }
+  html { scroll-behavior: auto !important; }
   .arch-loader path { animation: none; stroke-dashoffset: 0; }
   .arch-loader circle { animation: none; }
 }
@@ -427,90 +466,3 @@ html[data-splash="show"] {
 .gv-select-content[data-state="closed"] { animation: gv-select-out 120ms ease-in; }
 @keyframes gv-select-in { from { opacity: 0; transform: translateY(-4px) scale(0.97); } }
 @keyframes gv-select-out { to { opacity: 0; transform: translateY(-4px) scale(0.98); } }
-
-
-
-/* ─────────────────────────────────────────────────────────────
- * Liquid Glass (iOS 26–style material)
- * Frosted + saturated backdrop, bright rim light on the top edge,
- * soft inner shadow on the bottom edge, and a specular highlight
- * that follows the pointer/finger (--gx / --gy set by GlassPointer).
- * ───────────────────────────────────────────────────────────── */
-@layer components {
-.glass {
-  --glass-tint: color-mix(in srgb, var(--brand-surface) 58%, transparent);
-  position: relative;
-  isolation: isolate;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
-  backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.75),
-    inset 0 -1px 0 0 rgba(31, 59, 51, 0.06),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.35),
-    0 8px 32px -10px rgba(21, 48, 42, 0.28),
-    0 2px 6px -2px rgba(21, 48, 42, 0.1);
-}
-/* specular highlight (moves with the finger) */
-.glass::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    radial-gradient(120% 90% at var(--gx, 30%) var(--gy, 0%), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 42%);
-  opacity: 0.85;
-  transition: opacity 300ms ease;
-}
-/* thin refractive rim */
-.glass::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  padding: 1px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.08) 38%, rgba(176, 138, 78, 0.18) 70%, rgba(255, 255, 255, 0.5));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-.glass-strong {
-  --glass-tint: color-mix(in srgb, var(--brand-surface) 74%, transparent);
-}
-.glass-clear {
-  --glass-tint: color-mix(in srgb, var(--brand-surface) 32%, transparent);
-}
-.glass-dark {
-  --glass-tint: color-mix(in srgb, var(--brand-primary-deep) 55%, transparent);
-  color: var(--brand-bg);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.12),
-    0 10px 32px -10px rgba(0, 0, 0, 0.45);
-}
-.glass-dark::before {
-  opacity: 0.35;
-}
-/* liquid press: glass squishes and springs back */
-.glass-press {
-  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.glass-press:active {
-  transform: scale(0.94, 0.92);
-  transition-duration: 120ms;
-}
-}
-
-/* browsers without backdrop-filter: solid, still readable */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass { --glass-tint: color-mix(in srgb, var(--brand-surface) 96%, transparent); }
-  .glass-dark { --glass-tint: var(--brand-primary-deep); }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .glass { --glass-tint: var(--brand-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .glass-dark { --glass-tint: var(--brand-primary-deep); }
-}

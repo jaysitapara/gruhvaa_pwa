@@ -48,6 +48,8 @@ const ItemSchema = new Schema<SchemaDocAny>(
     relatedItems: [{ type: Schema.Types.ObjectId, ref: "Item" }],
     isActive: { type: Boolean, default: true },
     isFeatured: { type: Boolean, default: false },
+    isGruhvaaPick: { type: Boolean, default: false },
+    tier: { type: String, enum: ["basic", "standard", "premium"], default: null },
     order: { type: Number, default: 0 },
     likeCount: { type: Number, default: 0 },
     source: { type: SourceSchema, default: undefined },
@@ -61,6 +63,7 @@ ItemSchema.index({ submodule: 1, slug: 1 }, { unique: true, partialFilterExpress
 ItemSchema.index({ module: 1, submodule: 1, deletedAt: 1, isActive: 1, order: 1 });
 ItemSchema.index({ submodule: 1, category: 1, deletedAt: 1 });
 ItemSchema.index({ createdAt: -1 });
+ItemSchema.index({ isGruhvaaPick: 1, deletedAt: 1, isActive: 1 });
 ItemSchema.index({ "images.media": 1 });
 ItemSchema.index({ module: 1, "source.externalId": 1 });
 ItemSchema.index(

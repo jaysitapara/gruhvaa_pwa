@@ -6,22 +6,22 @@ import { cn } from "@/lib/utils";
 
 /* Mirrors the website's .button / .button--primary / --outline / --light. */
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border-[1.5px] border-transparent font-medium leading-tight transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-[1.1em] [&_svg]:shrink-0 select-none",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border-[1.5px] border-transparent font-sans font-medium leading-tight transition-[background-color,color,border-color] duration-200 ease-[ease] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-[1.1em] [&_svg]:shrink-0 select-none",
   {
     variants: {
       variant: {
         primary: "bg-primary text-on-primary hover:bg-primary-deep",
         outline: "border-primary text-primary bg-transparent hover:bg-primary hover:text-on-primary",
-        light: "bg-bg text-primary hover:bg-surface",
-        ghost: "text-primary hover:bg-primary/[0.06]",
+        light: "bg-bg text-ink hover:bg-surface",
+        ghost: "text-ink hover:bg-primary/[0.06]",
         accent: "bg-accent text-surface hover:bg-accent-ink",
         danger: "bg-danger text-white hover:bg-danger/90",
-        link: "text-primary underline-offset-4 hover:underline px-0 h-auto min-h-0",
+        link: "text-ink underline-offset-4 hover:underline px-0 h-auto min-h-0",
       },
       size: {
         sm: "min-h-9 px-3 text-sm",
-        md: "min-h-11 px-5 text-[0.95rem]",
-        lg: "min-h-12 px-6 text-base",
+        md: "min-h-12 px-[1.4rem] py-[0.8rem] text-base",
+        lg: "min-h-12 px-[1.4rem] py-[0.8rem] text-base",
         icon: "size-11 p-0",
         "icon-sm": "size-9 p-0",
       },

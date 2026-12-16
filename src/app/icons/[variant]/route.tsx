@@ -24,19 +24,16 @@ export async function GET(_req: Request, ctx: { params: Promise<{ variant: strin
   if (uploaded?.url) {
     return Response.redirect(new URL(optimizedUrl(uploaded, spec.size)!, _req.url), 302);
   }
-
+  // Website app icon (64×64 artboard): green tile, rx 14, limestone mark stroke 10, brass dot r 7.
+  // Maskable/apple: full-bleed square (no rx); the mark already sits inside the 80% safe zone.
+  const c = b.colors;
+  const rx = spec.maskable ? 0 : 14;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="${rx}" fill="${c.primary}"/><g transform="translate(18.5 12) scale(0.3509)"><g transform="translate(-12 -12)"><path d="M80 64 V50 A30 30 0 0 0 20 50 V122 H80 V84 H58" fill="none" stroke="${c.background}" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/><circle cx="50" cy="104" r="7" fill="${c.accent}"/></g></g></svg>`;
   const s = spec.size;
-  const inset = spec.maskable ? 0.2 : 0.14;
-  const markH = s * (1 - inset * 2);
-  const markW = (markH * 76) / 114;
   return new ImageResponse(
     (
-      <div style={{ width: s, height: s, display: "flex", alignItems: "center", justifyContent: "center", background: b.colors.primary, borderRadius: spec.maskable ? 0 : s * 0.22 }}>
-        <svg width={markW} height={markH} viewBox="12 12 76 114">
-          <path d="M80 64 V50 A30 30 0 0 0 20 50 V122 H80 V84 H58" fill="none" stroke={b.colors.background} strokeWidth="9" strokeLinecap="square" strokeLinejoin="miter" />
-          <circle cx="50" cy="104" r="6.75" fill={b.colors.accent} />
-        </svg>
-      </div>
+      // eslint-disable-next-line @next/next/no-img-element -- rendered by ImageResponse, not the browser
+      <img src={`data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`} width={s} height={s} alt="" />
     ),
     { width: s, height: s, headers: { "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800" } },
   );

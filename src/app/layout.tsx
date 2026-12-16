@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Toaster } from "sonner";
 import "./globals.css";
 import { fontVariables } from "@/config/fonts";
@@ -7,7 +8,6 @@ import { BrandingProvider } from "@/components/shared/branding-provider";
 import { ServiceWorkerRegistrar } from "@/components/shared/sw-registrar";
 import { MotionProvider } from "@/components/shared/motion-provider";
 import { DoorwayTransition } from "@/components/motion/doorway-transition";
-import { GlassPointer } from "@/components/motion/glass-pointer";
 import { ScrollToTop } from "@/components/motion/scroll-to-top";
 import { SPLASH_BOOT_SCRIPT, SplashScreen } from "@/components/motion/splash-screen";
 import { env } from "@/config/env";
@@ -51,7 +51,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en" className={fontVariables} suppressHydrationWarning>
       <head>
         <style id="gv-brand" dangerouslySetInnerHTML={{ __html: css }} />
-        <script dangerouslySetInnerHTML={{ __html: SPLASH_BOOT_SCRIPT }} />
+        <Script id="gv-splash-boot" strategy="beforeInteractive">
+          {SPLASH_BOOT_SCRIPT}
+        </Script>
       </head>
       <body className="min-h-dvh">
         <BrandingProvider value={branding}>
@@ -59,19 +61,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <SplashScreen />
             {children}
             <DoorwayTransition />
-            <GlassPointer />
             <ScrollToTop />
           </MotionProvider>
         </BrandingProvider>
         <Toaster
           position="top-center"
           toastOptions={{
-            className: "glass glass-dark",
             style: {
-              background: "color-mix(in srgb, var(--brand-primary-deep) 62%, transparent)",
-              color: "var(--brand-bg)",
-              border: "none",
-              borderRadius: "18px",
+              background: "var(--green)",
+              color: "var(--limestone)",
+              border: "1px solid rgba(236, 234, 228, 0.16)",
+              borderRadius: "6px",
               fontFamily: "var(--gv-font-body)",
             },
           }}

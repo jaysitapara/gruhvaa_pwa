@@ -1,5 +1,8 @@
 import type { FieldDefinition, Attributes } from "./fields";
 import type { MediaLike } from "@/lib/media/url";
+import type { ItemTier, MaterialGuide, ShortlistStatus } from "@/lib/validation/schemas";
+
+export type MaterialGuideDTO = MaterialGuide;
 
 export type ModuleCardDTO = {
   _id: string;
@@ -14,7 +17,7 @@ export type ModuleCardDTO = {
   isFeatured: boolean;
 };
 
-export type CategoryDTO = { _id: string; name: string; slug: string; itemCount?: number; image?: MediaLike | null };
+export type CategoryDTO = { _id: string; name: string; slug: string; itemCount?: number; image?: MediaLike | null; materialGuide?: MaterialGuide | null };
 
 export type SubmoduleCardDTO = {
   _id: string;
@@ -26,6 +29,9 @@ export type SubmoduleCardDTO = {
   itemCount: number;
   categoryCount: number;
   module: { slug: string; name: string };
+  shortTag: string;
+  isCommon: boolean;
+  isGruhvaaPick: boolean;
 };
 
 export type ItemCardDTO = {
@@ -40,7 +46,11 @@ export type ItemCardDTO = {
   liked: boolean;
   aspect: "square" | "portrait" | "landscape";
   showCode: boolean;
+  tier: ItemTier | null;
+  isGruhvaaPick: boolean;
 };
+
+export type ShortlistEntryDTO = ItemCardDTO & { likeId: string; note: string; status: ShortlistStatus; shortTag: string };
 
 export type ItemDetailDTO = {
   _id: string;
@@ -60,6 +70,9 @@ export type ItemDetailDTO = {
   related: ItemCardDTO[];
   liked: boolean;
   createdAt: string;
+  tier: ItemTier | null;
+  isGruhvaaPick: boolean;
+  materialGuide: MaterialGuide | null;
 };
 
 export type FacetDTO = { key: string; label: string; values: { value: string; count: number }[] };

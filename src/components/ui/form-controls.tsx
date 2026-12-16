@@ -6,7 +6,7 @@ import { Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const fieldBase =
-  "w-full rounded-md border border-rule bg-surface px-3.5 text-[0.95rem] text-primary placeholder:text-ink-muted/60 transition-colors focus:border-primary focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-accent/30 disabled:opacity-60 aria-[invalid=true]:border-danger";
+  "w-full rounded-md border-[1.5px] border-[rgba(31,59,51,0.32)] bg-white px-3.5 text-base text-ink placeholder:text-[#7a8680] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent disabled:opacity-60 aria-[invalid=true]:border-[#a33b2a]";
 
 export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...props }, ref) {
   return <input ref={ref} className={cn(fieldBase, "h-11", className)} {...props} />;
@@ -87,7 +87,7 @@ export function NativeSelect({
           position="popper"
           sideOffset={6}
           collisionPadding={12}
-          className="gv-select-content glass glass-strong z-[120] max-h-[min(var(--radix-select-content-available-height),360px)] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-[16px] text-primary"
+          className="gv-select-content z-[120] max-h-[min(var(--radix-select-content-available-height),360px)] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-md border border-rule bg-surface text-ink"
         >
           <SelectPrimitive.ScrollUpButton className="flex h-7 items-center justify-center text-ink-muted">
             <ChevronDown className="size-4 rotate-180" />
@@ -120,7 +120,7 @@ export function NativeSelect({
 export const Select = NativeSelect;
 
 export function Label({ className, ...props }: React.ComponentProps<typeof LabelPrimitive.Root>) {
-  return <LabelPrimitive.Root className={cn("mb-1.5 block text-sm font-medium text-primary", className)} {...props} />;
+  return <LabelPrimitive.Root className={cn("mb-1.5 block text-sm font-medium text-ink", className)} {...props} />;
 }
 
 export function Field({

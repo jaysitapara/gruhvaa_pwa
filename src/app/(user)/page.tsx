@@ -42,7 +42,7 @@ export default async function HomePage() {
       <section className="container-app pb-5 pt-2 lg:pb-6 lg:pt-6">
         <CollapsingTitle>
         <p className="eyebrow">{greeting()}</p>
-        <h1 className="mt-2 text-[clamp(2rem,5vw,3.4rem)]">
+        <h1 className="mt-2 text-[clamp(2.6rem,5.2vw,4.4rem)]">
           <WordsIn text={`Welcome, ${firstName}`} />
         </h1>
         </CollapsingTitle>

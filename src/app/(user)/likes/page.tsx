@@ -50,7 +50,7 @@ export default async function LikesPage({ searchParams }: { searchParams: Promis
             {data.groups.length === 0 ? (
               <EmptyState className="mt-6" title="No matches" description="No saved items match your search." />
             ) : (
-              <div className="mt-6 space-y-12">
+              <div key={`${sp.module ?? ""}|${sp.q ?? ""}`} className="gv-fade-in mt-6 space-y-12">
                 {data.groups.map((g) => (
                   <section key={g.module._id}>
                     <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-rule pb-3">
@@ -65,7 +65,7 @@ export default async function LikesPage({ searchParams }: { searchParams: Promis
                       {g.submodules.map((s) => (
                         <div key={s._id}>
                           <h3 className="mb-3 font-sans text-sm font-medium uppercase tracking-[0.12em] text-ink-muted">
-                            <Link href={`/m/${g.module.slug}/${s.slug}`} className="hover:text-primary">
+                            <Link href={`/m/${g.module.slug}/${s.slug}`} className="hover:text-ink">
                               {s.name}
                             </Link>
                           </h3>

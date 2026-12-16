@@ -30,7 +30,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
           <D.Portal forceMount>
             <D.Overlay asChild forceMount>
               <motion.div
-                className="fixed inset-0 z-[80] bg-primary-deep/30 backdrop-blur-[3px]"
+                className="fixed inset-0 z-[80] bg-[rgba(21,48,42,0.6)]"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -46,8 +46,8 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
             >
               <motion.div
                 className={cn(
-                  "glass glass-strong flex max-h-[92dvh] w-full flex-col text-primary",
-                  isSheet ? "rounded-t-[28px] pb-[var(--safe-bottom)] sm:rounded-[24px] sm:pb-0" : "rounded-[24px]",
+                  "flex max-h-[92dvh] w-full flex-col border border-rule bg-surface text-ink",
+                  isSheet ? "rounded-t-[10px] pb-[var(--safe-bottom)] sm:rounded-[10px] sm:pb-0" : "rounded-[10px]",
                   sizes[size],
                 )}
                 initial={reduce ? { opacity: 0 } : isSheet ? { y: 40, opacity: 0 } : { opacity: 0, scale: 0.97 }}
@@ -65,7 +65,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
                       <D.Description className="sr-only">{typeof title === "string" ? title : "Dialog"}</D.Description>
                     )}
                   </div>
-                  <D.Close className="-mr-2 -mt-1 rounded-md p-2 text-ink-muted hover:bg-primary/5 hover:text-primary" aria-label="Close">
+                  <D.Close className="-mr-2 -mt-1 rounded-md p-2 text-ink-muted hover:bg-primary/5 hover:text-ink" aria-label="Close">
                     <X className="size-5" />
                   </D.Close>
                 </div>

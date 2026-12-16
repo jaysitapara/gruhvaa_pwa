@@ -14,9 +14,9 @@ import { useBranding } from "@/components/shared/branding-provider";
 type NavModule = { name: string; slug: string; icon: string };
 
 const TABS = [
-  { href: "/", label: "Home", icon: Home, match: (p: string) => p === "/" || p.startsWith("/m/") || p.startsWith("/item/") },
+  { href: "/", label: "Rooms", icon: Home, match: (p: string) => p === "/" || p.startsWith("/m/") || p.startsWith("/item/") },
   { href: "/search", label: "Search", icon: Search, match: (p: string) => p.startsWith("/search") },
-  { href: "/likes", label: "My Likes", icon: Heart, match: (p: string) => p.startsWith("/likes") },
+  { href: "/my-home", label: "My Home", icon: Heart, match: (p: string) => p.startsWith("/my-home") || p.startsWith("/likes") },
   { href: "/profile", label: "Profile", icon: UserRound, match: (p: string) => p.startsWith("/profile") },
 ];
 
@@ -31,7 +31,7 @@ export function AppShell({ user, modules, children }: { user: { name: string }; 
       {/* ── Desktop / large-tablet sidebar ── */}
       <aside className="sticky top-0 hidden h-dvh flex-col border-r border-rule bg-bg lg:flex">
         <div className="px-6 pb-6 pt-7">
-          <Link href="/" aria-label={`${b.appName}, home`} className="text-primary">
+          <Link href="/" aria-label={`${b.appName}, home`} className="text-ink">
             <Logo size="md" showTag />
           </Link>
         </div>
@@ -43,10 +43,12 @@ export function AppShell({ user, modules, children }: { user: { name: string }; 
                 <li key={t.href}>
                   <Link
                     href={t.href}
-                    className={cn("relative flex items-center gap-3 rounded-md px-3 py-2.5 text-[0.95rem] transition-colors", active ? "text-primary" : "text-ink-muted hover:bg-primary/[0.04] hover:text-primary")}
+                    className={cn(
+                      "relative mx-3 flex items-center gap-3 border-b-[1.5px] py-2.5 text-[0.95rem] transition-[color,border-color] duration-200 ease-[ease]",
+                      active ? "border-accent text-accent" : "border-transparent text-ink hover:text-ink-muted",
+                    )}
                     aria-current={active ? "page" : undefined}
                   >
-                    {active && <motion.span layoutId="side-active" className="absolute inset-0 rounded-md bg-primary/[0.07]" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
                     <t.icon className="relative size-[18px]" strokeWidth={1.7} aria-hidden />
                     <span className="relative">{t.label}</span>
                     {t.href === "/likes" && count > 0 && <span className="relative ml-auto rounded-sm bg-accent/15 px-1.5 text-xs font-medium text-accent-ink">{count}</span>}
@@ -66,7 +68,10 @@ export function AppShell({ user, modules, children }: { user: { name: string }; 
                   <li key={m.slug}>
                     <Link
                       href={`/m/${m.slug}`}
-                      className={cn("flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors", active ? "bg-primary text-on-primary" : "text-primary/80 hover:bg-primary/[0.04] hover:text-primary")}
+                      className={cn(
+                        "mx-3 flex items-center gap-3 border-b-[1.5px] py-2 text-sm transition-[color,border-color] duration-200 ease-[ease]",
+                        active ? "border-accent text-accent" : "border-transparent text-ink hover:text-ink-muted",
+                      )}
                     >
                       <span className="truncate">{m.name}</span>
                     </Link>
@@ -77,18 +82,16 @@ export function AppShell({ user, modules, children }: { user: { name: string }; 
           </div>
         )}
         <div className="mt-auto border-t border-rule px-6 py-4 text-xs text-ink-muted">
-          Signed in as <span className="font-medium text-primary">{user.name}</span>
+          Signed in as <span className="font-medium text-ink">{user.name}</span>
         </div>
       </aside>
 
       {/* ── Content ── */}
       <div className="relative min-w-0 overflow-x-clip pb-safe-nav lg:pb-10" onTouchStart={swipe.onTouchStart} onTouchMove={swipe.onTouchMove} onTouchEnd={swipe.onTouchEnd} onTouchCancel={swipe.onTouchEnd}>
         <motion.div style={{ x: swipe.x }}>{children}</motion.div>
-        {/* shadow cast by the screen being swiped away, like iOS */}
-        <motion.div aria-hidden className="pointer-events-none fixed inset-y-0 left-0 z-30 w-3 bg-gradient-to-l from-primary-deep/15 to-transparent lg:hidden" style={{ x: swipe.shadowX, opacity: swipe.shadowOpacity }} />
       </div>
 
-      {/* ── Mobile / tablet: floating Liquid Glass tab bar (iOS 26 style) ── */}
+      {/* ── Mobile / tablet: bottom tab bar ── */}
       <GlassTabBar pathname={pathname} count={count} />
     </div>
   );
@@ -168,48 +171,27 @@ function useEdgeSwipeBack(pathname: string) {
   };
 }
 
-/**
- * Floating glass tab bar. The selected-tab "droplet" glides between tabs with a
- * liquid stretch, and the whole bar condenses while you scroll down (expands on scroll up),
- * like iOS 26.
- */
+/** Bottom tab bar (app-only): limestone bar, hairline top rule, brass-ink active tab. */
 function GlassTabBar({ pathname, count }: { pathname: string; count: number }) {
   return (
-    <nav aria-label="Main" data-nav="tab" className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 pb-[calc(var(--safe-bottom)+10px)] lg:hidden">
-      <ul className="glass glass-strong pointer-events-auto relative grid w-full max-w-sm grid-cols-4 rounded-full p-1.5">
+    <nav aria-label="Main" data-nav="tab" className="fixed inset-x-0 bottom-0 z-50 border-t border-rule bg-bg pb-[var(--safe-bottom)] lg:hidden">
+      <ul className="mx-auto grid max-w-lg grid-cols-4">
         {TABS.map((t) => {
           const active = t.match(pathname);
           return (
-            <li key={t.href} className="relative">
+            <li key={t.href}>
               <Link
                 href={t.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "glass-press relative z-10 flex h-[54px] flex-col items-center justify-center gap-0.5 rounded-full text-[0.66rem] font-semibold tracking-wide transition-colors duration-300",
-                  active ? "text-primary" : "text-primary/70",
+                  "flex h-[64px] flex-col items-center justify-center gap-1 text-[0.7rem] font-medium tracking-wide transition-colors duration-200 ease-[ease]",
+                  active ? "text-accent-ink" : "text-ink",
                 )}
               >
-                {active && (
-                  <motion.span
-                    layoutId="glass-tab"
-                    className="glass glass-clear absolute inset-0 -z-10 rounded-full"
-                    // low damping → the droplet overshoots and "wobbles" into place like liquid
-                    transition={{ type: "spring", stiffness: 380, damping: 24, mass: 0.9 }}
-                    style={{ ["--glass-tint" as string]: "color-mix(in srgb, var(--brand-accent) 16%, transparent)" }}
-                  />
-                )}
                 <span className="relative">
-                  <t.icon className="size-[22px]" strokeWidth={2.3} fill={active && t.href === "/likes" ? "currentColor" : "none"} aria-hidden />
+                  <t.icon className="size-[22px]" strokeWidth={1.8} fill={active && t.href === "/likes" ? "currentColor" : "none"} aria-hidden />
                   {t.href === "/likes" && count > 0 && (
-                    <motion.span
-                      key={count}
-                      initial={{ scale: 0.4 }}
-                      animate={{ scale: 1 }}
-                      transition={{ type: "spring", stiffness: 600, damping: 14 }}
-                      className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-accent px-1 text-center text-[0.6rem] leading-4 text-surface"
-                    >
-                      {count > 99 ? "99+" : count}
-                    </motion.span>
+                    <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-accent px-1 text-center text-[0.6rem] leading-4 text-surface">{count > 99 ? "99+" : count}</span>
                   )}
                 </span>
                 <span>{t.label}</span>

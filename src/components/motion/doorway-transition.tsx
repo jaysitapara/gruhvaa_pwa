@@ -7,18 +7,16 @@ import { installNavDirectionTracking, setNavDirection } from "@/lib/motion/nav-d
 
 /**
  * "Walking through a doorway" — the Gruhvaa website's page loader, adapted for the app.
- * Runs for links marked data-transition="arch" (entering a library, signing in) and for
- * programmatic calls via `doorwayNavigate(href)`.
+ * Runs for every in-app link (opt out with data-transition="none") and for programmatic
+ * calls via `doorwayNavigate(href)`. Back/forward navigation only fades (see template.tsx).
  */
 type Phase = "idle" | "cover" | "hold" | "reveal";
 
 const COVER_MS = 350;
 const REVEAL_MS = 350;
-const MIN_HOLD_MS = 160;
-const SAFETY_MS = 8000;
+const MIN_HOLD_MS = 120;
+const SAFETY_MS = 6000;
 const EVENT = "gruhvaa:doorway";
-/** All redirections use the screen fade; set false to bring back the green doorway arch. */
-const FADE_ONLY = true;
 
 export function doorwayNavigate(href: string, opts?: { replace?: boolean }) {
   window.dispatchEvent(new CustomEvent(EVENT, { detail: { href, replace: !!opts?.replace } }));
@@ -70,8 +68,8 @@ export function DoorwayTransition() {
   const start = useCallback(
     (href: string, replace = false) => {
       if (busy.current) return;
-      // Fade-only navigation: skip the arch overlay.
-      if (FADE_ONLY || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // Reduced motion: no arch, only the 120ms screen fade.
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         if (replace) router.replace(href);
         else router.push(href);
         return;
@@ -107,14 +105,15 @@ export function DoorwayTransition() {
     return () => window.removeEventListener(EVENT, onEvent);
   }, [start]);
 
-  // Intercept clicks on links marked data-transition="arch".
+  // Every in-app link navigation walks through the doorway (back/forward = fade only).
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const link = (e.target as Element | null)?.closest?.("a[data-transition='arch']") as HTMLAnchorElement | null;
-      if (!link || (link.target && link.target !== "_self")) return;
+      const link = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!link || (link.target && link.target !== "_self") || link.hasAttribute("download") || link.dataset.transition === "none") return;
       const url = new URL(link.href, window.location.href);
       if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
+      if (/^\/(api|share|uploads|icons)\//.test(url.pathname) || /\.[a-z0-9]{2,5}$/i.test(url.pathname)) return;
       e.preventDefault();
       start(url.pathname + url.search + url.hash);
     };

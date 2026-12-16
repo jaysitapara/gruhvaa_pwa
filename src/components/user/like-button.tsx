@@ -1,7 +1,6 @@
 "use client";
 
 import { useTransition } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { Heart } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -54,8 +53,8 @@ export function LikeButton({
         onClick={toggle}
         aria-pressed={liked}
         className={cn(
-          "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border-[1.5px] px-5 text-[0.95rem] font-medium transition-colors active:scale-[0.98]",
-          liked ? "border-accent bg-accent/10 text-accent-ink" : "border-primary text-primary hover:bg-primary hover:text-on-primary",
+          "inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-[1.5px] px-[1.4rem] py-[0.8rem] text-base font-medium transition-[background-color,color,border-color] duration-200 ease-[ease]",
+          liked ? "border-accent bg-accent/10 text-accent-ink" : "border-primary text-ink hover:bg-primary hover:text-on-primary",
           className,
         )}
       >
@@ -72,9 +71,9 @@ export function LikeButton({
       aria-pressed={liked}
       aria-label={liked ? "Remove from My Likes" : "Add to My Likes"}
       className={cn(
-        "relative flex shrink-0 items-center justify-center rounded-full transition-colors",
+        "relative flex shrink-0 items-center justify-center rounded-full transition-[background-color,color,border-color] duration-200 ease-[ease]",
         dim,
-        variant === "overlay" ? "glass glass-clear glass-press text-primary" : "text-primary hover:bg-primary/5",
+        variant === "overlay" ? "border border-rule bg-bg/90 text-ink hover:border-ink-muted" : "text-ink hover:bg-primary/5",
         className,
       )}
     >
@@ -84,23 +83,5 @@ export function LikeButton({
 }
 
 function HeartIcon({ liked, className }: { liked: boolean; className?: string }) {
-  return (
-    <span className="relative inline-flex">
-      <motion.span key={liked ? "on" : "off"} initial={{ scale: liked ? 0.5 : 1 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 520, damping: 14 }} className="inline-flex">
-        <Heart className={cn(className, liked ? "fill-accent text-accent" : "")} strokeWidth={1.8} aria-hidden />
-      </motion.span>
-      <AnimatePresence>
-        {liked && (
-          <motion.span
-            key="burst"
-            className="pointer-events-none absolute inset-0 rounded-full border border-accent"
-            initial={{ scale: 0.6, opacity: 0.9 }}
-            animate={{ scale: 2.4, opacity: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.55, ease: "easeOut" }}
-          />
-        )}
-      </AnimatePresence>
-    </span>
-  );
+  return <Heart className={cn(className, "transition-colors duration-200 ease-[ease]", liked ? "fill-accent text-accent" : "")} strokeWidth={1.8} aria-hidden />;
 }

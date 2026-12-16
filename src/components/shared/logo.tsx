@@ -6,7 +6,7 @@ import { useBranding } from "./branding-provider";
 import { mediaUrl } from "@/lib/media/url";
 
 /** The Gruhvaa arch mark — exact path from the website's lockup SVG. */
-export function ArchMark({ className, strokeWidth = 8.5, color = "currentColor", dot = "var(--brand-accent)", width = 20, height = 30 }: { className?: string; strokeWidth?: number; color?: string; dot?: string; width?: number; height?: number }) {
+export function ArchMark({ className, strokeWidth = 7, color = "currentColor", dot = "var(--brand-accent)", width = 20, height = 30 }: { className?: string; strokeWidth?: number; color?: string; dot?: string; width?: number; height?: number }) {
   return (
     <svg width={width} height={height} viewBox="12 12 76 114" aria-hidden className={className}>
       <path d="M80 64 V50 A30 30 0 0 0 20 50 V122 H80 V84 H58" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="square" strokeLinejoin="miter" />
@@ -45,7 +45,7 @@ export function Logo({
       <ArchMark width={dims.w} height={dims.h} strokeWidth={size === "lg" ? 7 : 8.5} />
       <span className="flex flex-col gap-1">
         <span className={cn("font-display leading-none tracking-[0.04em]", dims.text)}>{b.brandName}</span>
-        {showTag && b.tagline && <span className="text-[0.8rem] tracking-[0.08em] opacity-85">{b.tagline}</span>}
+        {showTag && b.tagline && <span className="text-[0.85rem] tracking-[0.08em] opacity-85">{b.tagline}</span>}
       </span>
     </span>
   );

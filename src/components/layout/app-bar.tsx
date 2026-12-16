@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
 import { ChevronLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/shared/logo";
@@ -17,13 +16,6 @@ export type Crumb = { label: string; href?: string };
  */
 export function AppBar({ title, back, crumbs, actions, showLogo }: { title?: string; back?: string; crumbs?: Crumb[]; actions?: React.ReactNode; showLogo?: boolean }) {
   const router = useRouter();
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 48);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const goBack = () => {
     setNavDirection("back");
@@ -33,20 +25,15 @@ export function AppBar({ title, back, crumbs, actions, showLogo }: { title?: str
   };
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-40 border-b border-rule pt-[var(--safe-top)] transition-[background-color,box-shadow] duration-300",
-        scrolled ? "glass glass-strong rounded-none" : "bg-bg",
-      )}
-    >
-      <div className="container-app flex h-14 items-center gap-2 lg:h-16">
+    <header className="sticky top-0 z-40 border-b border-rule bg-bg pt-[var(--safe-top)]">
+      <div className="container-app flex min-h-[76px] items-center gap-2">
         {back ? (
-          <button type="button" onClick={goBack} className="-ml-2 flex size-10 items-center justify-center rounded-md text-primary hover:bg-primary/5" aria-label="Back">
+          <button type="button" onClick={goBack} className="-ml-2 flex size-10 items-center justify-center rounded-md text-ink hover:bg-primary/5" aria-label="Back">
             <ChevronLeft className="size-6" strokeWidth={1.6} />
           </button>
         ) : showLogo ? (
-          <Link href="/" className="text-primary lg:hidden" aria-label="Home">
-            <Logo size="sm" />
+          <Link href="/" className="text-ink lg:hidden" aria-label="Home">
+            <Logo size="md" />
           </Link>
         ) : null}
 
@@ -58,11 +45,11 @@ export function AppBar({ title, back, crumbs, actions, showLogo }: { title?: str
                   <li key={i} className="flex min-w-0 items-center gap-1.5">
                     {i > 0 && <span aria-hidden className="text-ink-muted/50">/</span>}
                     {c.href ? (
-                      <Link href={c.href} className="truncate hover:text-primary">
+                      <Link href={c.href} className="truncate hover:text-ink">
                         {c.label}
                       </Link>
                     ) : (
-                      <span className="truncate text-primary" aria-current="page">
+                      <span className="truncate text-ink" aria-current="page">
                         {c.label}
                       </span>
                     )}
@@ -89,7 +76,7 @@ export function PageTitle({ eyebrow, title, description, children, className }: 
     <div className={cn("container-app pb-6 pt-3 lg:pb-8 lg:pt-6", className)}>
       <CollapsingTitle>
         {eyebrow && <div className="eyebrow mb-2">{eyebrow}</div>}
-        <h1 className="text-[clamp(1.9rem,4.4vw,3rem)]">
+        <h1 className="text-[clamp(2.6rem,5.2vw,4.4rem)]">
           <WordsIn text={title} />
         </h1>
         {description && <div className="lede mt-3">{description}</div>}

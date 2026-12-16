@@ -39,7 +39,7 @@ export function ItemGalleryViewer({ images, name }: { images: Img[]; name: strin
             </button>
           ))}
         </div>
-        <button type="button" onClick={() => setOpen(true)} className="absolute right-3 top-3 hidden size-10 items-center justify-center rounded-full glass glass-clear glass-press sm:flex" aria-label="View full screen">
+        <button type="button" onClick={() => setOpen(true)} className="absolute right-3 top-3 hidden size-10 items-center justify-center rounded-full border border-[rgba(236,234,228,0.35)] bg-[rgba(21,48,42,0.7)] text-bg sm:flex" aria-label="View full screen">
           <Expand className="size-4" />
         </button>
         {images.length > 1 && (
@@ -49,10 +49,10 @@ export function ItemGalleryViewer({ images, name }: { images: Img[]; name: strin
                 <span key={i} className={cn("h-1.5 rounded-full bg-surface transition-all", i === index ? "w-5 opacity-100" : "w-1.5 opacity-60")} />
               ))}
             </div>
-            <button type="button" onClick={() => goTo(Math.max(0, index - 1))} disabled={index === 0} className="absolute left-3 top-1/2 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full glass glass-clear glass-press disabled:opacity-0 sm:flex" aria-label="Previous image">
+            <button type="button" onClick={() => goTo(Math.max(0, index - 1))} disabled={index === 0} className="absolute left-3 top-1/2 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-[rgba(236,234,228,0.35)] bg-[rgba(21,48,42,0.7)] text-bg disabled:opacity-0 sm:flex" aria-label="Previous image">
               <ChevronLeft className="size-5" />
             </button>
-            <button type="button" onClick={() => goTo(Math.min(images.length - 1, index + 1))} disabled={index === images.length - 1} className="absolute right-3 top-1/2 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full glass glass-clear glass-press disabled:opacity-0 sm:flex" aria-label="Next image">
+            <button type="button" onClick={() => goTo(Math.min(images.length - 1, index + 1))} disabled={index === images.length - 1} className="absolute right-3 top-1/2 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-[rgba(236,234,228,0.35)] bg-[rgba(21,48,42,0.7)] text-bg disabled:opacity-0 sm:flex" aria-label="Next image">
               <ChevronRight className="size-5" />
             </button>
           </>
@@ -145,17 +145,17 @@ function Lightbox({ images, name, open, onOpenChange, index, onIndex }: { images
         {open && (
           <D.Portal forceMount>
             <D.Content forceMount asChild aria-describedby={undefined}>
-              <motion.div className="fixed inset-0 z-[90] flex flex-col bg-primary-deep text-bg" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+              <motion.div className="fixed inset-0 z-[90] flex flex-col bg-[rgba(21,48,42,0.96)] text-bg" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
                 <D.Title className="sr-only">{name}</D.Title>
                 <div className="flex items-center justify-between px-4 pt-[calc(var(--safe-top)+0.5rem)] pb-2">
                   <span className="text-sm text-on-primary-muted">
                     {index + 1} / {images.length}
                   </span>
                   <div className="flex items-center gap-1">
-                    <button type="button" onClick={() => (zoom > 1 ? reset() : setZoom(2.5))} className="flex size-10 items-center justify-center rounded-full hover:bg-bg/10" aria-label={zoom > 1 ? "Zoom out" : "Zoom in"}>
+                    <button type="button" onClick={() => (zoom > 1 ? reset() : setZoom(2.5))} className="flex size-10 items-center justify-center rounded-full border border-[rgba(236,234,228,0.35)] bg-[rgba(21,48,42,0.7)] text-bg" aria-label={zoom > 1 ? "Zoom out" : "Zoom in"}>
                       {zoom > 1 ? <ZoomOut className="size-5" /> : <ZoomIn className="size-5" />}
                     </button>
-                    <D.Close className="flex size-10 items-center justify-center rounded-full hover:bg-bg/10" aria-label="Close">
+                    <D.Close className="flex size-10 items-center justify-center rounded-full border border-[rgba(236,234,228,0.35)] bg-[rgba(21,48,42,0.7)] text-bg" aria-label="Close">
                       <X className="size-5" />
                     </D.Close>
                   </div>
@@ -184,10 +184,10 @@ function Lightbox({ images, name, open, onOpenChange, index, onIndex }: { images
                   </AnimatePresence>
                   {images.length > 1 && (
                     <>
-                      <button type="button" onClick={() => go(-1)} disabled={index === 0} className="absolute left-3 hidden size-12 items-center justify-center rounded-full glass glass-dark glass-press disabled:opacity-0 sm:flex" aria-label="Previous">
+                      <button type="button" onClick={() => go(-1)} disabled={index === 0} className="absolute left-3 hidden size-12 items-center justify-center rounded-full border border-[rgba(236,234,228,0.35)] bg-[rgba(21,48,42,0.7)] text-bg disabled:opacity-0 sm:flex" aria-label="Previous">
                         <ChevronLeft className="size-6" />
                       </button>
-                      <button type="button" onClick={() => go(1)} disabled={index === images.length - 1} className="absolute right-3 hidden size-12 items-center justify-center rounded-full glass glass-dark glass-press disabled:opacity-0 sm:flex" aria-label="Next">
+                      <button type="button" onClick={() => go(1)} disabled={index === images.length - 1} className="absolute right-3 hidden size-12 items-center justify-center rounded-full border border-[rgba(236,234,228,0.35)] bg-[rgba(21,48,42,0.7)] text-bg disabled:opacity-0 sm:flex" aria-label="Next">
                         <ChevronRight className="size-6" />
                       </button>
                     </>

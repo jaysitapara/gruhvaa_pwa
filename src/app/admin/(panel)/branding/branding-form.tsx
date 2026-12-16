@@ -17,12 +17,14 @@ import type { MediaLike } from "@/lib/media/url";
 
 type MediaKey = "logo" | "loginLogo" | "favicon" | "pwaIcon" | "loginBackground";
 const COLOR_LABELS: Record<keyof Branding["colors"], string> = {
-  primary: "Primary (forest green)",
-  primaryDeep: "Primary deep",
+  primary: "Primary (Gruhvaa Green)",
+  primaryDeep: "Primary deep (charcoal-green)",
   accent: "Accent (brass)",
   accentInk: "Accent text",
   background: "Background (limestone)",
-  surface: "Surface (paper)",
+  surface: "Surface (soft white)",
+  surfaceAlt: "Surface alternate (deep limestone)",
+  text: "Body text",
   muted: "Muted (stone)",
   textMuted: "Secondary text (sage)",
   onPrimaryMuted: "Text on primary (mint)",
@@ -45,6 +47,9 @@ export function BrandingForm({ initial }: { initial: ResolvedBranding }) {
     "--brand-accent-ink": b.colors.accentInk,
     "--brand-bg": b.colors.background,
     "--brand-surface": b.colors.surface,
+    "--brand-surface-alt": b.colors.surfaceAlt,
+    "--brand-text": b.colors.text,
+    "--brand-rule": `${b.colors.text}24`,
     "--brand-muted": b.colors.muted,
     "--brand-text-muted": b.colors.textMuted,
     "--brand-on-primary-muted": b.colors.onPrimaryMuted,
@@ -135,7 +140,7 @@ export function BrandingForm({ initial }: { initial: ResolvedBranding }) {
       {/* Live preview */}
       <aside className="space-y-4 xl:sticky xl:top-6 xl:self-start">
         <p className="eyebrow">Live preview</p>
-        <div style={previewVars} className="overflow-hidden rounded-lg border border-rule bg-bg font-sans text-primary">
+        <div style={previewVars} className="overflow-hidden rounded-lg border border-rule bg-bg font-sans text-ink">
           <div className="bg-primary px-5 py-6 text-bg">
             <div className="flex items-center justify-between">
               {media.loginLogo || media.logo ? (

@@ -67,7 +67,7 @@ export default async function AdminDashboard() {
         <section className="rounded-md border border-rule bg-surface">
           <div className="flex items-center justify-between border-b border-rule px-5 py-4">
             <h2 className="text-xl">Recently added items</h2>
-            <Link href="/admin/items" className="text-xs font-medium text-ink-muted hover:text-primary">
+            <Link href="/admin/items" className="text-xs font-medium text-ink-muted hover:text-ink">
               All items
             </Link>
           </div>
@@ -99,7 +99,7 @@ export default async function AdminDashboard() {
         <section className="rounded-md border border-rule bg-surface">
           <div className="flex items-center justify-between border-b border-rule px-5 py-4">
             <h2 className="text-xl">Recent activity</h2>
-            <Link href="/admin/activity" className="text-xs font-medium text-ink-muted hover:text-primary">
+            <Link href="/admin/activity" className="text-xs font-medium text-ink-muted hover:text-ink">
               Full log
             </Link>
           </div>

@@ -51,10 +51,11 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
                     href={it.href}
                     onClick={onNavigate}
                     aria-current={active ? "page" : undefined}
-                    className={cn("relative flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors", active ? "text-bg" : "text-on-primary-muted hover:bg-bg/[0.06] hover:text-bg")}
+                    className={cn(
+                      "relative mx-3 flex items-center gap-3 border-b-[1.5px] py-2 text-sm transition-[color,border-color] duration-200 ease-[ease]",
+                      active ? "border-accent text-accent" : "border-transparent text-on-primary-muted hover:text-bg",
+                    )}
                   >
-                    {active && <motion.span layoutId="admin-nav" className="absolute inset-0 rounded-md bg-bg/[0.1]" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
-                    {active && <span className="absolute left-0 top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-accent" />}
                     <it.icon className="relative size-4" strokeWidth={1.7} />
                     <span className="relative">{it.label}</span>
                   </Link>
@@ -70,7 +71,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 
 function Footer({ admin }: { admin: { name: string; email: string } }) {
   return (
-    <div className="border-t border-bg/10 p-4">
+    <div className="border-t border-[rgba(236,234,228,0.16)] p-4">
       <p className="truncate text-sm text-bg">{admin.name}</p>
       <p className="truncate text-xs text-on-primary-muted">{admin.email}</p>
       <div className="mt-3 flex gap-2">

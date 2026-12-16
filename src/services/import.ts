@@ -47,6 +47,38 @@ function differs(a: unknown, b: unknown) {
   return (a ?? "") !== (b ?? "") && b !== undefined && b !== "";
 }
 
+/** Booleans count as "present" whenever the file defines them, true or false. */
+function boolDiffers(a: unknown, b: boolean | undefined) {
+  return b !== undefined && Boolean(a) !== b;
+}
+
+function hasGuide(g: NormSubmodule["materialGuide"]): g is NonNullable<NormSubmodule["materialGuide"]> {
+  return !!g && (g.recommendedMaterials.length > 0 || g.alternatives.length > 0 || !!g.bestFor || g.selectionNotes.length > 0 || !!g.serviceLife?.display || !!g.shortTag);
+}
+
+function guideDiffers(a: unknown, b: NormSubmodule["materialGuide"]) {
+  return hasGuide(b) && JSON.stringify(a ?? null) !== JSON.stringify(b);
+}
+
+function moduleNeedsUpdate(ex: { name?: string; description?: string; isFeatured?: boolean; isActive?: boolean; order?: number }, m: NormModule) {
+  return differs(ex.name, m.name) || differs(ex.description, m.description) || boolDiffers(ex.isFeatured, m.isFeatured) || boolDiffers(ex.isActive, m.isActive) || (m.order !== undefined && ex.order !== m.order);
+}
+
+type ExistingSub = { name?: string; description?: string; materialGuide?: unknown; isCommon?: boolean; isGruhvaaPick?: boolean; isActive?: boolean; order?: number; categories?: { slug: string; materialGuide?: unknown }[] };
+
+function subNeedsUpdate(ex: ExistingSub, s: NormSubmodule) {
+  return (
+    differs(ex.name, s.name) ||
+    differs(ex.description, s.description) ||
+    guideDiffers(ex.materialGuide, s.materialGuide) ||
+    boolDiffers(ex.isCommon, s.isCommon) ||
+    boolDiffers(ex.isGruhvaaPick, s.isGruhvaaPick) ||
+    boolDiffers(ex.isActive, s.isActive) ||
+    (s.order !== undefined && ex.order !== s.order) ||
+    s.categories.some((c) => c.materialGuide && JSON.stringify(ex.categories?.find((e) => e.slug === c.slug)?.materialGuide ?? null) !== JSON.stringify(c.materialGuide))
+  );
+}
+
 /* ── Parse + normalise every uploaded file ───────────────── */
 
 async function parseFiles(files: RawFile[]) {
@@ -142,7 +174,7 @@ export async function analyzeImport(files: RawFile[], mode: ImportMode): Promise
 
   for (const m of modules) {
     const existing = await ModuleModel.findOne({ slug: m.slug, deletedAt: null }).lean();
-    const modStatus: Status = !existing ? "create" : mode === "update-existing" && (differs(existing.name, m.name) || differs(existing.description, m.description)) ? "update" : "existing";
+    const modStatus: Status = !existing ? "create" : mode === "update-existing" && moduleNeedsUpdate(existing, m) ? "update" : "existing";
     stats.modules[modStatus]++;
     const pm: PlanModule = { name: m.name, slug: m.slug, file: m.file, status: modStatus, existingId: existing ? String(existing._id) : undefined, itemPrefix: existing?.itemPrefix ?? m.itemPrefix, submodules: [] };
     if (existing && m.itemPrefix && existing.itemPrefix !== m.itemPrefix) {
@@ -151,7 +183,7 @@ export async function analyzeImport(files: RawFile[], mode: ImportMode): Promise
 
     for (const s of m.submodules) {
       const ex = await matchSub(existing?._id ?? null, s);
-      const subStatus: Status = !ex ? "create" : mode === "update-existing" && (differs(ex.name, s.name) || differs(ex.description, s.description)) ? "update" : "existing";
+      const subStatus: Status = !ex ? "create" : mode === "update-existing" && subNeedsUpdate(ex as unknown as ExistingSub, s) ? "update" : "existing";
       stats.submodules[subStatus]++;
       const existingSlugs = new Set((ex?.categories ?? []).map((c) => c.slug));
       const newCats = s.categories.filter((c) => !existingSlugs.has(c.slug));
@@ -266,13 +298,18 @@ export async function commitImport(files: RawFile[], mode: ImportMode, admin: { 
           description: m.description ?? "",
           icon: m.icon ?? "LayoutGrid",
           fields: (m.fields ?? []).map((f, i) => ({ ...f, order: i })),
-          order: await ModuleModel.countDocuments({ deletedAt: null }),
+          order: m.order ?? (await ModuleModel.countDocuments({ deletedAt: null })),
+          isFeatured: m.isFeatured ?? false,
+          isActive: m.isActive ?? true,
           source: { importId: importRec._id, file: m.file },
         });
         applied.modules.create++;
-      } else if (mode === "update-existing" && (differs(mod.name, m.name) || differs(mod.description, m.description))) {
+      } else if (mode === "update-existing" && moduleNeedsUpdate(mod, m)) {
         if (m.name) mod.name = m.name;
         if (m.description) mod.description = m.description;
+        if (m.isFeatured !== undefined) mod.isFeatured = m.isFeatured;
+        if (m.isActive !== undefined) mod.isActive = m.isActive;
+        if (m.order !== undefined) mod.order = m.order;
         await mod.save();
         applied.modules.update++;
       } else applied.modules.existing++;
@@ -296,17 +333,31 @@ export async function commitImport(files: RawFile[], mode: ImportMode, admin: { 
             slug: s.slug,
             code: subCodes.shift()!,
             description: s.description ?? "",
-            order: orderBase++,
-            categories: s.categories.map((c, i) => ({ name: c.name, slug: c.slug, order: i })),
+            order: s.order ?? orderBase++,
+            categories: s.categories.map((c, i) => ({ name: c.name, slug: c.slug, order: i, ...(c.materialGuide ? { materialGuide: c.materialGuide } : {}) })),
+            ...(hasGuide(s.materialGuide) ? { materialGuide: s.materialGuide } : {}),
+            isCommon: s.isCommon ?? false,
+            isGruhvaaPick: s.isGruhvaaPick ?? false,
+            isActive: s.isActive ?? true,
             source: { importId: importRec._id, externalId: s.externalId, file: m.file },
           });
           applied.submodules.create++;
           applied.categories.create += s.categories.length;
         } else {
           let changed = false;
-          if (mode === "update-existing" && (differs(sub.name, s.name) || differs(sub.description, s.description))) {
+          if (mode === "update-existing" && subNeedsUpdate(sub as unknown as ExistingSub, s)) {
             if (s.name) sub.name = s.name;
             if (s.description) sub.description = s.description;
+            if (hasGuide(s.materialGuide)) sub.set("materialGuide", s.materialGuide);
+            if (s.isCommon !== undefined) sub.isCommon = s.isCommon;
+            if (s.isGruhvaaPick !== undefined) sub.isGruhvaaPick = s.isGruhvaaPick;
+            if (s.isActive !== undefined) sub.isActive = s.isActive;
+            if (s.order !== undefined) sub.order = s.order;
+            for (const c of s.categories) {
+              if (!c.materialGuide) continue;
+              const existingCat = sub.categories.find((e) => e.slug === c.slug);
+              if (existingCat) existingCat.set("materialGuide", c.materialGuide);
+            }
             changed = true;
             applied.submodules.update++;
           } else applied.submodules.existing++;
@@ -321,7 +372,7 @@ export async function commitImport(files: RawFile[], mode: ImportMode, admin: { 
               applied.categories.existing++;
               continue;
             }
-            sub.categories.push({ name: c.name, slug: c.slug, order: ord++, isActive: true });
+            sub.categories.push({ name: c.name, slug: c.slug, order: ord++, isActive: true, ...(c.materialGuide ? { materialGuide: c.materialGuide } : {}) });
             have.add(c.slug);
             applied.categories.create++;
             changed = true;
@@ -377,6 +428,8 @@ export async function commitImport(files: RawFile[], mode: ImportMode, admin: { 
               tags: it.tags,
               palette: it.palette,
               isFeatured: it.isFeatured,
+              isGruhvaaPick: it.isGruhvaaPick,
+              tier: it.tier,
             };
             if (doc) {
               // update-existing: only overwrite fields actually provided in the file.

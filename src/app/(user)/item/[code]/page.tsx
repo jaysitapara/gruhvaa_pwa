@@ -74,15 +74,15 @@ export default async function ItemPage({ params }: Props) {
 
         <div className="lg:sticky lg:top-24 lg:self-start">
           {item.module.showCodes && <p className="text-xs font-medium uppercase tracking-[0.14em] text-accent-ink">{item.code}</p>}
-          <h1 className="mt-1.5 text-[clamp(1.8rem,3.6vw,2.6rem)]">
+          <h1 className="mt-1.5 text-[clamp(2.6rem,5.2vw,4.4rem)]">
             <WordsIn text={item.name} delay={0.15} />
           </h1>
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
-            <Link href={`/m/${item.module.slug}/${item.submodule.slug}`} className="rounded-full border border-rule px-3 py-1 text-ink-muted hover:text-primary">
+            <Link href={`/m/${item.module.slug}/${item.submodule.slug}`} className="inline-flex min-h-11 items-center rounded-full border border-rule px-4 text-ink transition-[background-color,color,border-color] duration-200 ease-[ease] hover:border-ink-muted">
               {item.submodule.name}
             </Link>
             {item.category && (
-              <Link href={`/m/${item.module.slug}/${item.submodule.slug}?category=${item.category.slug}`} className="rounded-full border border-rule px-3 py-1 text-ink-muted hover:text-primary">
+              <Link href={`/m/${item.module.slug}/${item.submodule.slug}?category=${item.category.slug}`} className="inline-flex min-h-11 items-center rounded-full border border-rule px-4 text-ink transition-[background-color,color,border-color] duration-200 ease-[ease] hover:border-ink-muted">
                 {item.category.name}
               </Link>
             )}
@@ -94,7 +94,7 @@ export default async function ItemPage({ params }: Props) {
             </div>
           )}
 
-          {item.description && <p className="mt-6 whitespace-pre-line leading-relaxed text-primary/90">{item.description}</p>}
+          {item.description && <p className="mt-6 whitespace-pre-line leading-relaxed text-ink/90">{item.description}</p>}
 
           {palette.length > 0 && (
             <section className="mt-8">
@@ -117,7 +117,7 @@ export default async function ItemPage({ params }: Props) {
                 {list.map((r) => (
                   <div key={r.key} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 py-3 text-sm">
                     <dt className="text-ink-muted">{r.label}</dt>
-                    <dd className="text-primary">{r.value}</dd>
+                    <dd className="text-ink">{r.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -175,7 +175,7 @@ export default async function ItemPage({ params }: Props) {
           {item.tags.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-1.5">
               {item.tags.map((t) => (
-                <Link key={t} href={`/search?q=${encodeURIComponent(t)}`} className="rounded-full bg-muted/60 px-2.5 py-1 text-xs text-ink-muted hover:text-primary">
+                <Link key={t} href={`/search?q=${encodeURIComponent(t)}`} className="inline-flex min-h-11 items-center rounded-full border border-rule px-4 text-ink transition-[background-color,color,border-color] duration-200 ease-[ease] hover:border-ink-muted text-xs">
                   #{t}
                 </Link>
               ))}
@@ -197,8 +197,8 @@ export default async function ItemPage({ params }: Props) {
       {/* Mobile sticky like bar */}
       {item.module.allowLikes && (
         <div className="fixed inset-x-4 bottom-[calc(var(--bottom-nav-h)+var(--safe-bottom)+8px)] z-40 lg:hidden">
-          <div className="glass glass-strong rounded-full p-1.5">
-          <LikeButton itemId={item._id} initialLiked={item.liked} variant="button" className="w-full rounded-full border-transparent" label={item.liked ? "Saved to My Likes" : "Add to My Likes"} />
+          <div className="rounded-md border border-rule bg-bg p-1.5">
+          <LikeButton itemId={item._id} initialLiked={item.liked} variant="button" className="w-full" label={item.liked ? "Saved to My Likes" : "Add to My Likes"} />
           </div>
         </div>
       )}

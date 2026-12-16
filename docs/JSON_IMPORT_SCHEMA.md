@@ -115,3 +115,42 @@ Use this for new modules and for items.
 - Existing codes are never changed.
 - Relationships always use MongoDB ObjectIds, never display codes.
 - Every created record keeps `source.importId`, `source.file` and `source.externalId` for traceability.
+
+## Room-by-room fields (v1 extension)
+
+The client app treats **Module = Room**, **Submodule = Item type**, **Category = Variety** and **Item = a studio design/photo**. These optional v1 fields support that:
+
+| Level | Field | Type | Notes |
+|---|---|---|---|
+| Module | `order`, `isFeatured`, `isActive` | number / boolean | Room tile order and visibility |
+| Submodule | `materialGuide` | object | `{ recommendedMaterials[], alternatives[], bestFor, serviceLife: { display, note }, selectionNotes[], shortTag }` |
+| Submodule | `isCommon` | boolean | Shown to clients by default. Others appear only under "Show all items". New records default to `false`. |
+| Submodule | `isGruhvaaPick` | boolean | Gruhvaa Pick badge and the home "Gruhvaa Picks" row |
+| Submodule | `order`, `isActive` | number / boolean | |
+| Category | `{ "name": "…", "materialGuide": { … } }` | object | A variety-level override. It holds **only the keys that differ** from the submodule's guide. A plain string still works. |
+| Item | `tier` | `"basic" \| "standard" \| "premium"` | Tier tag on the gallery |
+| Item | `isGruhvaaPick` | boolean | |
+| File | `metadata` | object | Free-form provenance. The importer ignores it. |
+
+**Update mode:** `materialGuide` is overwritten only when it is present and non-empty. Booleans count as present whenever the file defines them, whether `true` or `false`. Category overrides are applied to matching varieties.
+
+## Material guide converter
+
+`scripts/convert-material-guide.ts` turns the studio's `Module_Types_With_Material_Guidance.json` into `JSON-data/rooms/gruhvaa-rooms.v1.json`:
+
+```bash
+npm run convert:guide -- "<path>/Module_Types_With_Material_Guidance.json"           # dry run: tables only
+npm run convert:guide -- "<path>/Module_Types_With_Material_Guidance.json" --write   # write the file
+npm run import:json -- ./JSON-data/rooms             # preview
+npm run import:json -- ./JSON-data/rooms --commit    # import (add --update to refresh guides/flags)
+```
+
+What the converter does:
+
+- **Merges rooms:** Bedroom 2 and Bedroom 3 become **Kids / Guest Bedroom**; Common Bathroom and Master Bathroom become **Bathroom**. **Passage / Corridor** is skipped, and "Whole Home – Common Elements" is renamed **Whole Home**.
+- **Merges subtypes:** subtype lists of merged rooms are combined. Where their guidance conflicts, the first one wins and a warning is printed.
+- **Stores the guide once per item type:** each type gets the most common guidance among its subtypes. A subtype that differs gets an override containing only the keys that differ.
+- **Service life:** shortened to a display value (`10–20 yrs`, `15k–50k hrs`, `Varies`) plus a note. The dry run prints the full mapping.
+- **`shortTag`:** a curated card tag such as "MR ply + laminate", taken from the first recommended material.
+- **Checks before writing:** isCommon must total exactly **96** (LR 12, DN 6, KT 12, MB 12, KG 12, BT 12, EF 6, BL 6, UT 6, WH 12), and there must be exactly 10 Gruhvaa Picks. Otherwise it exits with code 1 and writes nothing.
+- **Deterministic output:** externalIds are `<room-slug>/<type-slug>`, so re-importing matches the existing records.

@@ -23,7 +23,7 @@ export function SubmoduleBrowser({ subs }: { subs: SubmoduleCardDTO[] }) {
               onChange={(e) => setQ(e.target.value)}
               placeholder="Filter collections"
               aria-label="Filter collections"
-              className="h-10 w-full rounded-md border border-rule bg-surface pl-9 pr-9 text-sm focus:border-primary focus:outline-none"
+              className="h-11 w-full rounded-md border-[1.5px] border-[rgba(31,59,51,0.32)] bg-white pl-9 pr-9 text-sm placeholder:text-[#7a8680] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent"
             />
             {q && (
               <button onClick={() => setQ("")} className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-ink-muted" aria-label="Clear">
@@ -34,7 +34,7 @@ export function SubmoduleBrowser({ subs }: { subs: SubmoduleCardDTO[] }) {
         )}
       </div>
       {shown.length ? (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 2xl:grid-cols-5">
+        <div key={dq} className="gv-fade-in grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 2xl:grid-cols-5">
           {shown.map((s, i) => (
             <SubmoduleCard key={s._id} sub={s} index={i} />
           ))}

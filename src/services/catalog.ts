@@ -5,6 +5,7 @@ import { ItemModel, LikeModel, MediaModel, ModuleModel, SubmoduleModel, UserMode
 import { escapeRegex } from "@/lib/utils";
 import type { MediaLike } from "@/lib/media/url";
 import type { FieldDefinition, Attributes } from "@/types/fields";
+import type { MaterialGuide, MaterialGuideOverride } from "@/lib/validation/schemas";
 import type { CategoryDTO, FacetDTO, ItemCardDTO, ItemDetailDTO, ModuleCardDTO, Paginated, SubmoduleCardDTO } from "@/types/dto";
 
 /* ────────────────────────────────────────────────────────────
@@ -15,6 +16,7 @@ import type { CategoryDTO, FacetDTO, ItemCardDTO, ItemDetailDTO, ModuleCardDTO, 
 
 const LIVE = { isActive: true, deletedAt: null } as const;
 export const PAGE_SIZE = 24;
+export const ITEM_CARD_FIELDS = "name code images attributes module submodule tier isGruhvaaPick";
 
 type Lean = Record<string, unknown> & { _id: Types.ObjectId };
 
@@ -81,11 +83,12 @@ export async function getModuleBySlug(slug: string) {
 
 /* ── Submodules ───────────────────────────────────────────── */
 
-export async function listSubmodules(moduleId: string, q?: string): Promise<SubmoduleCardDTO[]> {
+export async function listSubmodules(moduleId: string, q?: string, opts: { commonOnly?: boolean } = {}): Promise<SubmoduleCardDTO[]> {
   await connectDB();
   const mod = await ModuleModel.findById(moduleId).select("slug name").lean();
   if (!mod) return [];
   const filter: Record<string, unknown> = { module: moduleId, ...LIVE };
+  if (opts.commonOnly) filter.isCommon = true;
   if (q) {
     const re = new RegExp(escapeRegex(q), "i");
     filter.$or = [{ name: re }, { description: re }, { "categories.name": re }];
@@ -102,7 +105,69 @@ export async function listSubmodules(moduleId: string, q?: string): Promise<Subm
     itemCount: s.itemCount ?? 0,
     categoryCount: (s.categories ?? []).filter((c) => c.isActive !== false).length,
     module: { slug: mod.slug, name: mod.name },
+    ...subFlags(s),
   }));
+}
+
+function subFlags(s: { materialGuide?: MaterialGuide | null; isCommon?: boolean; isGruhvaaPick?: boolean }) {
+  return { shortTag: s.materialGuide?.shortTag ?? "", isCommon: s.isCommon !== false, isGruhvaaPick: !!s.isGruhvaaPick };
+}
+
+/** Full guide for a type, plus a variety's override merged on top. */
+export function mergeGuide(base: MaterialGuide | null | undefined, override?: MaterialGuideOverride | null): MaterialGuide | null {
+  if (!base && !override) return null;
+  const b: MaterialGuide = base ?? { recommendedMaterials: [], alternatives: [], bestFor: "", serviceLife: { display: "", note: "" }, selectionNotes: [], shortTag: "" };
+  if (!override) return b;
+  return {
+    recommendedMaterials: override.recommendedMaterials?.length ? override.recommendedMaterials : b.recommendedMaterials,
+    alternatives: override.alternatives?.length ? override.alternatives : b.alternatives,
+    bestFor: override.bestFor || b.bestFor,
+    serviceLife: override.serviceLife?.display || override.serviceLife?.note ? { display: override.serviceLife.display || b.serviceLife.display, note: override.serviceLife.note || b.serviceLife.note } : b.serviceLife,
+    selectionNotes: override.selectionNotes?.length ? override.selectionNotes : b.selectionNotes,
+    shortTag: override.shortTag || b.shortTag,
+  };
+}
+
+/** Room page: item types split into common and the rest, with counts. */
+export async function roomTypeCounts(moduleId: string) {
+  await connectDB();
+  const [common, all] = await Promise.all([
+    SubmoduleModel.countDocuments({ module: moduleId, ...LIVE, isCommon: true }),
+    SubmoduleModel.countDocuments({ module: moduleId, ...LIVE }),
+  ]);
+  return { common, all };
+}
+
+/** Home "Gruhvaa Picks": the studio's chosen item types (one per room) and picked designs. */
+export async function gruhvaaPicks(userId: string | null) {
+  await connectDB();
+  const live = await liveParentIds();
+  const [subs, itemDocs] = await Promise.all([
+    SubmoduleModel.find({ ...LIVE, isGruhvaaPick: true, module: { $in: live.modules } }).lean(),
+    ItemModel.find({ ...LIVE, isGruhvaaPick: true, module: { $in: live.modules }, submodule: { $in: live.submodules } }).sort({ order: 1, createdAt: -1 }).limit(16).select(ITEM_CARD_FIELDS).lean(),
+  ]);
+  const mods = await ModuleModel.find({ _id: { $in: subs.map((s) => s.module) } }).select("slug name order").lean();
+  const modById = new Map(mods.map((m) => [String(m._id), m]));
+  const media = await mediaMap(subs.map((s) => s.image));
+  const types: SubmoduleCardDTO[] = subs
+    .filter((s) => modById.has(String(s.module)))
+    .sort((a, b) => (modById.get(String(a.module))!.order ?? 0) - (modById.get(String(b.module))!.order ?? 0))
+    .map((s) => {
+      const m = modById.get(String(s.module))!;
+      return {
+        _id: String(s._id),
+        name: s.name,
+        slug: s.slug,
+        code: s.code,
+        description: s.description ?? "",
+        image: s.image ? media.get(String(s.image)) ?? null : null,
+        itemCount: s.itemCount ?? 0,
+        categoryCount: (s.categories ?? []).length,
+        module: { slug: m.slug, name: m.name },
+        ...subFlags(s),
+      };
+    });
+  return { types, items: await toItemCards(itemDocs as unknown as Lean[], userId) };
 }
 
 export async function getSubmoduleBySlug(moduleId: string, slug: string) {
@@ -134,7 +199,16 @@ export async function getSubmoduleBySlug(moduleId: string, slug: string) {
     description: s.description ?? "",
     image: s.image ? media.get(String(s.image)) ?? null : null,
     itemCount: s.itemCount ?? 0,
-    categories: cats.map((c) => ({ _id: String(c._id), name: c.name, slug: c.slug, itemCount: byCat.get(String(c._id)) ?? 0, image: catImage.get(String(c._id)) ?? null })) as CategoryDTO[],
+    materialGuide: mergeGuide(s.materialGuide),
+    ...subFlags(s),
+    categories: cats.map((c) => ({
+      _id: String(c._id),
+      name: c.name,
+      slug: c.slug,
+      itemCount: byCat.get(String(c._id)) ?? 0,
+      image: catImage.get(String(c._id)) ?? null,
+      materialGuide: c.materialGuide ? mergeGuide(s.materialGuide, c.materialGuide) : null,
+    })) as CategoryDTO[],
   };
 }
 
@@ -210,7 +284,7 @@ export async function listItems(query: ItemQuery, userId?: string | null, fields
       .sort(SORTS[query.sort ?? "featured"] ?? SORTS.featured)
       .skip((page - 1) * pageSize)
       .limit(pageSize)
-      .select("name code images attributes module submodule")
+      .select(ITEM_CARD_FIELDS)
       .lean(),
     ItemModel.countDocuments(match),
   ]);
@@ -253,6 +327,8 @@ export async function toItemCards(docs: Lean[], userId?: string | null): Promise
       liked: liked.has(String(d._id)),
       aspect: (mod?.settings?.cardAspect ?? "portrait") as ItemCardDTO["aspect"],
       showCode: mod?.settings?.showCodes ?? true,
+      tier: (d.tier as ItemCardDTO["tier"]) ?? null,
+      isGruhvaaPick: !!d.isGruhvaaPick,
     };
   });
 }
@@ -300,13 +376,13 @@ export async function getItemByCode(code: string, userId?: string | null): Promi
 
   const relatedIds = (item.relatedItems ?? []).map(String);
   let relatedDocs = relatedIds.length
-    ? await ItemModel.find({ _id: { $in: relatedIds }, ...LIVE }).select("name code images attributes module submodule").lean()
+    ? await ItemModel.find({ _id: { $in: relatedIds }, ...LIVE }).select(ITEM_CARD_FIELDS).lean()
     : [];
   if (relatedDocs.length < 4) {
     const more = await ItemModel.find({ submodule: item.submodule, _id: { $nin: [item._id, ...relatedDocs.map((r) => r._id)] }, ...LIVE })
       .sort({ isFeatured: -1, order: 1 })
       .limit(8 - relatedDocs.length)
-      .select("name code images attributes module submodule")
+      .select(ITEM_CARD_FIELDS)
       .lean();
     relatedDocs = [...relatedDocs, ...more];
   }
@@ -331,6 +407,9 @@ export async function getItemByCode(code: string, userId?: string | null): Promi
     related: await toItemCards(relatedDocs as unknown as Lean[], userId),
     liked,
     createdAt: new Date(item.createdAt as unknown as Date).toISOString(),
+    tier: item.tier ?? null,
+    isGruhvaaPick: !!item.isGruhvaaPick,
+    materialGuide: mergeGuide(sub.materialGuide, category?.materialGuide),
   };
 }
 
@@ -349,7 +428,7 @@ export async function recentlyViewed(userId: string, limit = 12): Promise<ItemCa
   const user = await UserModel.findById(userId).select("recentlyViewed").lean();
   const ids = (user?.recentlyViewed ?? []).map((r) => String(r.item)).slice(0, limit * 2);
   if (!ids.length) return [];
-  const docs = await ItemModel.find({ _id: { $in: ids }, ...LIVE }).select("name code images attributes module submodule").lean();
+  const docs = await ItemModel.find({ _id: { $in: ids }, ...LIVE }).select(ITEM_CARD_FIELDS).lean();
   const order = new Map(ids.map((id, i) => [id, i]));
   docs.sort((a, b) => (order.get(String(a._id)) ?? 0) - (order.get(String(b._id)) ?? 0));
   return toItemCards(docs.slice(0, limit) as unknown as Lean[], userId);
@@ -361,7 +440,7 @@ export async function recentlyAdded(userId: string | null, limit = 12): Promise<
   const docs = await ItemModel.find({ ...LIVE, module: { $in: live.modules }, submodule: { $in: live.submodules } })
     .sort({ createdAt: -1 })
     .limit(limit)
-    .select("name code images attributes module submodule")
+    .select(ITEM_CARD_FIELDS)
     .lean();
   return toItemCards(docs as unknown as Lean[], userId);
 }
@@ -392,7 +471,7 @@ export async function globalSearch(q: string, userId: string | null) {
     })
       .sort({ isFeatured: -1, likeCount: -1 })
       .limit(24)
-      .select("name code images attributes module submodule")
+      .select(ITEM_CARD_FIELDS)
       .lean(),
   ]);
   const modSlugs = new Map(

@@ -6,7 +6,7 @@ import { ADMIN_COOKIE, USER_COOKIE, looksLikeToken } from "@/lib/auth/tokens";
  * Every page, server action and API handler re-validates the session against the
  * database (revocation, expiry, active account) before touching data.
  */
-const PUBLIC_PREFIXES = ["/login", "/offline", "/icons/", "/api/auth/", "/uploads/"];
+const PUBLIC_PREFIXES = ["/login", "/offline", "/icons/", "/api/auth/", "/uploads/", "/share/"];
 const PUBLIC_EXACT = new Set(["/manifest.webmanifest", "/sw.js", "/robots.txt", "/favicon.ico"]);
 
 export function proxy(req: NextRequest) {

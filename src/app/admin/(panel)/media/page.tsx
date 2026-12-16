@@ -13,7 +13,7 @@ export default async function MediaPage({ searchParams }: { searchParams: Promis
   const tabs = (
     <div className="mb-5 flex gap-1 border-b border-rule">
       {[{ v: "", l: "Library" }, { v: "missing", l: "Missing images" }].map((t) => (
-        <Link key={t.v} href={t.v ? "/admin/media?view=missing" : "/admin/media"} className={cn("-mb-px border-b-2 px-4 py-2 text-sm", (sp.view ?? "") === t.v ? "border-accent text-primary" : "border-transparent text-ink-muted")}>{t.l}</Link>
+        <Link key={t.v} href={t.v ? "/admin/media?view=missing" : "/admin/media"} className={cn("-mb-px border-b-2 px-4 py-2 text-sm", (sp.view ?? "") === t.v ? "border-accent text-ink" : "border-transparent text-ink-muted")}>{t.l}</Link>
       ))}
     </div>
   );

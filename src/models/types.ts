@@ -5,6 +5,7 @@
  */
 import type { Types } from "mongoose";
 import type { FieldDefinition } from "@/types/fields";
+import type { EnquiryStatus, ItemTier, MaterialGuide, MaterialGuideOverride, ShortlistStatus } from "@/lib/validation/schemas";
 
 type Id = Types.ObjectId;
 type Timestamps = { createdAt: Date; updatedAt: Date };
@@ -39,6 +40,7 @@ export interface CategoryDoc {
   slug: string;
   order: number;
   isActive: boolean;
+  materialGuide?: MaterialGuideOverride;
 }
 
 export interface SubmoduleDoc extends Timestamps {
@@ -53,6 +55,9 @@ export interface SubmoduleDoc extends Timestamps {
   order: number;
   categories: Types.DocumentArray<CategoryDoc> & CategoryDoc[];
   itemCount: number;
+  materialGuide?: MaterialGuide | null;
+  isCommon: boolean;
+  isGruhvaaPick: boolean;
   source?: Source;
   deletedAt: Date | null;
 }
@@ -82,6 +87,8 @@ export interface ItemDoc extends Timestamps {
   relatedItems: Id[];
   isActive: boolean;
   isFeatured: boolean;
+  isGruhvaaPick: boolean;
+  tier: ItemTier | null;
   order: number;
   likeCount: number;
   source?: Source;
@@ -90,7 +97,7 @@ export interface ItemDoc extends Timestamps {
 
 export interface MediaDoc extends Timestamps {
   _id: Id;
-  provider: "local";
+  provider: "local" | "s3";
   publicId: string;
   url: string;
   width: number;
@@ -147,6 +154,10 @@ export interface LikeDoc extends Timestamps {
   item: Id;
   module: Id;
   submodule: Id;
+  note: string;
+  status: ShortlistStatus;
+  statusUpdatedAt: Date | null;
+  statusUpdatedBy: Id | null;
 }
 
 export interface IdCounterDoc extends Timestamps {
@@ -204,5 +215,39 @@ export interface PendingRegistrationDoc {
   _id: Id;
   tokenHash: string;
   mobile: string;
+  expiresAt: Date;
+}
+
+export interface EnquiryDoc extends Timestamps {
+  _id: Id;
+  user: Id | null;
+  name: string;
+  mobile: string;
+  city: string;
+  propertyType: string;
+  budgetRange: string;
+  preferredTime: string;
+  message: string;
+  status: EnquiryStatus;
+  notes: string;
+  handledBy: Id | null;
+}
+
+export interface SelectionShareDoc extends Timestamps {
+  _id: Id;
+  tokenHash: string;
+  user: Id;
+  expiresAt: Date;
+  revokedAt: Date | null;
+  revokedBy: Id | null;
+  views: number;
+  lastViewedAt: Date | null;
+}
+
+export interface OtpCodeDoc extends Timestamps {
+  _id: Id;
+  mobile: string;
+  codeHash: string;
+  attempts: number;
   expiresAt: Date;
 }

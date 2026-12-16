@@ -34,7 +34,7 @@ export function LikesToolbar({ modules, activeModule, q }: { modules: { _id: str
           onChange={(e) => setTerm(e.target.value)}
           placeholder="Search saved items"
           aria-label="Search saved items"
-          className="h-10 w-full rounded-md border border-rule bg-surface pl-9 pr-3 text-sm focus:border-primary focus:outline-none"
+          className="h-11 w-full rounded-md border-[1.5px] border-[rgba(31,59,51,0.32)] bg-white pl-9 pr-3 text-sm placeholder:text-[#7a8680] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent"
         />
       </div>
       {modules.length > 1 && (
@@ -45,7 +45,7 @@ export function LikesToolbar({ modules, activeModule, q }: { modules: { _id: str
                 key={m._id || "all"}
                 onClick={() => go(m._id, term.trim())}
                 aria-pressed={activeModule === m._id}
-                className={cn("inline-flex h-9 items-center gap-1.5 rounded-full border px-4 text-sm", activeModule === m._id ? "border-primary bg-primary text-on-primary" : "border-rule bg-surface")}
+                className={cn("inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm transition-[background-color,color,border-color] duration-200 ease-[ease]", activeModule === m._id ? "border-primary bg-primary text-on-primary" : "border-rule bg-transparent text-ink hover:border-ink-muted")}
               >
                 {m.name}
                 <span className="text-xs opacity-60">{m.count}</span>

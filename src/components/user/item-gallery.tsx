@@ -124,7 +124,7 @@ export function ItemGallery({
       )}
 
       {/* Toolbar */}
-      <div className="glass glass-strong sticky top-[calc(var(--safe-top)+4rem)] z-30 mb-5 flex items-center gap-2 rounded-full p-1.5 lg:top-[4.5rem]">
+      <div className="sticky top-[calc(var(--safe-top)+76px)] z-30 -mx-[var(--gutter)] mb-5 flex items-center gap-2 border-b border-rule bg-bg px-[var(--gutter)] py-2">
         <div className="relative min-w-0 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-muted" aria-hidden />
           <input
@@ -133,7 +133,7 @@ export function ItemGallery({
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search in this collection"
             aria-label="Search in this collection"
-            className="h-10 w-full rounded-full border border-transparent bg-surface/60 pl-9 pr-3 text-sm focus:border-primary/30 focus:bg-surface focus:outline-none"
+            className="h-11 w-full rounded-md border-[1.5px] border-[rgba(31,59,51,0.32)] bg-white pl-9 pr-3 text-sm placeholder:text-[#7a8680] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent"
           />
         </div>
         {facets.length > 0 && (
@@ -143,7 +143,7 @@ export function ItemGallery({
               setDraft(params.filters);
               setFiltersOpen(true);
             }}
-            className={cn("glass-press relative flex h-10 items-center gap-1.5 rounded-full border px-4 text-sm", activeFilterCount ? "border-primary bg-primary text-on-primary" : "border-transparent bg-surface/60")}
+            className={cn("relative flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm transition-[background-color,color,border-color] duration-200 ease-[ease]", activeFilterCount ? "border-primary bg-primary text-on-primary" : "border-rule bg-transparent text-ink hover:border-ink-muted")}
           >
             <SlidersHorizontal className="size-4" aria-hidden />
             <span className="hidden sm:inline">Filters</span>
@@ -160,7 +160,7 @@ export function ItemGallery({
               <button
                 key={`${k}:${v}`}
                 onClick={() => navigate({ filters: { ...params.filters, [k]: params.filters[k].filter((x) => x !== v) } })}
-                className="inline-flex items-center gap-1 rounded-full border border-rule bg-surface px-3 py-1 text-xs"
+                className="inline-flex min-h-11 items-center gap-1 rounded-full border border-rule bg-transparent px-4 text-xs transition-[background-color,color,border-color] duration-200 ease-[ease] hover:border-ink-muted"
               >
                 <span className="text-ink-muted">{facets.find((f) => f.key === k)?.label ?? k}:</span> {v}
                 <X className="size-3" aria-label="Remove" />
@@ -179,7 +179,7 @@ export function ItemGallery({
             <h2 className="text-[1.35rem] sm:text-[1.6rem]">Categories</h2>
             <span className="text-xs text-ink-muted">{categories.length}</span>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 2xl:grid-cols-5">
+          <div className="gv-fade-in grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 2xl:grid-cols-5">
             {categories.map((c, i) => (
               <CategoryCard key={c._id} category={c} index={i} onOpen={() => { navigate({ category: c.slug }); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
             ))}
@@ -194,7 +194,7 @@ export function ItemGallery({
 
       <div className={cn("transition-opacity duration-200", navPending && "opacity-50")}>
         {items.length ? (
-          <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-4 2xl:grid-cols-5">
+          <div key={`${activeCategory ?? ""}|${params.q}|${params.sort}|${JSON.stringify(params.filters)}`} className="gv-fade-in grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-4 2xl:grid-cols-5">
             {items.map((it, i) => (
               <ItemCard key={it._id} item={it} index={i} priority={i < 4} />
             ))}
@@ -264,7 +264,7 @@ export function ItemGallery({
                           return { ...d, [f.key]: on ? cur.filter((x) => x !== v.value) : [...cur, v.value] };
                         })
                       }
-                      className={cn("inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors", on ? "border-primary bg-primary text-on-primary" : "border-rule bg-surface hover:border-primary/40")}
+                      className={cn("inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm transition-[background-color,color,border-color] duration-200 ease-[ease]", on ? "border-primary bg-primary text-on-primary" : "border-rule bg-transparent text-ink hover:border-ink-muted")}
                     >
                       <AnimatePresence initial={false}>{on && <motion.span initial={{ width: 0, opacity: 0 }} animate={{ width: "auto", opacity: 1 }} exit={{ width: 0, opacity: 0 }}><Check className="size-3.5" /></motion.span>}</AnimatePresence>
                       {v.value}
@@ -288,8 +288,8 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "relative inline-flex h-9 shrink-0 items-center rounded-full border px-4 text-sm transition-colors",
-        active ? "border-primary bg-primary text-on-primary" : "border-rule bg-surface text-primary hover:border-primary/40",
+        "relative inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm transition-[background-color,color,border-color] duration-200 ease-[ease]",
+        active ? "border-primary bg-primary text-on-primary" : "border-rule bg-transparent text-ink hover:border-ink-muted",
       )}
     >
       {children}

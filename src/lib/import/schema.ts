@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { FIELD_TYPES } from "@/types/fields";
+import { ITEM_TIERS, materialGuideOverrideSchema, materialGuideSchema, type MaterialGuide, type MaterialGuideOverride } from "@/lib/validation/schemas";
 
 /**
  * ── Supported input formats ────────────────────────────────
@@ -66,14 +67,26 @@ export const v1ItemSchema = z.object({
   images: z.array(v1Image).optional(),
   isActive: z.boolean().optional(),
   isFeatured: z.boolean().optional(),
+  isGruhvaaPick: z.boolean().optional(),
+  tier: z.enum(ITEM_TIERS).optional(),
 });
+
+export const v1CategorySchema = z.union([
+  z.string(),
+  z.object({ name: z.string(), materialGuide: materialGuideOverrideSchema.optional() }),
+]);
 
 export const v1SubmoduleSchema = z.object({
   externalId: z.union([z.string(), z.number()]).optional(),
   slug: z.string().trim().max(160).optional(),
   name: z.string().trim().min(1, "Submodule name is required").max(160),
   description: z.string().max(2000).optional(),
-  categories: z.array(z.union([z.string(), z.object({ name: z.string() })])).optional(),
+  categories: z.array(v1CategorySchema).optional(),
+  materialGuide: materialGuideSchema.optional(),
+  isCommon: z.boolean().optional(),
+  isGruhvaaPick: z.boolean().optional(),
+  isActive: z.boolean().optional(),
+  order: z.number().int().min(0).optional(),
   items: z.array(z.unknown()).optional(),
 });
 
@@ -83,6 +96,9 @@ export const v1ModuleSchema = z.object({
   description: z.string().max(2000).optional(),
   itemPrefix: z.string().trim().toUpperCase().regex(/^[A-Z0-9]{1,8}$/).optional(),
   icon: z.string().max(40).optional(),
+  order: z.number().int().min(0).optional(),
+  isFeatured: z.boolean().optional(),
+  isActive: z.boolean().optional(),
   fields: z
     .array(
       z.object({
@@ -103,18 +119,26 @@ export const v1ModuleSchema = z.object({
 export const v1FileSchema = z.object({
   $schema: z.literal("gruhvaa-import/v1"),
   modules: z.array(z.unknown()).min(1),
+  /** Free-form provenance (e.g. guidance_note from the material guide). Ignored by the importer. */
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 /* ── Normalised, format-independent representation ─────── */
 
 export type NormItem = z.infer<typeof v1ItemSchema> & { path: string };
+export type NormCategory = { name: string; slug: string; materialGuide?: MaterialGuideOverride };
 export type NormSubmodule = {
   path: string;
   externalId?: string;
   slug: string;
   name: string;
   description?: string;
-  categories: { name: string; slug: string }[];
+  categories: NormCategory[];
+  materialGuide?: MaterialGuide;
+  isCommon?: boolean;
+  isGruhvaaPick?: boolean;
+  isActive?: boolean;
+  order?: number;
   items: NormItem[];
 };
 export type NormModule = {
@@ -125,6 +149,9 @@ export type NormModule = {
   description?: string;
   itemPrefix?: string;
   icon?: string;
+  order?: number;
+  isFeatured?: boolean;
+  isActive?: boolean;
   fields?: z.infer<typeof v1ModuleSchema>["fields"];
   submodules: NormSubmodule[];
 };

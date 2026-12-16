@@ -1,10 +1,11 @@
 import "server-only";
 import { Types } from "mongoose";
+import type { z } from "zod";
 import { connectDB } from "@/lib/db/connect";
 import { ItemModel, LikeModel, ModuleModel, SubmoduleModel, IdCounterModel } from "@/models";
 import { UserFacingError } from "@/lib/actions";
 import { slugify } from "@/lib/utils";
-import type { ItemInput, ModuleInput, SubmoduleInput } from "@/lib/validation/schemas";
+import type { ItemInput, MaterialGuideOverride, ModuleInput, SubmoduleInput } from "@/lib/validation/schemas";
 import { itemSchema, moduleSchema, submoduleSchema } from "@/lib/validation/schemas";
 import { ensureCounter, itemCounterSpec, moduleCounterSpec, nextCode, submoduleCounterSpec } from "./counters";
 import { removeAllUsageFor, syncUsage } from "./media";
@@ -116,15 +117,29 @@ export async function reorder(model: "module" | "submodule" | "item", ids: strin
 
 /* ── Submodules ───────────────────────────────────────────── */
 
-function normaliseCategories(cats: SubmoduleInput["categories"], existing: { _id: Types.ObjectId; slug: string }[] = []) {
+/** Drops empty keys so a variety override only stores what actually differs. */
+function cleanOverride(o: MaterialGuideOverride | null | undefined): MaterialGuideOverride | undefined {
+  if (!o) return undefined;
+  const out: MaterialGuideOverride = {};
+  if (o.recommendedMaterials?.length) out.recommendedMaterials = o.recommendedMaterials;
+  if (o.alternatives?.length) out.alternatives = o.alternatives;
+  if (o.selectionNotes?.length) out.selectionNotes = o.selectionNotes;
+  if (o.bestFor) out.bestFor = o.bestFor;
+  if (o.shortTag) out.shortTag = o.shortTag;
+  if (o.serviceLife?.display || o.serviceLife?.note) out.serviceLife = o.serviceLife;
+  return Object.keys(out).length ? out : undefined;
+}
+
+function normaliseCategories(cats: z.output<typeof submoduleSchema>["categories"], existing: { _id: Types.ObjectId; slug: string }[] = []) {
   const seen = new Set<string>();
-  const out: { _id: Types.ObjectId; name: string; slug: string; order: number; isActive: boolean }[] = [];
+  const out: { _id: Types.ObjectId; name: string; slug: string; order: number; isActive: boolean; materialGuide?: MaterialGuideOverride }[] = [];
   for (const c of cats ?? []) {
     const slug = slugify(c.name);
     if (!slug || seen.has(slug)) continue;
     seen.add(slug);
     const keep = c._id && Types.ObjectId.isValid(c._id) ? existing.find((e) => String(e._id) === c._id) : existing.find((e) => e.slug === slug);
-    out.push({ _id: keep?._id ?? new Types.ObjectId(), name: c.name.trim(), slug, order: out.length, isActive: c.isActive ?? true });
+    const guide = cleanOverride(c.materialGuide);
+    out.push({ _id: keep?._id ?? new Types.ObjectId(), name: c.name.trim(), slug, order: out.length, isActive: c.isActive ?? true, ...(guide ? { materialGuide: guide } : {}) });
   }
   return out;
 }

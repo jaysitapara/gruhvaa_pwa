@@ -8,6 +8,7 @@ import {
   v1ModuleSchema,
   v1SubmoduleSchema,
   type ImportIssue,
+  type NormCategory,
   type NormItem,
   type NormModule,
   type NormSubmodule,
@@ -28,9 +29,9 @@ function zodIssues(path: string, err: { issues: { path: PropertyKey[]; message: 
   return err.issues.map((i) => ({ level: "error", path: [path, ...i.path.map(String)].filter(Boolean).join("."), message: i.message }));
 }
 
-function normCategories(path: string, raw: (string | { name: string })[] | undefined, issues: ImportIssue[]) {
+function normCategories(path: string, raw: (string | { name: string; materialGuide?: NormCategory["materialGuide"] })[] | undefined, issues: ImportIssue[]) {
   const seen = new Map<string, string>();
-  const out: { name: string; slug: string }[] = [];
+  const out: NormCategory[] = [];
   (raw ?? []).forEach((c, i) => {
     const name = (typeof c === "string" ? c : c?.name ?? "").trim();
     if (!name) {
@@ -43,7 +44,8 @@ function normCategories(path: string, raw: (string | { name: string })[] | undef
       return;
     }
     seen.set(slug, name);
-    out.push({ name, slug });
+    const guide = typeof c === "string" ? undefined : c.materialGuide;
+    out.push(guide && Object.keys(guide).length ? { name, slug, materialGuide: guide } : { name, slug });
   });
   return out;
 }
@@ -141,6 +143,9 @@ export function normalizeFile(fileName: string, json: unknown): { format: Detect
       description: m.data.description,
       itemPrefix: m.data.itemPrefix,
       icon: m.data.icon,
+      order: m.data.order,
+      isFeatured: m.data.isFeatured,
+      isActive: m.data.isActive,
       fields: m.data.fields,
       submodules: [],
     };
@@ -170,6 +175,11 @@ export function normalizeFile(fileName: string, json: unknown): { format: Detect
           name: s.data.name,
           description: s.data.description,
           categories: normCategories(spath, s.data.categories, issues),
+          materialGuide: s.data.materialGuide,
+          isCommon: s.data.isCommon,
+          isGruhvaaPick: s.data.isGruhvaaPick,
+          isActive: s.data.isActive,
+          order: s.data.order,
           items,
         },
         issues,
