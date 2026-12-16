@@ -2,11 +2,11 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { Search, UserRound } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth/session";
-import { listModules, recentlyAdded, recentlyViewed } from "@/services/catalog";
-import { groupedLikes } from "@/services/likes";
+import { gruhvaaPicks, listModules, recentlyAdded, recentlyViewed } from "@/services/catalog";
+import { roomShortlist } from "@/services/shortlist";
 import { getBranding } from "@/services/branding";
 import { AppBar } from "@/components/layout/app-bar";
-import { ItemCard, ModuleCard, Rail } from "@/components/user/cards";
+import { ItemCard, ModuleCard, Rail, SubmoduleCard } from "@/components/user/cards";
 import { EmptyState } from "@/components/ui/misc";
 import { ArchMark } from "@/components/shared/logo";
 import { CollapsingTitle, Reveal, WordsIn } from "@/components/motion/scroll-motion";
@@ -51,16 +51,16 @@ export default async function HomePage() {
           <input
             name="q"
             type="search"
-            placeholder="Search materials, finishes, codes…"
+            placeholder="Search rooms, items, materials…"
             className="h-12 w-full rounded-md border border-rule bg-surface pl-11 pr-4 text-[0.95rem] placeholder:text-ink-muted/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent/25"
-            aria-label="Search the libraries"
+            aria-label="Search rooms and items"
           />
         </form>
       </section>
 
       {modules.length === 0 ? (
         <div className="container-app">
-          <EmptyState icon={<ArchMark width={28} height={42} />} title="Libraries are being prepared" description="The studio is curating collections for you. Please check back soon." />
+          <EmptyState icon={<ArchMark width={28} height={42} />} title="Rooms are being prepared" description="The studio is setting up your rooms. Please check back soon." />
         </div>
       ) : (
         <>
@@ -78,7 +78,8 @@ export default async function HomePage() {
 
           <section className="mt-1">
             <Reveal className="container-app mb-4 flex items-end justify-between" y={16}>
-              <h2 className="text-[1.45rem] sm:text-[1.7rem]">Libraries</h2>
+              <h2 className="text-[1.45rem] sm:text-[1.7rem]">Rooms</h2>
+              <span className="text-sm text-ink-muted">{modules.length}</span>
             </Reveal>
             <div className="container-app grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4">
               {modules.map((m, i) => (
@@ -87,7 +88,10 @@ export default async function HomePage() {
             </div>
           </section>
 
-          <Suspense fallback={<RailSkeleton title="Recently added" />}>
+          <Suspense fallback={<RailSkeleton title="Gruhvaa Picks" />}>
+            <PicksRail userId={user.id} />
+          </Suspense>
+          <Suspense fallback={null}>
             <RecentlyAddedRail userId={user.id} />
           </Suspense>
           <Suspense fallback={null}>
@@ -99,6 +103,22 @@ export default async function HomePage() {
         </>
       )}
     </>
+  );
+}
+
+/** The studio's chosen item types (one per room) and picked designs. */
+async function PicksRail({ userId }: { userId: string }) {
+  const { types, items } = await gruhvaaPicks(userId);
+  if (!types.length && !items.length) return null;
+  return (
+    <Rail title="Gruhvaa Picks">
+      {types.map((t, i) => (
+        <SubmoduleCard key={t._id} sub={t} index={i} />
+      ))}
+      {items.map((it, i) => (
+        <ItemCard key={it._id} item={it} index={types.length + i} />
+      ))}
+    </Rail>
   );
 }
 
@@ -127,11 +147,11 @@ async function RecentlyViewedRail({ userId }: { userId: string }) {
 }
 
 async function LikesRail({ userId }: { userId: string }) {
-  const { groups } = await groupedLikes(userId);
-  const items = groups.flatMap((g) => g.submodules.flatMap((s) => s.items)).slice(0, 12);
+  const { groups } = await roomShortlist(userId);
+  const items = groups.flatMap((g) => g.entries).slice(0, 12);
   if (!items.length) return null;
   return (
-    <Rail title="My Likes" href="/likes" action="View all">
+    <Rail title="My Home" href="/my-home" action="View all">
       {items.map((it, i) => (
         <ItemCard key={it._id} item={{ ...it, liked: true }} index={i} />
       ))}

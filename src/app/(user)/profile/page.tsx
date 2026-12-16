@@ -5,6 +5,7 @@ import { getBranding } from "@/services/branding";
 import { AppBar, PageTitle } from "@/components/layout/app-bar";
 import { ProfileForm } from "./profile-form";
 import { InstallCard } from "./install-card";
+import { ConsultationButton } from "@/components/user/consultation-dialog";
 import { logoutUserAction } from "@/lib/auth/actions";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/utils";
@@ -19,7 +20,7 @@ export default async function ProfilePage() {
 
   return (
     <>
-      <AppBar title="Profile" crumbs={[{ label: "Home", href: "/" }, { label: "Profile" }]} />
+      <AppBar title="Profile" crumbs={[{ label: "Rooms", href: "/" }, { label: "Profile" }]} />
       <PageTitle eyebrow="Account" title="Profile" />
       <div className="container-app grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div className="space-y-6">
@@ -43,11 +44,13 @@ export default async function ProfilePage() {
             <dl className="divide-y divide-rule text-sm">
               <Row label="Mobile number" value={`+${user.mobile}`} hint="Account identifier · cannot be changed" />
               <Row label="Member since" value={formatDate(user.createdAt)} />
-              <Row label="Saved items" value={String(likes)} />
+              <Row label="Saved designs" value={String(likes)} />
             </dl>
           </section>
 
           <InstallCard appName={b.pwaName} />
+
+          <ConsultationButton defaults={{ name: user.name, city: user.city }} className="w-full" />
 
           <section className="rounded-md bg-primary p-5 text-bg">
             <h2 className="text-xl text-bg">Talk to the studio</h2>

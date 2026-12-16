@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getModuleBySlug, listSubmodules } from "@/services/catalog";
+import Link from "next/link";
+import { getModuleBySlug, listSubmodules, roomTypeCounts } from "@/services/catalog";
 import { AppBar } from "@/components/layout/app-bar";
 import { MediaImage } from "@/components/media/media-image";
 import { SubmoduleBrowser } from "./submodule-browser";
@@ -8,18 +9,21 @@ import { plural } from "@/lib/utils";
 
 export async function generateMetadata({ params }: { params: Promise<{ module: string }> }): Promise<Metadata> {
   const mod = await getModuleBySlug((await params).module);
-  return { title: mod?.name ?? "Library" };
+  return { title: mod?.name ?? "Room" };
 }
 
-export default async function ModulePage({ params }: { params: Promise<{ module: string }> }) {
-  const { module: slug } = await params;
+export default async function ModulePage({ params, searchParams }: { params: Promise<{ module: string }>; searchParams: Promise<{ all?: string }> }) {
+  const [{ module: slug }, sp] = await Promise.all([params, searchParams]);
   const mod = await getModuleBySlug(slug);
   if (!mod) notFound();
-  const subs = await listSubmodules(mod._id);
+  const counts = await roomTypeCounts(mod._id);
+  // Show the room's common item types first; "Show all items" reveals every type.
+  const showAll = sp.all === "1" || counts.common === 0;
+  const subs = await listSubmodules(mod._id, undefined, { commonOnly: !showAll });
 
   return (
     <>
-      <AppBar back="/" title={mod.name} crumbs={[{ label: "Home", href: "/" }, { label: mod.name }]} />
+      <AppBar back="/" title={mod.name} crumbs={[{ label: "Rooms", href: "/" }, { label: mod.name }]} />
       <section className="container-app">
         <div className="relative overflow-hidden rounded-md bg-primary text-bg">
           {mod.cover && <MediaImage media={mod.cover} alt="" className="absolute inset-0" priority sizes="100vw" />}
@@ -41,13 +45,23 @@ export default async function ModulePage({ params }: { params: Promise<{ module:
             <h1 className="text-[clamp(2.6rem,5.2vw,4.4rem)] text-bg">{mod.name}</h1>
             {mod.description && <p className="mt-3 max-w-xl text-on-primary-muted">{mod.description}</p>}
             <p className="mt-5 text-sm text-on-primary-muted">
-              {plural(mod.submoduleCount, "collection")}
-              {mod.itemCount > 0 && ` · ${plural(mod.itemCount, "item")}`}
+              {plural(counts.all, "item type")}
+              {mod.itemCount > 0 && ` · ${plural(mod.itemCount, "design")}`}
             </p>
           </div>
         </div>
       </section>
-      <SubmoduleBrowser subs={subs} />
+      <SubmoduleBrowser
+        subs={subs}
+        heading={showAll ? "All items" : "Common items"}
+        toggle={
+          counts.all > counts.common && counts.common > 0 ? (
+            <Link href={showAll ? `/m/${mod.slug}` : `/m/${mod.slug}?all=1`} scroll={false} className="inline-flex min-h-10 items-center rounded-full border border-rule bg-surface px-4 text-sm font-medium hover:border-ink-muted">
+              {showAll ? `Show common items (${counts.common})` : `Show all items (${counts.all})`}
+            </Link>
+          ) : null
+        }
+      />
     </>
   );
 }

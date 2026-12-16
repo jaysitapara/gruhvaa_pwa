@@ -6,6 +6,7 @@ import { escapeRegex } from "@/lib/utils";
 import { toMediaDTO, type MediaDTO } from "./media";
 import { formatCode } from "./counters";
 import type { FieldDefinition } from "@/types/fields";
+import type { MaterialGuide, MaterialGuideOverride } from "@/lib/validation/schemas";
 import type { MediaLike } from "@/lib/media/url";
 
 /* Admin read models. All callers must be admin-authenticated pages. */
@@ -179,7 +180,12 @@ export async function adminSubmodule(id: string) {
     imageMedia: s.image ? media.get(String(s.image)) ?? null : null,
     isActive: s.isActive,
     order: s.order ?? 0,
-    categories: (s.categories ?? []).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).map((c) => ({ _id: String(c._id), name: c.name, isActive: c.isActive !== false })),
+    categories: (s.categories ?? [])
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+      .map((c) => ({ _id: String(c._id), name: c.name, isActive: c.isActive !== false, materialGuide: (c.materialGuide ?? null) as MaterialGuideOverride | null })),
+    materialGuide: (s.materialGuide ?? null) as MaterialGuide | null,
+    isCommon: s.isCommon !== false,
+    isGruhvaaPick: !!s.isGruhvaaPick,
     source: s.source ? { externalId: s.source.externalId ?? null, file: s.source.file ?? null } : null,
   };
 }
@@ -261,6 +267,8 @@ export async function adminItem(id: string) {
     relatedItems: related.map((r) => ({ _id: String(r._id), label: `${r.code} · ${r.name}` })),
     isActive: it.isActive,
     isFeatured: !!it.isFeatured,
+    isGruhvaaPick: !!it.isGruhvaaPick,
+    tier: (it.tier ?? "") as "" | "basic" | "standard" | "premium",
     order: it.order ?? 0,
     likeCount: it.likeCount ?? 0,
     source: it.source ? { externalId: it.source.externalId ?? null, file: it.source.file ?? null } : null,

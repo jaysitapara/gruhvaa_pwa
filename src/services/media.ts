@@ -1,9 +1,8 @@
 import "server-only";
-import { promises as fs } from "node:fs";
 import { Types } from "mongoose";
 import { connectDB } from "@/lib/db/connect";
 import { AppSettingsModel, ItemModel, MediaModel, ModuleModel, SubmoduleModel } from "@/models";
-import { resolveUploadPath } from "@/lib/storage";
+import { storageFor } from "@/lib/storage";
 import { UserFacingError } from "@/lib/actions";
 import { logger } from "@/lib/logger";
 
@@ -11,7 +10,7 @@ export type UsageKind = "module" | "submodule" | "item" | "variant" | "branding"
 
 export type MediaDTO = {
   _id: string;
-  provider: "local";
+  provider: "local" | "s3";
   publicId: string;
   url: string;
   width: number;
@@ -89,9 +88,8 @@ export async function findReferences(mediaId: string) {
   };
 }
 
-async function deleteStoredFile(_provider: string, publicId: string) {
-  void _provider;
-  await fs.rm(resolveUploadPath(publicId), { force: true });
+async function deleteStoredFile(provider: string, publicId: string) {
+  await storageFor(provider).delete(publicId);
 }
 
 export async function deleteMedia(mediaId: string) {
@@ -110,7 +108,7 @@ export async function deleteMedia(mediaId: string) {
 /** Swap the underlying file while keeping the same Media id, so every reference updates at once. */
 export async function replaceMediaFile(
   mediaId: string,
-  next: { provider: "local"; publicId: string; url: string; width: number; height: number; format: string; bytes: number; originalName: string },
+  next: { provider: "local" | "s3"; publicId: string; url: string; width: number; height: number; format: string; bytes: number; originalName: string },
 ) {
   await connectDB();
   const media = await MediaModel.findById(mediaId);

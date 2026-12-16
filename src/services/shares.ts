@@ -8,11 +8,11 @@ import { UserFacingError } from "@/lib/actions";
 /** Public, token-based links to a client's "My Home Selection" PDF. Only the hash is stored. */
 export const SHARE_DAYS = 90;
 
-export async function createShareLink(userId: string) {
+export async function createShareLink(userId: string, origin?: string) {
   await connectDB();
   const token = generateToken();
   await SelectionShareModel.create({ tokenHash: await hashToken(token), user: userId, expiresAt: new Date(Date.now() + SHARE_DAYS * 86_400_000) });
-  return `${env.appUrl.replace(/\/$/, "")}/share/${token}`;
+  return `${(origin || env.appUrl).replace(/\/$/, "")}/share/${token}`;
 }
 
 /** Returns the owner of a live link, or null if unknown, expired or revoked. Counts the view. */

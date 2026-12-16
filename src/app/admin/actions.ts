@@ -23,6 +23,11 @@ import { saveBranding } from "@/services/branding";
 import { deleteMedia, toMediaDTO } from "@/services/media";
 import { formatCode } from "@/services/counters";
 import { z } from "zod";
+import { enquiryStatusSchema, likeStatusSchema } from "@/lib/validation/schemas";
+import { revokeShareSchema } from "@/lib/validation/admin";
+import { setShortlistStatus } from "@/services/shortlist";
+import { revokeShare } from "@/services/shares";
+import { updateEnquiryStatus } from "@/services/enquiries";
 
 function revalidateCatalog() {
   revalidatePath("/", "layout");
@@ -251,5 +256,48 @@ export async function changeAdminPasswordAction(input: z.input<typeof adminPassw
       return null;
     },
     "Password updated",
+  );
+}
+
+/* ── Clients: shortlist status, share links ───────────────── */
+
+export async function setShortlistStatusAction(input: z.input<typeof likeStatusSchema>): Promise<ActionResult<null>> {
+  return runAction("shortlistStatus", async () => {
+    const admin = await requireAdmin();
+    const data = likeStatusSchema.parse(input);
+    const like = await setShortlistStatus(data.likeId, data.status, admin.id);
+    await logActivity(adminActor(admin), "shortlist.status", "like", data.likeId, `Marked a shortlisted item as ${data.status}`, { item: String(like.item) });
+    revalidatePath(`/admin/users/${String(like.user)}`);
+    return null;
+  });
+}
+
+export async function revokeShareAction(input: z.input<typeof revokeShareSchema>, clientId: string): Promise<ActionResult<null>> {
+  return runAction("revokeShare", async () => {
+    const admin = await requireAdmin();
+    const data = revokeShareSchema.parse(input);
+    objectId.parse(clientId);
+    await revokeShare(data.shareId, admin.id);
+    await logActivity(adminActor(admin), "share.revoke", "selection_share", data.shareId, "Revoked a client's selection share link");
+    revalidatePath(`/admin/users/${clientId}`);
+    return null;
+  });
+}
+
+/* ── Enquiries ────────────────────────────────────────────── */
+
+export async function updateEnquiryAction(input: z.input<typeof enquiryStatusSchema>): Promise<ActionResult<null>> {
+  return runAction(
+    "enquiryStatus",
+    async () => {
+      const admin = await requireAdmin();
+      const data = enquiryStatusSchema.parse(input);
+      const doc = await updateEnquiryStatus(data.id, data.status, data.notes, admin.id);
+      await logActivity(adminActor(admin), "enquiry.status", "enquiry", data.id, `Enquiry from ${doc.name} → ${data.status}`);
+      revalidatePath("/admin/enquiries");
+      revalidatePath("/admin", "layout");
+      return null;
+    },
+    "Enquiry updated",
   );
 }

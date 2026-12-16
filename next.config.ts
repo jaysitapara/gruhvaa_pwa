@@ -9,6 +9,18 @@ const securityHeaders = [
   { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
 ];
 
+function s3RemotePatterns() {
+  const raw = process.env.S3_PUBLIC_URL?.trim();
+  if (!raw) return [];
+  try {
+    const u = new URL(raw);
+    const base = u.pathname.replace(/\/+$/, "");
+    return [{ protocol: u.protocol.replace(":", "") as "https" | "http", hostname: u.hostname, ...(u.port ? { port: u.port } : {}), pathname: `${base}/**` }];
+  } catch {
+    return [];
+  }
+}
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   env: {
@@ -24,7 +36,9 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
-    localPatterns: [{ pathname: "/uploads/**" }, { pathname: "/icons/**" }],
+    localPatterns: [{ pathname: "/uploads/**" }, { pathname: "/icons/**" }, { pathname: "/brand/**" }, { pathname: "/fonts/**" }],
+    // Images in the R2 / S3 public bucket (STORAGE_DRIVER=s3), from S3_PUBLIC_URL at build time.
+    remotePatterns: s3RemotePatterns(),
   },
   // Allow the dev server to be opened through VS Code / Microsoft dev tunnels.
   allowedDevOrigins: ["*.devtunnels.ms"],

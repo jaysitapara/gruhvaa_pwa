@@ -6,7 +6,10 @@ import { toMediaDTO } from "@/services/media";
 import { enforceRateLimit } from "@/lib/rate-limit";
 import { logActivity, adminActor } from "@/services/activity";
 
-/** Uploads one image to local storage (uploads/gruhvaa/modules/<module>/<kind>/). */
+/**
+ * Multipart upload through the app (local driver; also works with s3 for small files).
+ * With STORAGE_DRIVER=s3 the admin UI uses presigned direct uploads instead (Vercel body limit).
+ */
 export const POST = adminRoute("media:upload", async (req, admin) => {
   await enforceRateLimit("media-upload", admin.id, 600, 600);
   const form = await req.formData();

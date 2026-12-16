@@ -34,6 +34,20 @@ export const env = {
   get adminSessionHours() {
     return 12; // admin sessions last 12 hours
   },
+  /* ── Image storage: local disk (dev / persistent servers) or S3-compatible (Cloudflare R2) ── */
+  get storageDriver(): "local" | "s3" {
+    return read("STORAGE_DRIVER") === "s3" ? "s3" : "local";
+  },
+  get s3() {
+    return {
+      endpoint: required("S3_ENDPOINT"),
+      region: read("S3_REGION") ?? "auto",
+      bucket: required("S3_BUCKET"),
+      accessKeyId: required("S3_ACCESS_KEY_ID"),
+      secretAccessKey: required("S3_SECRET_ACCESS_KEY"),
+      publicUrl: required("S3_PUBLIC_URL").replace(/\/+$/, ""),
+    };
+  },
   read,
   required,
 };

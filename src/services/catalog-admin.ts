@@ -115,6 +115,11 @@ export async function reorder(model: "module" | "submodule" | "item", ids: strin
   await (M as typeof ModuleModel).bulkWrite(valid.map((id, order) => ({ updateOne: { filter: { _id: new Types.ObjectId(id) }, update: { $set: { order } } } })));
 }
 
+/** Drops keys whose value is undefined, so optional form fields never wipe stored values. */
+function defined<T extends Record<string, unknown>>(o: T): Partial<T> {
+  return Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as Partial<T>;
+}
+
 /* ── Submodules ───────────────────────────────────────────── */
 
 /** Drops empty keys so a variety override only stores what actually differs. */
@@ -153,7 +158,7 @@ export async function createSubmodule(raw: SubmoduleInput) {
   if (await SubmoduleModel.exists({ module: mod._id, slug, deletedAt: null })) throw new UserFacingError("Slug already in use in this module.");
   const code = await nextCode(submoduleCounterSpec(mod));
   const order = input.order || (await SubmoduleModel.countDocuments({ module: mod._id, deletedAt: null }));
-  const sub = await SubmoduleModel.create({ ...input, slug, code, order, categories: normaliseCategories(input.categories) });
+  const sub = await SubmoduleModel.create({ ...defined(input), isCommon: input.isCommon ?? false, isGruhvaaPick: input.isGruhvaaPick ?? false, slug, code, order, categories: normaliseCategories(input.categories) });
   await syncUsage("submodule", sub._id, "image", [input.image]);
   await recountModule(mod._id);
   return sub;
@@ -172,7 +177,7 @@ export async function updateSubmodule(id: string, raw: SubmoduleInput) {
   }
   const categories = normaliseCategories(input.categories, sub.categories as unknown as { _id: Types.ObjectId; slug: string }[]);
   const removed = (sub.categories ?? []).map((c) => String(c._id)).filter((cid) => !categories.some((c) => String(c._id) === cid));
-  sub.set({ ...input, slug, categories });
+  sub.set({ ...defined(input), slug, categories });
   await sub.save();
   if (removed.length) await ItemModel.updateMany({ submodule: sub._id, category: { $in: removed.map((r) => new Types.ObjectId(r)) } }, { $set: { category: null } });
   if (oldModule !== input.module) {
@@ -255,7 +260,9 @@ export async function createItem(raw: ItemInput) {
   const code = await nextCode(itemCounterSpec(mod));
   const images = normaliseImages(input.images);
   const item = await ItemModel.create({
-    ...input,
+    ...defined(input),
+    tier: input.tier ?? null,
+    isGruhvaaPick: input.isGruhvaaPick ?? false,
     slug,
     code,
     images,
@@ -280,7 +287,7 @@ export async function updateItem(id: string, raw: ItemInput) {
   if (await ItemModel.exists({ _id: { $ne: id }, submodule: input.submodule, slug, deletedAt: null })) throw new UserFacingError("Slug already in use in this submodule.");
   const images = normaliseImages(input.images);
   item.set({
-    ...input,
+    ...defined(input),
     slug,
     images,
     attributes: cleanAttributes(input.attributes, (mod.fields ?? []) as FieldDefinition[]),

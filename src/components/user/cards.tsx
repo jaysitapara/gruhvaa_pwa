@@ -5,9 +5,26 @@ import { ArrowRight, Images } from "lucide-react";
 import { cn, plural } from "@/lib/utils";
 import { ImagePlaceholder, MediaImage } from "@/components/media/media-image";
 import { LikeButton } from "./like-button";
+import { Badge } from "@/components/ui/misc";
 import type { CategoryDTO, ItemCardDTO, ModuleCardDTO, SubmoduleCardDTO } from "@/types/dto";
 
 const aspectClass = { square: "aspect-square", portrait: "aspect-[4/5]", landscape: "aspect-[4/3]" };
+const TIER_LABEL = { basic: "Basic", standard: "Standard", premium: "Premium" } as const;
+
+/** Brass "Gruhvaa Pick" badge. */
+export function PickBadge({ className }: { className?: string }) {
+  return (
+    <Badge tone="brass" className={cn("whitespace-nowrap", className)}>
+      Gruhvaa Pick
+    </Badge>
+  );
+}
+
+/** Basic / Standard / Premium tag on gallery items. */
+export function TierTag({ tier, className }: { tier: ItemCardDTO["tier"]; className?: string }) {
+  if (!tier) return null;
+  return <span className={cn("inline-flex items-center rounded-full border border-rule bg-surface px-2 py-0.5 text-[0.68rem] font-medium uppercase tracking-[0.08em] text-ink-muted", className)}>{TIER_LABEL[tier]}</span>;
+}
 
 /** Website card image hover/press: scale(1.03) over 0.6s cubic-bezier(0.22, 1, 0.36, 1). */
 const imgZoom = "transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] group-active:scale-[1.03]";
@@ -27,6 +44,12 @@ export function ItemCard({ item, index = 0, priority }: { item: ItemCardDTO; ind
             imgClassName={imgZoom}
             placeholderLabel={item.image ? undefined : "Image coming soon"}
           />
+          {(item.isGruhvaaPick || item.tier) && (
+            <span className="absolute left-2 top-2 flex flex-wrap gap-1">
+              {item.isGruhvaaPick && <PickBadge />}
+              <TierTag tier={item.tier} />
+            </span>
+          )}
           {item.imageCount > 1 && (
             <span className="badge absolute bottom-2 left-2">
               <Images className="size-3" aria-hidden /> {item.imageCount}
@@ -75,8 +98,8 @@ export function ModuleCard({ module, index = 0, variant = "grid" }: { module: Mo
           {variant === "feature" && module.description && <p className="mt-1.5 line-clamp-2 max-w-md text-sm text-on-primary-muted">{module.description}</p>}
           <div className="mt-2 flex items-center justify-between text-xs text-on-primary-muted">
             <span>
-              {plural(module.submoduleCount, "collection")}
-              {module.itemCount > 0 && ` · ${plural(module.itemCount, "item")}`}
+              {plural(module.submoduleCount, "item type")}
+              {module.itemCount > 0 && ` · ${plural(module.itemCount, "design")}`}
             </span>
             <ArrowRight className={cn(arrow, "text-accent")} aria-hidden />
           </div>
@@ -94,10 +117,15 @@ export function SubmoduleCard({ sub, index = 0 }: { sub: SubmoduleCardDTO; index
           <MediaImage media={sub.image} alt="" className="aspect-[4/3] w-full" imgClassName={imgZoom} sizes="(max-width: 640px) 50vw, 25vw" />
         </div>
         <div className="flex flex-1 flex-col p-4 sm:p-5">
+          {sub.isGruhvaaPick && <PickBadge className="mb-2 self-start" />}
           <h3 className="font-display text-[1.05rem] leading-snug sm:text-lg">{sub.name}</h3>
-          {sub.description && <p className="mt-1 line-clamp-2 text-xs text-ink-muted">{sub.description}</p>}
+          {sub.shortTag ? (
+            <p className="mt-1 line-clamp-2 text-xs font-medium text-accent-ink">{sub.shortTag}</p>
+          ) : (
+            sub.description && <p className="mt-1 line-clamp-2 text-xs text-ink-muted">{sub.description}</p>
+          )}
           <p className="mt-auto flex items-center justify-between pt-3 text-xs text-ink-muted">
-            <span>{sub.itemCount > 0 ? plural(sub.itemCount, "item") : sub.categoryCount > 0 ? plural(sub.categoryCount, "category", "categories") : "Coming soon"}</span>
+            <span>{sub.itemCount > 0 ? plural(sub.itemCount, "design") : sub.categoryCount > 0 ? plural(sub.categoryCount, "variety", "varieties") : "Designs coming soon"}</span>
             <ArrowRight className={cn(arrow, "text-accent-ink")} aria-hidden />
           </p>
         </div>

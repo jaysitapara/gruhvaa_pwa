@@ -176,7 +176,7 @@ export function ItemGallery({
       {categories.length > 0 && !anyNarrowing && (
         <section className="mb-10">
           <div className="mb-3 flex items-baseline justify-between">
-            <h2 className="text-[1.35rem] sm:text-[1.6rem]">Categories</h2>
+            <h2 className="text-[1.35rem] sm:text-[1.6rem]">Varieties</h2>
             <span className="text-xs text-ink-muted">{categories.length}</span>
           </div>
           <div className="gv-fade-in grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 2xl:grid-cols-5">
@@ -184,7 +184,7 @@ export function ItemGallery({
               <CategoryCard key={c._id} category={c} index={i} onOpen={() => { navigate({ category: c.slug }); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
             ))}
           </div>
-          {items.length > 0 && <h2 className="mt-10 text-[1.35rem] sm:text-[1.6rem]">All items</h2>}
+          {items.length > 0 && <h2 className="mt-10 text-[1.35rem] sm:text-[1.6rem]">All designs</h2>}
         </section>
       )}
 

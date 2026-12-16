@@ -33,6 +33,8 @@ export function ItemForm({ initial, modules, submodules, defaults }: { initial: 
     description: initial?.description ?? "",
     isActive: initial?.isActive ?? true,
     isFeatured: initial?.isFeatured ?? false,
+    isGruhvaaPick: initial?.isGruhvaaPick ?? false,
+    tier: (initial?.tier ?? "") as "" | "basic" | "standard" | "premium",
     order: initial?.order ?? 0,
   });
   const [attrs, setAttrs] = useState<Record<string, AttrVal>>(initial?.attributes ?? {});
@@ -182,6 +184,15 @@ export function ItemForm({ initial, modules, submodules, defaults }: { initial: 
         <section className="space-y-4 rounded-md border border-rule bg-surface p-5">
           <SwitchRow label="Visible" description="Shown in the user app" checked={v.isActive} onCheckedChange={(c) => set("isActive", c)} />
           <SwitchRow label="Featured" checked={v.isFeatured} onCheckedChange={(c) => set("isFeatured", c)} />
+          <SwitchRow label="Gruhvaa Pick" description="Pick badge and the home “Gruhvaa Picks” row" checked={v.isGruhvaaPick} onCheckedChange={(c) => set("isGruhvaaPick", c)} />
+          <Field label="Tier" hint="Tag shown on the gallery card">
+            <NativeSelect value={v.tier} onChange={(e) => set("tier", e.target.value as typeof v.tier)}>
+              <option value="">None</option>
+              <option value="basic">Basic</option>
+              <option value="standard">Standard</option>
+              <option value="premium">Premium</option>
+            </NativeSelect>
+          </Field>
           <Field label="Tags" hint="Comma separated">
             <Input value={tags} onChange={(e) => setTags(e.target.value)} />
           </Field>

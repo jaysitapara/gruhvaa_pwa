@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  Activity, Boxes, FileJson, Hash, Images, LayoutDashboard, Layers, LogOut, Menu, Package, Palette, ShieldCheck, Users, X, ExternalLink,
+  Activity, Boxes, FileJson, Hash, Images, Inbox, LayoutDashboard, Layers, LogOut, Menu, Package, Palette, ShieldCheck, Users, X, ExternalLink,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/shared/logo";
@@ -23,7 +23,13 @@ const NAV = [
       { href: "/admin/import", label: "JSON Import", icon: FileJson },
     ],
   },
-  { group: "People", items: [{ href: "/admin/users", label: "Users", icon: Users }] },
+  {
+    group: "People",
+    items: [
+      { href: "/admin/users", label: "Clients", icon: Users },
+      { href: "/admin/enquiries", label: "Enquiries", icon: Inbox, badge: "enquiries" as const },
+    ],
+  },
   {
     group: "Settings",
     items: [
@@ -35,7 +41,7 @@ const NAV = [
   },
 ];
 
-function NavList({ onNavigate }: { onNavigate?: () => void }) {
+function NavList({ onNavigate, newEnquiries = 0 }: { onNavigate?: () => void; newEnquiries?: number }) {
   const pathname = usePathname();
   return (
     <nav aria-label="Admin" className="space-y-6">
@@ -58,6 +64,9 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
                   >
                     <it.icon className="relative size-4" strokeWidth={1.7} />
                     <span className="relative">{it.label}</span>
+                    {"badge" in it && it.badge === "enquiries" && newEnquiries > 0 && (
+                      <span className="ml-auto rounded-full bg-accent px-1.5 text-[0.65rem] leading-4 text-surface">{newEnquiries > 99 ? "99+" : newEnquiries}</span>
+                    )}
                   </Link>
                 </li>
               );
@@ -88,7 +97,7 @@ function Footer({ admin }: { admin: { name: string; email: string } }) {
   );
 }
 
-export function AdminShell({ admin, children }: { admin: { name: string; email: string }; children: React.ReactNode }) {
+export function AdminShell({ admin, newEnquiries = 0, children }: { admin: { name: string; email: string }; newEnquiries?: number; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="min-h-dvh bg-bg lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
@@ -100,7 +109,7 @@ export function AdminShell({ admin, children }: { admin: { name: string; email: 
           <p className="mt-1.5 text-[0.68rem] uppercase tracking-[0.18em] text-accent">Studio admin</p>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-6">
-          <NavList />
+          <NavList newEnquiries={newEnquiries} />
         </div>
         <Footer admin={admin} />
       </aside>
@@ -132,7 +141,7 @@ export function AdminShell({ admin, children }: { admin: { name: string; email: 
                 </button>
               </div>
               <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-6">
-                <NavList onNavigate={() => setOpen(false)} />
+                <NavList onNavigate={() => setOpen(false)} newEnquiries={newEnquiries} />
               </div>
               <Footer admin={admin} />
             </motion.aside>

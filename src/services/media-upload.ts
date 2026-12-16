@@ -1,12 +1,10 @@
 import "server-only";
-import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { promises as fs } from "node:fs";
 import { Types } from "mongoose";
 import { z } from "zod";
 import { connectDB } from "@/lib/db/connect";
 import { MediaModel, ModuleModel } from "@/models";
-import { MAX_UPLOAD_BYTES, folderFor, resolveUploadPath } from "@/lib/storage";
+import { ALLOWED_CONTENT_TYPES, CONTENT_TYPES, MAX_UPLOAD_BYTES, folderFor, isSafeKey, storage } from "@/lib/storage";
 import { UserFacingError } from "@/lib/actions";
 
 export const uploadKindSchema = z.enum(["branding", "covers", "albums", "items", "general"]);
@@ -56,20 +54,28 @@ function imageSize(b: Buffer, ext: string): { width: number; height: number } {
   return { width: 0, height: 0 };
 }
 
-export type StoredFile = { provider: "local"; publicId: string; url: string; width: number; height: number; format: string; bytes: number; folder: string; originalName: string };
+export type StoredFile = { provider: "local" | "s3"; publicId: string; url: string; width: number; height: number; format: string; bytes: number; folder: string; originalName: string };
 
-/** Validates and writes image bytes to the uploads folder. */
-export async function storeBuffer(buf: Buffer, originalName: string, folder: string): Promise<StoredFile> {
-  if (buf.length > MAX_UPLOAD_BYTES) throw new UserFacingError(`${originalName}: larger than 15 MB.`);
+function detect(buf: Buffer, originalName: string) {
   const kind = MAGIC.find((m) => m.test(buf));
   if (!kind) throw new UserFacingError(`${originalName}: only JPG, PNG, WebP, AVIF or GIF images are allowed.`);
-  const safeFolder = folder.replace(/[^a-zA-Z0-9/_-]/g, "");
-  const rel = `${safeFolder}/${randomUUID()}.${kind.ext}`;
-  const target = resolveUploadPath(rel);
-  await fs.mkdir(path.dirname(target), { recursive: true });
-  await fs.writeFile(target, buf, { flag: "wx" });
-  const { width, height } = imageSize(buf, kind.ext);
-  return { provider: "local", publicId: rel, url: `/uploads/${rel}`, width, height, format: kind.ext, bytes: buf.length, folder: safeFolder, originalName: originalName.slice(0, 200) };
+  return kind.ext;
+}
+
+function safeFolder(folder: string) {
+  return folder.replace(/[^a-zA-Z0-9/_-]/g, "");
+}
+
+/** Validates and writes image bytes with the active storage driver (local disk or R2). */
+export async function storeBuffer(buf: Buffer, originalName: string, folder: string): Promise<StoredFile> {
+  if (buf.length > MAX_UPLOAD_BYTES) throw new UserFacingError(`${originalName}: larger than 15 MB.`);
+  const ext = detect(buf, originalName);
+  const dir = safeFolder(folder);
+  const key = `${dir}/${randomUUID()}.${ext}`;
+  const driver = storage();
+  await driver.put(key, buf, CONTENT_TYPES[ext]);
+  const { width, height } = imageSize(buf, ext);
+  return { provider: driver.name, publicId: key, url: driver.publicUrl(key), width, height, format: ext, bytes: buf.length, folder: dir, originalName: originalName.slice(0, 200) };
 }
 
 export async function storeLocalFile(file: File, folder: string) {
@@ -77,7 +83,7 @@ export async function storeLocalFile(file: File, folder: string) {
   return storeBuffer(Buffer.from(await file.arrayBuffer()), file.name, folder);
 }
 
-/** Downloads a remote image (used by JSON import) and stores it locally. */
+/** Downloads a remote image (used by JSON import) and stores it with the active driver. */
 export async function storeRemoteImage(url: string, folder: string) {
   const u = new URL(url);
   if (u.protocol !== "https:" && u.protocol !== "http:") throw new UserFacingError("Only http(s) image URLs are supported.");
@@ -86,6 +92,62 @@ export async function storeRemoteImage(url: string, folder: string) {
   const len = Number(res.headers.get("content-length") ?? 0);
   if (len > MAX_UPLOAD_BYTES) throw new UserFacingError("Image is larger than 15 MB.");
   return storeBuffer(Buffer.from(await res.arrayBuffer()), u.pathname.split("/").pop() || "image", folder);
+}
+
+/* ── Direct browser uploads (S3 / R2) ─────────────────────── */
+
+export const presignSchema = z.object({
+  kind: uploadKindSchema,
+  moduleId: z.string().nullable().optional(),
+  filename: z.string().trim().min(1).max(200),
+  contentType: z.enum(ALLOWED_CONTENT_TYPES, "Only JPG, PNG, WebP, AVIF or GIF images are allowed."),
+  size: z.number().int().positive().max(MAX_UPLOAD_BYTES, "Image is larger than 15 MB."),
+});
+
+export const completeSchema = z.object({
+  key: z.string().min(10).max(300),
+  kind: uploadKindSchema,
+  moduleId: z.string().nullable().optional(),
+  originalName: z.string().trim().max(200).default(""),
+});
+
+const EXT_FOR_TYPE: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif", "image/gif": "gif" };
+
+/** Issues a short-lived presigned PUT URL for a key inside the module's folder. */
+export async function presignUpload(input: z.infer<typeof presignSchema>) {
+  const driver = storage();
+  if (!driver.presignPut) throw new UserFacingError("Direct uploads need STORAGE_DRIVER=s3.");
+  const { folder } = await resolveFolder(input.kind, input.moduleId);
+  const key = `${safeFolder(folder)}/${randomUUID()}.${EXT_FOR_TYPE[input.contentType]}`;
+  const signed = await driver.presignPut(key, input.contentType, input.size);
+  return { key, ...signed };
+}
+
+/**
+ * Confirms a direct upload: the key must sit inside the expected folder, the object must exist,
+ * be ≤15 MB, and really be an image (magic bytes). Anything else is deleted and rejected.
+ */
+export async function verifyDirectUpload(input: z.infer<typeof completeSchema>): Promise<{ stored: StoredFile; module: Types.ObjectId | null }> {
+  const driver = storage();
+  const { folder, module } = await resolveFolder(input.kind, input.moduleId);
+  if (!isSafeKey(input.key) || !input.key.startsWith(`${safeFolder(folder)}/`)) throw new UserFacingError("Upload landed in an unexpected place.");
+  const obj = await driver.head(input.key, 64 * 1024);
+  if (!obj) throw new UserFacingError("Upload not found. Please try again.");
+  const reject = async (msg: string) => {
+    await driver.delete(input.key).catch(() => {});
+    throw new UserFacingError(msg);
+  };
+  if (obj.size > MAX_UPLOAD_BYTES) await reject("Image is larger than 15 MB.");
+  const kind = MAGIC.find((m) => m.test(obj.head));
+  if (!kind) await reject("Only JPG, PNG, WebP, AVIF or GIF images are allowed.");
+  const ext = kind!.ext;
+  if (!input.key.endsWith(`.${ext}`)) await reject("The file type does not match its contents.");
+  const { width, height } = imageSize(obj.head, ext);
+  const originalName = input.originalName || input.key.split("/").pop() || "image";
+  return {
+    stored: { provider: driver.name, publicId: input.key, url: driver.publicUrl(input.key), width, height, format: ext, bytes: obj.size, folder: safeFolder(folder), originalName: originalName.slice(0, 200) },
+    module,
+  };
 }
 
 export async function createMediaRecord(data: StoredFile, moduleId: Types.ObjectId | null, adminId: string) {
