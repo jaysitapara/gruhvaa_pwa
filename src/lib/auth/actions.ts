@@ -8,44 +8,90 @@ import { AdminModel, PendingRegistrationModel, UserModel } from "@/models";
 import { isProduction } from "@/config/env";
 import { runAction, UserFacingError, type ActionResult } from "@/lib/actions";
 import { enforceRateLimit } from "@/lib/rate-limit";
-import { adminLoginSchema, mobileInputSchema, registerSchema } from "@/lib/validation/schemas";
+import { adminLoginSchema, mobileInputSchema, otpVerifySchema, registerSchema } from "@/lib/validation/schemas";
+import { otpProvider, OTP_RESEND_SECONDS } from "@/config/otp";
+import { checkOtp, issueOtp } from "./otp";
 import { logActivity } from "@/services/activity";
 import { getClientInfo } from "./request";
 import { normalizeMobile } from "./mobile";
 import { createSession, destroySession } from "./session";
 import { REG_COOKIE, generateToken, hashToken, looksLikeToken } from "./tokens";
 
-/* ── User: mobile number sign-in (no OTP) ─────────────────── */
+/* ── User: mobile number sign-in (OTP when OTP_PROVIDER=msg91) ── */
 
 /**
- * Returning users are signed in by mobile number. New numbers receive a short-lived,
- * httpOnly, signed registration ticket and continue to the registration form.
+ * Called once the number is trusted (OTP verified, or OTP disabled): returning users are
+ * signed in; new numbers get a short-lived, httpOnly registration ticket.
  */
+async function signInOrTicket(mobile: string): Promise<"home" | "register"> {
+  await connectDB();
+  const user = await UserModel.findOne({ mobile });
+  if (user) {
+    if (!user.isActive) throw new UserFacingError("This account has been deactivated. Please contact the studio.");
+    user.lastLoginAt = new Date();
+    user.loginCount = (user.loginCount ?? 0) + 1;
+    await user.save();
+    await createSession("USER", user._id);
+    await logActivity({ kind: "USER", id: user._id, name: user.name }, "user.login", "user", user._id, `${user.name} signed in`);
+    return "home";
+  }
+  const expires = new Date(Date.now() + 15 * 60_000);
+  const ticket = generateToken();
+  await PendingRegistrationModel.create({ tokenHash: await hashToken(ticket), mobile, expiresAt: expires });
+  (await cookies()).set(REG_COOKIE, ticket, { httpOnly: true, secure: isProduction, sameSite: "strict", path: "/", expires });
+  return "register";
+}
+
+function parseMobile(input: { mobile: string }) {
+  const { mobile: raw } = mobileInputSchema.parse(input);
+  const mobile = normalizeMobile(raw);
+  if (!mobile) throw new UserFacingError("Enter a valid mobile number.");
+  return mobile;
+}
+
+/** OTP_PROVIDER=none only: sign in by mobile number. */
 export async function mobileLoginAction(input: { mobile: string }): Promise<ActionResult<{ next: "home" | "register"; mobile: string }>> {
   return runAction("mobileLogin", async () => {
-    const { mobile: raw } = mobileInputSchema.parse(input);
-    const mobile = normalizeMobile(raw);
-    if (!mobile) throw new UserFacingError("Enter a valid mobile number.");
+    if (otpProvider() !== "none") throw new UserFacingError("Please verify your number with the code we send.");
+    const mobile = parseMobile(input);
     const { ip } = await getClientInfo();
     await enforceRateLimit("login:ip", ip, 30, 900);
     await enforceRateLimit("login:mobile", mobile, 10, 900);
+    return { next: await signInOrTicket(mobile), mobile };
+  });
+}
 
+/** OTP_PROVIDER=msg91: send a 6-digit code. 1 per 30 s and 5 per hour per number; 20 per hour per IP. */
+export async function requestOtpAction(input: { mobile: string }): Promise<ActionResult<{ mobile: string; resendIn: number }>> {
+  return runAction("requestOtp", async () => {
+    if (otpProvider() !== "msg91") throw new UserFacingError("Code verification is not enabled.");
+    const mobile = parseMobile(input);
+    const { ip } = await getClientInfo();
+    await enforceRateLimit("otp:ip", ip, 20, 3600);
+    await enforceRateLimit("otp:mobile:30s", mobile, 1, OTP_RESEND_SECONDS);
+    await enforceRateLimit("otp:mobile:1h", mobile, 5, 3600);
     await connectDB();
-    const user = await UserModel.findOne({ mobile });
-    if (user) {
-      if (!user.isActive) throw new UserFacingError("This account has been deactivated. Please contact the studio.");
-      user.lastLoginAt = new Date();
-      user.loginCount = (user.loginCount ?? 0) + 1;
-      await user.save();
-      await createSession("USER", user._id);
-      await logActivity({ kind: "USER", id: user._id, name: user.name }, "user.login", "user", user._id, `${user.name} signed in`);
-      return { next: "home" as const, mobile };
+    const existing = await UserModel.findOne({ mobile }).select("isActive").lean();
+    if (existing && !existing.isActive) throw new UserFacingError("This account has been deactivated. Please contact the studio.");
+    try {
+      await issueOtp(mobile);
+    } catch {
+      throw new UserFacingError("We couldn't send the code right now. Please try again in a minute.");
     }
-    const expires = new Date(Date.now() + 15 * 60_000);
-    const ticket = generateToken();
-    await PendingRegistrationModel.create({ tokenHash: await hashToken(ticket), mobile, expiresAt: expires });
-    (await cookies()).set(REG_COOKIE, ticket, { httpOnly: true, secure: isProduction, sameSite: "strict", path: "/", expires });
-    return { next: "register" as const, mobile };
+    return { mobile, resendIn: OTP_RESEND_SECONDS };
+  });
+}
+
+export async function verifyOtpAction(input: { mobile: string; code: string }): Promise<ActionResult<{ next: "home" | "register"; mobile: string }>> {
+  return runAction("verifyOtp", async () => {
+    if (otpProvider() !== "msg91") throw new UserFacingError("Code verification is not enabled.");
+    const mobile = parseMobile({ mobile: input.mobile });
+    const { code } = otpVerifySchema.parse({ code: input.code });
+    const { ip } = await getClientInfo();
+    await enforceRateLimit("otp-verify:ip", ip, 60, 3600);
+    const res = await checkOtp(mobile, code);
+    if (!res.ok) throw new UserFacingError(res.reason);
+    return { next: await signInOrTicket(mobile), mobile };
   });
 }
 
